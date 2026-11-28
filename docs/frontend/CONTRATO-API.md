@@ -19,12 +19,16 @@ respostas simuladas **não comprovam integração**.
 | `POST /analises` | **Implementada** | Issue #21: classificação e persistência de lotes |
 | `GET /analises` | **Implementada** | Issues #23, #24 e #25: consulta MongoDB com paginação e filtros |
 | `GET /analises/resumo` | **Implementada** | Agregação MongoDB do mesmo conjunto filtrado, sem paginação |
+| `GET /analises/termos` | **Implementada** | Termos mais frequentes do filtro (#30, em barras na #121) |
+| `GET /analises/evolucao` | **Implementada** | Análises por dia, semana ou mês e por sentimento (#121) |
 | `POST /auth/login` | **Implementada** | Administração (PR #75) |
 | `POST /auth/logout` | **Implementada** | Administração (PR #75) |
 | `POST /datasets` | **Implementada** | Administração (PR #75) |
 | `GET /coletas/fontes` | **Implementada** | Administração (PR #75) |
 | `POST /coletas` | **Implementada** | Administração (PR #75) |
 | `GET /coletas/{id}` | **Implementada** | Administração (PR #75) |
+| `POST /pesquisas` | **Implementada** | Busca do Usuário no X, sem login (#120) |
+| `GET /pesquisas/{id}` | **Implementada** | Acompanhamento da busca do Usuário (#120) |
 
 **Por que `/analises/resumo`?** Indicadores, gráfico e resumo precisam de totais sobre
 todos os registros filtrados. Calculá-los no painel exigiria baixar todas as páginas,
@@ -66,6 +70,44 @@ pelo cliente, sem conversão. Na query HTTP, paginação é enviada como inteiro
 `itens` é uma lista com no máximo `tamanho` registros, respeitando o total restante
 a partir de `(pagina - 1) * tamanho`. Uma página além do fim pode retornar lista vazia.
 O limite técnico implementado no backend é 100; o cliente não altera esse limite.
+
+## Termos frequentes e evolução no período (#30 e #121)
+
+As duas rotas aceitam os mesmos filtros (`inicio`, `fim`, `sentimento` e `assunto`).
+
+**`GET /analises/termos?limite=10`** (`limite` de 1 a 30; fora disso, 422):
+
+```json
+{ "termos": [{ "termo": "aluguel", "quantidade": 4 }], "textos_lidos": 6, "total": 6 }
+```
+
+Tokenização, só para esta visualização (o BERTweet continua recebendo o texto inteiro, D-12),
+em `src/comum/busca_textual.py` (`contar_termos`):
+- minúsculas; links, menções (`@perfil`) e entidades HTML (`&gt;`) saem antes de contar;
+- `#hashtag` conta como a palavra, sem o `#`;
+- só sequências de letras com pelo menos 3 letras (números e `_` ficam de fora);
+- palavras vazias (as da busca e mais as comuns em redes sociais) e risadas ficam de fora;
+- as palavras do próprio assunto filtrado ficam de fora, porque estariam em todos os textos;
+- formas com e sem acento são somadas, e aparece a forma escrita mais comum;
+- empates ficam em ordem alfabética;
+- são lidos no máximo os 5.000 textos mais recentes do filtro: `textos_lidos` menor que `total`
+  avisa isso, e o painel mostra.
+
+**`GET /analises/evolucao?granularidade=semana`** (`dia`, `semana` ou `mes`; fora disso, 422):
+
+```json
+{
+  "granularidade": "semana",
+  "pontos": [
+    { "periodo": "2026-11-23", "por_sentimento": { "positivo": 1, "negativo": 2, "neutro": 0 }, "total": 3 }
+  ],
+  "sem_data_publicacao": 7
+}
+```
+
+Agrupa no MongoDB com `$dateTrunc`, em UTC (decisão D12); a semana começa na segunda-feira e
+`periodo` é o primeiro dia do período. Só entram textos com `data_publicacao`;
+`sem_data_publicacao` informa quantos textos dos mesmos filtros (sem o período) ficaram de fora.
 
 ## Respostas implementadas de leitura
 
@@ -262,6 +304,25 @@ Administrador informa o assunto, a meta de textos e se o X pode completar a meta
   `mensagem` explicando quantos textos a base tinha.
 - Todas as coletas devolvem `por_sentimento` e até 10 `exemplos`; o painel mascara
   `@menções` antes de exibir.
+- O cache de uma pesquisa vale **30 dias** (decisão da PO de 25 e 26/11). Depois disso, a
+  mesma pesquisa pode voltar ao X.
+
+### Busca do Usuário no X (`POST /pesquisas` e `GET /pesquisas/{id}`, #120)
+
+Sem login. O dashboard oferece a busca quando há filtro de assunto e menos de 50 análises
+sobre ele. Corpo: `{"termo": "custo de vida"}`, e só isso: a API ignora quantidade e
+"forçar atualização". Devolve `202` com a mesma estrutura de coleta acima; o painel
+acompanha por `GET /pesquisas/{id}`, que responde `404` para coletas da Administração.
+
+- **Meta fixa de 50 textos.** A base vem primeiro; o X completa só a diferença.
+- **Limite diário de buscas no X**, somando todos os usuários (padrão 15,
+  `SENTIA_LIMITE_BUSCAS_X_DIA`). Só conta a busca que chama o X; base e cache não contam.
+  O dia é contado em UTC e o contador fica na coleção `buscas_x_publicas`, por isso
+  sobrevive a reinícios. A Administração não entra nesse limite.
+- **Cache de 30 dias:** repetir o assunto dentro do prazo não chama o X.
+- Sem chave do XFetch ou com o limite esgotado, a busca termina como `concluida` só com a
+  base e uma `mensagem` clara. Nenhum texto pago ao X é descartado.
+- `termo` vazio ou com mais de 100 caracteres: `422` com `mensagem`.
 
 **Base persistida no MongoDB e cache de pesquisas (`src/dados/repositorio.py`):** a "base" combina `registros` (CSVs importados, `TweetSentBR` e pesquisas anteriores no X) e `analises`, evitando duplicatas pela chave `(fonte, id_origem)`. Consultas equivalentes já concluídas reutilizam a base e o cache em `pesquisas` para evitar novas chamadas pagas ao XFetch (a menos que `forcar_atualizacao` seja `true`). A busca na base continua lexical por palavras normalizadas (sem acento e por radical; consultas de até 3 palavras exigem todas no texto), enquanto busca semântica com embeddings permanece evolução futura. Cada consulta nova ao XFetch é **paga**; a chave fica só no `.env` da API (`XFETCH_API_KEY`). Sem ela, a pesquisa usa só a base.
 
