@@ -183,6 +183,9 @@ def test_nao_faz_fallback_para_erros_que_nao_sao_oom(monkeypatch):
     [
         ("cpu", False),
         ("cuda", True),
+        ("xpu:0", False),
+        ("xpu:1", False),
+        ("mps", False),
     ],
 )
 def test_criar_analisador_configura_precisao(
@@ -489,3 +492,94 @@ def test_analisador_injetado_com_atributos_de_modelo_usa_predict():
     analisador.predict.assert_called_once_with(["texto"])
     analisador.tokenizer.assert_not_called()
     analisador.model.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("modo", "indice", "esperado"),
+    [
+        ("xpu", 0, "xpu:0"),
+        ("xpu", 1, "xpu:1"),
+        ("mps", 0, "mps"),
+    ],
+)
+def test_seleciona_backend_adicional(
+    monkeypatch, modo, indice, esperado
+):
+    import sys
+
+    torch_simulado = SimpleNamespace(
+        xpu=SimpleNamespace(
+            is_available=lambda: True,
+            device_count=lambda: 2,
+        ),
+        backends=SimpleNamespace(
+            mps=SimpleNamespace(
+                is_available=lambda: True,
+            ),
+        ),
+    )
+
+    monkeypatch.setitem(
+        sys.modules, "torch", torch_simulado
+    )
+    monkeypatch.setenv("SENTIA_DISPOSITIVO", modo)
+    monkeypatch.setenv("SENTIA_GPU_INDEX", str(indice))
+
+    clf = ClassificadorBertweet.__new__(
+        ClassificadorBertweet
+    )
+
+    assert clf._selecionar_dispositivo() == esperado
+
+
+@pytest.mark.parametrize("modo", ["xpu", "mps"])
+def test_backend_adicional_indisponivel(monkeypatch, modo):
+    import sys
+
+    monkeypatch.setitem(
+        sys.modules, "torch", SimpleNamespace()
+    )
+    monkeypatch.setenv("SENTIA_DISPOSITIVO", modo)
+    monkeypatch.setenv("SENTIA_GPU_INDEX", "0")
+
+    clf = ClassificadorBertweet.__new__(
+        ClassificadorBertweet
+    )
+
+    with pytest.raises(RuntimeError, match=modo):
+        clf._selecionar_dispositivo()
+
+
+@pytest.mark.parametrize(
+    ("modo", "indice"),
+    [("xpu", 2), ("mps", 1)],
+)
+def test_backend_adicional_indice_invalido(
+    monkeypatch, modo, indice
+):
+    import sys
+
+    torch_simulado = SimpleNamespace(
+        xpu=SimpleNamespace(
+            is_available=lambda: True,
+            device_count=lambda: 2,
+        ),
+        backends=SimpleNamespace(
+            mps=SimpleNamespace(
+                is_available=lambda: True,
+            ),
+        ),
+    )
+
+    monkeypatch.setitem(
+        sys.modules, "torch", torch_simulado
+    )
+    monkeypatch.setenv("SENTIA_DISPOSITIVO", modo)
+    monkeypatch.setenv("SENTIA_GPU_INDEX", str(indice))
+
+    clf = ClassificadorBertweet.__new__(
+        ClassificadorBertweet
+    )
+
+    with pytest.raises(RuntimeError, match=modo):
+        clf._selecionar_dispositivo()

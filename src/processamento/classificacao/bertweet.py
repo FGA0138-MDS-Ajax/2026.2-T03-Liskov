@@ -104,21 +104,39 @@ class ClassificadorBertweet:
 
         return criar_analisador_versionado
 
+    
     @staticmethod
     def _ler_configuracao() -> tuple[str, int]:
-        dispositivo = os.getenv("SENTIA_DISPOSITIVO", "cpu").strip().lower()
-        if dispositivo not in {"cpu", "cuda", "auto"}:
+        dispositivo = os.getenv(
+            "SENTIA_DISPOSITIVO", "cpu"
+        ).strip().lower()
+
+        dispositivos_validos = {
+            "cpu", "cuda", "xpu", "mps", "auto"
+        }
+
+        if dispositivo not in dispositivos_validos:
             raise ValueError(
-                "SENTIA_DISPOSITIVO deve ser 'cpu', 'cuda' ou 'auto'"
+                "SENTIA_DISPOSITIVO deve ser "
+                "'cpu', 'cuda', 'xpu', 'mps' ou 'auto'"
             )
 
-        valor_indice = os.getenv("SENTIA_GPU_INDEX", "0").strip()
+        valor_indice = os.getenv(
+            "SENTIA_GPU_INDEX", "0"
+        ).strip()
+
         try:
             indice = int(valor_indice)
         except ValueError as exc:
-            raise ValueError("SENTIA_GPU_INDEX deve ser um inteiro não negativo") from exc
+            raise ValueError(
+                "SENTIA_GPU_INDEX deve ser um inteiro não negativo"
+            ) from exc
+
         if indice < 0:
-            raise ValueError("SENTIA_GPU_INDEX deve ser um inteiro não negativo")
+            raise ValueError(
+                "SENTIA_GPU_INDEX deve ser um inteiro não negativo"
+            )
+
         return dispositivo, indice
 
     def _selecionar_dispositivo(self) -> str:
@@ -136,9 +154,22 @@ class ClassificadorBertweet:
                 return "cpu"
 
             raise RuntimeError(
-                "SENTIA_DISPOSITIVO=cuda exige PyTorch instalado."
+                f"SENTIA_DISPOSITIVO={modo} exige PyTorch instalado."
             ) from exc
+        
+        if modo in {"xpu", "mps"}:
+            dispositivo = self._selecionar_backend_adicional(
+                torch, modo, indice
+            )
 
+            if dispositivo is not None:
+                return dispositivo
+
+            raise RuntimeError(
+                f"SENTIA_DISPOSITIVO={modo}, mas não foi "
+                f"possível acessar o dispositivo de índice {indice}."
+            )
+              
         cuda = torch.cuda
         if cuda.is_initialized() and indice != 0:
             mensagem = (
@@ -186,15 +217,45 @@ class ClassificadorBertweet:
             f"de índice {indice}."
         )
 
+
+    @staticmethod
+    def _selecionar_backend_adicional(
+        torch, modo: str, indice: int
+    ) -> str | None:
+        """Seleciona aceleradores Intel XPU ou Apple MPS."""
+
+        if modo == "xpu":
+            xpu = getattr(torch, "xpu", None)
+
+            if (
+                xpu is not None
+                and xpu.is_available()
+                and indice < xpu.device_count()
+            ):
+                return f"xpu:{indice}"
+
+        elif modo == "mps":
+            backends = getattr(torch, "backends", None)
+            mps = getattr(backends, "mps", None)
+
+            if (
+                mps is not None
+                and mps.is_available()
+                and indice == 0
+            ):
+                return "mps"
+
+        return None
+
+
     def _criar_analisador(self, dispositivo: str):
         # PySentimiento 0.7.3 cria um Transformers Trainer
         # internamente. TrainingArguments/Accelerate lê
         # ACCELERATE_USE_CPU ao inicializar.
         anterior = os.environ.get("ACCELERATE_USE_CPU")
         os.environ["ACCELERATE_USE_CPU"] = (
-            "true" if dispositivo == "cpu" else "false"
-        )
-
+            "false" if dispositivo == "cuda" else "true"
+)
         try:
             analisador = self._factory(
                 task="sentiment",
