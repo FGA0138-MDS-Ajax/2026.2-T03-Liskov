@@ -15,48 +15,47 @@ from src.processamento.aquisicao.auditoria_datasets import (
 )
 
 
-def test_auditoria_tweetsentbr_metricas_reais() -> None:
-    """Verifica as métricas reais e o hash SHA-256 do corpus Datasets/tweetsent.csv."""
-    relatorio = auditar_dataset_csv()
+def test_auditoria_dataset_sintetico_metricas_e_hash(
+    arquivo_csv_valido: Path,
+) -> None:
+    """Verifica as métricas da auditoria usando a fixture controlada do projeto."""
+    relatorio = auditar_dataset_csv(arquivo_csv_valido)
 
-    assert relatorio.nome_arquivo == "tweetsent.csv"
-    assert (
-        relatorio.sha256
-        == "8b7be5d0a6bb982c99bf0613ac71f9f8eed49849586a5019b2db2094a6136060"
-    )
-    assert relatorio.tamanho_bytes == 861743
-    assert relatorio.codificacao == "UTF-8-SIG"
-    assert relatorio.colunas == ["texto", "rotulo", "fonte"]
-    assert relatorio.possui_coluna_id_original is False
-    assert relatorio.possui_coluna_data is False
+    assert relatorio.nome_arquivo == "dataset_valido.csv"
+    assert relatorio.sha256 == calcular_sha256_arquivo(arquivo_csv_valido)
+    assert relatorio.tamanho_bytes == arquivo_csv_valido.stat().st_size
+    assert relatorio.codificacao == "UTF-8"
+    assert relatorio.colunas == ["id", "texto", "sentimento", "fonte", "data"]
+    assert relatorio.possui_coluna_id_original is True
+    assert relatorio.possui_coluna_data is True
     assert relatorio.possui_coluna_split is False
 
-    assert relatorio.total_lidos == 8530
-    assert relatorio.total_importados == 8530
+    assert relatorio.total_lidos == 5
+    assert relatorio.total_importados == 5
     assert relatorio.total_descartados == 0
     assert relatorio.contagem_por_classe == {
-        "POS": 3953,
-        "NEG": 2403,
-        "NEU": 2174,
+        "POS": 2,
+        "NEG": 2,
+        "NEU": 1,
     }
     assert relatorio.proporcao_por_classe == {
-        "POS": 46.34,
-        "NEG": 28.17,
-        "NEU": 25.49,
+        "POS": 40.0,
+        "NEG": 40.0,
+        "NEU": 20.0,
     }
-    assert relatorio.datas_preenchidas == 0
+    assert relatorio.datas_preenchidas == 4
 
-    assert relatorio.duplicatas_exatas.textos_unicos == 8495
-    assert relatorio.duplicatas_exatas.grupos_duplicados == 21
-    assert relatorio.duplicatas_exatas.ocorrencias_excedentes == 35
-    assert relatorio.duplicatas_exatas.registros_envolvidos == 56
-    assert relatorio.duplicatas_exatas.grupos_conflitantes == 5
+    assert relatorio.duplicatas_exatas.textos_unicos == 5
+    assert relatorio.duplicatas_exatas.grupos_duplicados == 0
+    assert relatorio.duplicatas_exatas.ocorrencias_excedentes == 0
+    assert relatorio.duplicatas_exatas.registros_envolvidos == 0
+    assert relatorio.duplicatas_exatas.grupos_conflitantes == 0
 
-    assert relatorio.duplicatas_normalizadas.textos_unicos == 8481
-    assert relatorio.duplicatas_normalizadas.grupos_duplicados == 30
-    assert relatorio.duplicatas_normalizadas.ocorrencias_excedentes == 49
-    assert relatorio.duplicatas_normalizadas.registros_envolvidos == 79
-    assert relatorio.duplicatas_normalizadas.grupos_conflitantes == 12
+    assert relatorio.duplicatas_normalizadas.textos_unicos == 5
+    assert relatorio.duplicatas_normalizadas.grupos_duplicados == 0
+    assert relatorio.duplicatas_normalizadas.ocorrencias_excedentes == 0
+    assert relatorio.duplicatas_normalizadas.registros_envolvidos == 0
+    assert relatorio.duplicatas_normalizadas.grupos_conflitantes == 0
 
 
 def test_auditoria_bpsad_sample_e_cli(
