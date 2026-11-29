@@ -21,6 +21,11 @@ versões publicadas; outras frentes também podem registrar suas entregas aqui.
 
 ### Adicionado
 
+- Validação do dashboard integrado, T14 a T17 (#32): `tests/test_qa_dashboard_mongodb.py` roda o painel
+  contra a API e o MongoDB reais, com base conhecida, 24 combinações de filtros, troca de filtros na mesma
+  sessão e os estados vazio, banco indisponível e API fora do ar. `scripts/conferir_dashboard_base_real.py`
+  compara o painel com uma contagem independente na base real. Evidências em
+  `docs/qa/evidencias/t14-t17-2026-11-28/`.
 - Métricas de projeto por Sprint (#111): `scripts/metricas_sprints.py` coleta os milestones do GitHub e gera
   `docs/metricas/velocidade_equipe.csv` (issues comprometidas, concluídas, carry-over, cumprimento e
   pontualidade, sem pontos, D-14) e os gráficos em `docs/metricas/graficos/`. Plano GQM atualizado com as

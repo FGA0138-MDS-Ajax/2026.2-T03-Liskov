@@ -1,0 +1,75 @@
+Base: 9292 análises, 761 com data de publicação.
+OK      (sem assunto) | (sem período) | todos: 9292 {'positivo': 4066, 'negativo': 2473, 'neutro': 2753} 
+OK      (sem assunto) | (sem período) | positivo: 4066 {'positivo': 4066} 
+OK      (sem assunto) | (sem período) | neutro: 2753 {'neutro': 2753} 
+OK      (sem assunto) | (sem período) | negativo: 2473 {'negativo': 2473} 
+OK      (sem assunto) | 2026 | todos: 689 {'positivo': 154, 'negativo': 195, 'neutro': 340} 
+OK      (sem assunto) | 2026 | positivo: 154 {'positivo': 154} 
+OK      (sem assunto) | 2026 | neutro: 340 {'neutro': 340} 
+OK      (sem assunto) | 2026 | negativo: 195 {'negativo': 195} 
+OK      custo de vida | (sem período) | todos: 8 {'neutro': 6, 'negativo': 2} 
+OK      custo de vida | (sem período) | positivo: 0 {} 
+OK      custo de vida | (sem período) | neutro: 6 {'neutro': 6} 
+OK      custo de vida | (sem período) | negativo: 2 {'negativo': 2} 
+OK      custo de vida | 2026 | todos: 8 {'neutro': 6, 'negativo': 2} 
+OK      custo de vida | 2026 | positivo: 0 {} 
+OK      custo de vida | 2026 | neutro: 6 {'neutro': 6} 
+OK      custo de vida | 2026 | negativo: 2 {'negativo': 2} 
+OK      aluguel | (sem período) | todos: 0 {} 
+OK      aluguel | (sem período) | positivo: 0 {} 
+OK      aluguel | (sem período) | neutro: 0 {} 
+OK      aluguel | (sem período) | negativo: 0 {} 
+OK      aluguel | 2026 | todos: 0 {} 
+OK      aluguel | 2026 | positivo: 0 {} 
+OK      aluguel | 2026 | neutro: 0 {} 
+OK      aluguel | 2026 | negativo: 0 {} 
+OK      salário | (sem período) | todos: 10 {'positivo': 1, 'neutro': 7, 'negativo': 2} 
+OK      salário | (sem período) | positivo: 1 {'positivo': 1} 
+OK      salário | (sem período) | neutro: 7 {'neutro': 7} 
+OK      salário | (sem período) | negativo: 2 {'negativo': 2} 
+OK      salário | 2026 | todos: 5 {'neutro': 3, 'negativo': 2} 
+OK      salário | 2026 | positivo: 0 {} 
+OK      salário | 2026 | neutro: 3 {'neutro': 3} 
+OK      salário | 2026 | negativo: 2 {'negativo': 2} 
+OK      trump | (sem período) | todos: 6 {'neutro': 3, 'positivo': 1, 'negativo': 2} 
+OK      trump | (sem período) | positivo: 1 {'positivo': 1} 
+OK      trump | (sem período) | neutro: 3 {'neutro': 3} 
+OK      trump | (sem período) | negativo: 2 {'negativo': 2} 
+OK      trump | 2026 | todos: 6 {'neutro': 3, 'positivo': 1, 'negativo': 2} 
+OK      trump | 2026 | positivo: 1 {'positivo': 1} 
+OK      trump | 2026 | neutro: 3 {'neutro': 3} 
+OK      trump | 2026 | negativo: 2 {'negativo': 2} 
+OK      masterchef | (sem período) | todos: 2933 {'neutro': 870, 'negativo': 1196, 'positivo': 867} 
+OK      masterchef | (sem período) | positivo: 867 {'positivo': 867} 
+OK      masterchef | (sem período) | neutro: 870 {'neutro': 870} 
+OK      masterchef | (sem período) | negativo: 1196 {'negativo': 1196} 
+OK      masterchef | 2026 | todos: 1 {'neutro': 1} 
+OK      masterchef | 2026 | positivo: 0 {} 
+OK      masterchef | 2026 | neutro: 1 {'neutro': 1} 
+OK      masterchef | 2026 | negativo: 0 {} 
+OK      gasolina | (sem período) | todos: 0 {} 
+OK      gasolina | (sem período) | positivo: 0 {} 
+OK      gasolina | (sem período) | neutro: 0 {} 
+OK      gasolina | (sem período) | negativo: 0 {} 
+OK      gasolina | 2026 | todos: 0 {} 
+OK      gasolina | 2026 | positivo: 0 {} 
+OK      gasolina | 2026 | neutro: 0 {} 
+OK      gasolina | 2026 | negativo: 0 {} 
+OK      Ônibus | (sem período) | todos: 3 {'neutro': 2, 'negativo': 1} 
+OK      Ônibus | (sem período) | positivo: 0 {} 
+OK      Ônibus | (sem período) | neutro: 2 {'neutro': 2} 
+OK      Ônibus | (sem período) | negativo: 1 {'negativo': 1} 
+OK      Ônibus | 2026 | todos: 2 {'neutro': 1, 'negativo': 1} 
+OK      Ônibus | 2026 | positivo: 0 {} 
+OK      Ônibus | 2026 | neutro: 1 {'neutro': 1} 
+OK      Ônibus | 2026 | negativo: 1 {'negativo': 1} 
+OK      assunto inexistente xyz | (sem período) | todos: 0 {} 
+OK      assunto inexistente xyz | (sem período) | positivo: 0 {} 
+OK      assunto inexistente xyz | (sem período) | neutro: 0 {} 
+OK      assunto inexistente xyz | (sem período) | negativo: 0 {} 
+OK      assunto inexistente xyz | 2026 | todos: 0 {} 
+OK      assunto inexistente xyz | 2026 | positivo: 0 {} 
+OK      assunto inexistente xyz | 2026 | neutro: 0 {} 
+OK      assunto inexistente xyz | 2026 | negativo: 0 {} 
+
+Combinações: 72. Divergências: 0.
