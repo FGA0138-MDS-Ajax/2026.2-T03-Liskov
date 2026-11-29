@@ -1,11 +1,152 @@
 # Registro e análise de métricas
 
-Data de coleta: **14/11/2026**. Base B: `developer`,
+Data de coleta da parte histórica: **14/11/2026**. A análise por Sprint, logo abaixo, é de **29/11/2026**. Base B: `developer`,
 `1723a7d62d55fa98fbf6eaf5cc9da80650dbe920`, conferida por `git fetch origin`.
 Registros abaixo distinguem execução auditada, declaração histórica e proposta.
 Fórmulas, limites e cadência futura: [plano GQM](PLANO_GQM_VIGENTE.md).
 
-## Dados verificáveis e encaminhamentos
+## Análise por Sprint (atualizado em 29/11/2026, #111, M-03)
+
+Números de [`velocidade_equipe.csv`](velocidade_equipe.csv), gerados pelo M-01 a partir do histórico de milestones
+do GitHub (retrato de 29/11/2026). A unidade é a **issue concluída por Sprint** (D-14); as regras e as faixas estão
+no [plano GQM](PLANO_GQM_VIGENTE.md), Q2.1 a Q2.3. Defeitos, cobertura e débito técnico (M-02) estão em
+[Qualidade por Sprint](#qualidade-por-sprint-m-02).
+
+**Quadro 1 — Resumo das Sprints**
+
+| Sprint | Comprometidas | Concluídas | Cumprimento | Faixa | Pontualidade | Variação contra a média | Carry-over |
+|---|---|---|---|---|---|---|---|
+| 1 | 4 | 4 | 100% | adequada | 100% | N/D (sem 3 Sprints anteriores) | — |
+| 2 | 10 | 10 | 100% | adequada | 0% | N/D | — |
+| 3 | 2 | 2 | 100% | adequada | 0% | N/D | — |
+| 4 | 5 | 5 | 100% | adequada | 0% | −6,2% | — |
+| 5 | 7 | 6 | 85,7% | atenção | 100% | +14,3% | #26 |
+| 6 | 12 (1 antecipada) | 7 | 63,6% | desvio | 42,9% | +29,6% | #26, #30, #31, #32 |
+| 7 (fecha em 30/11; parcial em 29/11) | 13 | 6 | 46,2% até 29/11 | parcial | 100% | parcial | — |
+
+Fonte: `docs/metricas/velocidade_equipe.csv`, retrato do GitHub de 29/11/2026.
+
+**Leitura geral.** Nenhuma Sprint ficou abaixo de −20% da média, então o gatilho de replanejamento por queda de
+entrega (Q2.1) não disparou. O problema do projeto não foi o volume entregue, e sim o **prazo**: nas Sprints 2 a
+4, todas as issues fecharam depois do prazo do milestone, sem trocar de milestone. O cumprimento de 100% nessas
+Sprints esconde o atraso, e foi por isso que a pontualidade entrou como medida separada. A partir da Sprint 5, o
+atraso passou a aparecer como carry-over explícito.
+
+### Sprint 1 (prazo do milestone: 03/11)
+- **Números:** 4 de 4 concluídas, todas até o prazo estendido.
+- **Desvio:** o período da Visão era 13/10 a 19/10. O prazo foi estendido para 03/11 no Replanejamento 1 (29/10),
+  quando o fluxo trocou o treinamento próprio pelo BERTweet pré-treinado.
+- **Decisão:** estender as Sprints 1 e 2 até 03/11 e usar a `developer` como branch de integração.
+
+### Sprint 2 (prazo: 03/11)
+- **Números:** 10 de 10 concluídas, nenhuma até o prazo; a última fechou em 10/11, 7 dias depois.
+- **Desvio:** a preparação dos textos (stopwords, radicais e TF-IDF) deixou de fazer parte do fluxo principal
+  (ADR-001), e as issues foram reescritas para o BERTweet, o que atrasou o fechamento.
+- **Decisão:** manter o texto inteiro na entrada do BERTweet (ADR-001, D-12), deixar o TF-IDF só como baseline e
+  antecipar a base do MongoDB e do Streamlit (#11 a #14).
+
+### Sprint 3 (prazo: 02/11)
+- **Números:** 2 de 2 concluídas em 09/11, 7 dias depois do prazo.
+- **Desvio:** o milestone foi criado no próprio dia do prazo, já como replanejamento; a avaliação do modelo
+  dependia da troca para o BERTweet.
+- **Decisão:** reabrir a avaliação por classe no BPSAD na #85, porque a acurácia sozinha não explicava o resultado.
+
+### Sprint 4 (prazo: 09/11)
+- **Números:** 5 de 5 concluídas, nenhuma até o prazo; a última fechou em 14/11. Variação de −6,2% contra a média,
+  dentro da faixa.
+- **Desvio:** o PC1 (09/11) foi apresentado com o painel em modo de demonstração; a persistência e a API só
+  entraram na `developer` entre 10 e 13/11.
+- **Decisão:** organizar o backlog em épicos, criar a área do Administrador com login (#57 a #61) e integrar o
+  backend logo depois do PC1 (Replanejamentos 2 e 3).
+
+### Sprint 5 (prazo: 16/11)
+- **Números:** 6 de 7 concluídas (85,7%, atenção), todas até o prazo; a #60, planejada na Sprint 6, foi entregue
+  antes. Carry-over: #26.
+- **Desvio:** a validação das consultas (#26) não terminou. A pesquisa híbrida (PR #81) entrou na `developer` sem
+  issue, sem limite de gasto e sem aceite.
+- **Decisão:** passar a #26 adiante e exigir issue, limite de gasto do XFetch e aceite da PO antes de integrar
+  funcionalidades novas (resolvido depois pela D-09 e pela #120).
+
+### Sprint 6 (prazo: 23/11)
+- **Números:** 7 de 11 concluídas (63,6%, desvio), 3 até o prazo (42,9%). Carry-over: #26, #30, #31 e #32.
+  Variação de +29,6% contra a média, porque a Sprint teve mais issues, mas também mais carry-over.
+- **Desvio:** a Sprint recebeu o uso da GPU (#102) e o ajuste fino do BERTweet (#103) além do planejado, e as
+  validações (#26, #31 e #32) ficaram para depois das entregas de tela.
+- **Decisão (reunião de 23/11, ata 3):** ratificar as decisões D-01 a D-15; contar o progresso por issues (D-14);
+  criar as issues de reparo da inspeção (#110 a #112); manter o modelo original na API (D-03); e, pela faixa de
+  desvio, reduzir o compromisso novo da Sprint 7 ao que a entrega exige.
+
+### Sprint 7 (prazo: 30/11, parcial em 29/11)
+- **Números até 29/11:** 6 de 13 concluídas, todas até o prazo; 7 abertas (#32, #62, #63, #86, #110, #111 e #112). O
+  burndown mostra o escopo crescendo de 11 para 13 issues em 26/11, com a entrada da #113 e da #120.
+- **Desvio:** as decisões de 25 a 27/11 (busca do Usuário no X, painel de alta fidelidade, tema escuro e evolução)
+  entraram durante a Sprint; a reunião de 27/11 não aconteceu e passou para 28/11.
+- **Decisão:** concentrar o fim da Sprint na documentação (#86), nas validações (#32, PR #127) e nos reparos; o
+  deploy (#62) tem o ambiente local documentado como plano B. **Esta linha é atualizada no fechamento, em 30/11.**
+
+## Qualidade por Sprint (M-02)
+
+Números de [`qualidade_por_sprint.csv`](qualidade_por_sprint.csv), gerados pelo mesmo script do M-01 a partir do
+retrato de 29/11/2026. As regras estão no [plano GQM](PLANO_GQM_VIGENTE.md), Q3.2 e Q3.4:
+
+- um **defeito** é um PR de correção integrado (título com `fix` ou "corrige") ou um item do
+  [registro de defeitos](../qa/inspecao/DEFEITOS_E_CORRECOES.md);
+- ele foi **corrigido na revisão** quando o PR de correção mirava a branch da própria funcionalidade (o defeito
+  não chegou à `developer`), e **após a integração** quando mirava a `developer` ou a `main`;
+- a **cobertura** é a da última CI verde da `developer` até o fim do prazo da Sprint.
+
+O repositório nunca usou o rótulo `bug`, e o GQM proíbe rotular issues antigas para fabricar uma série. Por isso a
+contagem usa os PRs de correção, que têm data e autoria registradas.
+
+**Quadro 2 — Defeitos e cobertura por Sprint**
+
+| Sprint | Defeitos | Na revisão | Após a integração | Defeitos por issue concluída | Cobertura de `src` | Linhas de `src` | Testes aprovados na CI | PRs de correção |
+|---|---|---|---|---|---|---|---|---|
+| 1 a 3 (até 03/11) | 2 | 0 | 2 | 0,12 | 96% | 472 | 145 | #36, #42 |
+| 4 | 7 | 5 | 2 | 1,40 | 94% | 1.601 | 538 | #45, #46, #55, #56, #67, #68, #71 |
+| 5 | 3 | 1 | 2 | 0,50 | 93% | 3.176 | 837 | #77, #87, #88 |
+| 6 | 0 | 0 | 0 | 0,00 | 93% | 3.434 | 913 | — |
+| 7 (fecha em 30/11; parcial em 29/11) | 1 | 0 | 1 | 0,17 | 92% | 4.074 | 1.165 | #115 |
+
+Fonte: `docs/metricas/qualidade_por_sprint.csv`; CIs da `developer` (execuções e SHAs no CSV); registro de defeitos.
+
+**Leitura.**
+- **A Sprint 4 concentrou os defeitos (1,40 por issue),** na semana do PC1, quando dados, ML, banco e painel foram
+  integrados pela primeira vez. Cinco dos sete foram pegos **na revisão**, antes de chegar à `developer`: a revisão
+  por PR funcionou como barreira. Depois do PC1, os defeitos caíram para 0,50 e 0 por issue.
+- **A cobertura ficou acima de 90% em todas as Sprints,** caindo devagar (96% → 92%) enquanto o código cresceu de
+  472 para 4.074 linhas, quase 9 vezes. A queda é pequena para esse crescimento e fica dentro da meta proposta (pelo
+  menos 90%, sem cair mais de 2 pontos entre Sprints).
+- **Limite da medida:** um defeito corrigido dentro do mesmo PR que o criou não aparece, e a cobertura mede linhas
+  exercitadas, não a qualidade dos testes.
+
+### Débito técnico: retrato de 29/11/2026
+
+Sem rótulo de débito técnico no histórico, não há série por Sprint (N/D nas Sprints 1 a 6). Este é o primeiro
+retrato. Daqui em diante, ele é refeito no fechamento de cada Sprint, e a regra da Q3.5 vale a partir dele: o número
+não pode crescer por duas Sprints seguidas.
+
+**Quadro 3 — Débito técnico conhecido em 29/11/2026**
+
+| Item | Origem | Situação |
+|---|---|---|
+| Proteger as branches `developer`, `main` e `docs` | #110, R-01 | Aberto |
+| Tirar `Datasets/tweetsent.csv` da árvore | #110, R-02 | Aberto |
+| Unificar a política de commits e branches | #110, R-03 | Aberto |
+| Criar tags por Sprint | #110, R-04 | Aberto |
+| Corrigir o catálogo de itens de configuração | #110, R-05 | Aberto |
+| Registrar as exceções | #110, R-06 | Aberto |
+| Corrigir os links da documentação | #110, R-07 | Aberto |
+| PRs integrados sem revisão formal (#81, #115, #116 e #126) | Aceites da PO | Registrado; o #126 repete código já aprovado no #124 e no #125 |
+| "Assunto congelado": com 50 textos, a busca do Usuário não chama mais o X | D-19 | Limitação conhecida; trabalho futuro |
+| Inferência na GPU só com NVIDIA (CUDA) | Teste do Ricardo, 28/11 | Limitação registrada |
+
+Fonte: issues #110 e #86, aceites da PO e notas de 28/11/2026.
+
+**Total: 10 itens**, dos quais 7 são da gerência de configuração (#110). Pagar os itens R-01 a R-07 reduz o débito
+para 3, todos limitações de produto já documentadas.
+
+
 
 | ID / objetivo | Dado e origem verificável | Interpretação | Ação / responsável proposto |
 |---|---|---|---|
@@ -18,7 +159,7 @@ Fórmulas, limites e cadência futura: [plano GQM](PLANO_GQM_VIGENTE.md).
 | R07 / G1 | JSON #89: baseline 0,6395417 s e RSS 0,19216156; BERTweet 148,5326237 s e RSS 1,07770538, campo denominado `memoria_rss_gb_apos_execucao` | Declaração do autor. Fórmula do script divide por 1024³ (GiB). Tempos incluem treino/carregamento; RSS é posterior, não pico; comparação não controlada. | Instrumentar aquecimento, repetições, hardware e pico antes de decidir orçamento de desempenho. |
 | R08 / G1 | [#85](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/85), [#86](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/86), ambas abertas na consulta: meta original ~80%, reprodução e revisão documental pendentes | BPSAD mede avaliações de produtos, com nota convertida em sentimento; não é o mesmo domínio de tweets. Independência do pré-treinamento não comprovada. | ML/QA recomendam com limitações; PO ratifica eventual nova meta. Aceite formal não localizado nestas fontes. |
 | R09 / G2 | `gh project list --owner FGA0138-MDS-Ajax --format json`: recusado por token sem escopo **read:project**, em 14/11/2026 | Projects não inspecionável com a credencial disponível; não significa que não existam estimativas no board. | Responsável de gestão exporta campos/histórico com autorização. Nenhuma alteração de escopo do token feita nesta tarefa. |
-| R10 / G2 | Issues [#4](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/4), [#17](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/17), [#22](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/22), [#26](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/26), [#32](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/32) solicitam SP a estimar, sem números nos corpos consultados | **SP, velocidade por Sprint, média de velocidades e burndown histórico: N/D.** Ausência de Planning estimado e snapshots diários verificáveis nas fontes acessadas. Número de issues/PRs não substitui SP. | Estimar no próximo Planning; coletar snapshots prospectivamente. Não reconstruir série com datas de merges. |
+| R10 / G2 | Issues [#4](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/4), [#17](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/17), [#22](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/22), [#26](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/26), [#32](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/32) solicitam SP a estimar, sem números nos corpos consultados | **Superado pela D-14 (24/11):** o progresso passou a ser contado por issues concluídas, ver a análise por Sprint acima. Registro histórico de 14/11: **SP, velocidade por Sprint, média de velocidades e burndown histórico: N/D.** Ausência de Planning estimado e snapshots diários verificáveis nas fontes acessadas. Número de issues/PRs não substitui SP. | Estimar no próximo Planning; coletar snapshots prospectivamente. Não reconstruir série com datas de merges. |
 | R11 / G3 | [PR #81](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/81) integrado em B; sua descrição declara 750 aprovados/8 pulados e também pede não mesclar antes de resolver aceite/custo | Código integrado não equivale a homologação. Divergência de governança documentada, sem presumir autorização ou reverter integração. | PO/equipe resolvem custo, relevância e aceite; gestão registra decisão. Nenhum XFetch real acionado nesta inspeção. |
 
 ## Confronto com a Visão histórica e comentários do professor

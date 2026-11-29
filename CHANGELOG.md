@@ -21,6 +21,14 @@ versões publicadas; outras frentes também podem registrar suas entregas aqui.
 
 ### Adicionado
 
+- Métricas de projeto por Sprint (#111): `scripts/metricas_sprints.py` coleta os milestones do GitHub e gera
+  `docs/metricas/velocidade_equipe.csv` (issues comprometidas, concluídas, carry-over, cumprimento e
+  pontualidade, sem pontos, D-14) e os gráficos em `docs/metricas/graficos/`. Plano GQM atualizado com as
+  considerações do professor (origem dos limites, validação dos rótulos, divisão por zero, mínimo de 3 Sprints,
+  faixas de cumprimento e quadros numerados), análise por Sprint no registro de métricas, histórico de
+  planejamento com as datas efetivas e a Mini-tarefa GQM revisada em `docs/metricas/fontes/`.
+  Defeitos (PRs de correção, separando revisão e integração), cobertura da CI por Sprint em
+  `docs/metricas/qualidade_por_sprint.csv` e retrato do débito técnico (M-02).
 - Painel com o layout de alta fidelidade e tema claro e escuro (#121), com troca pelo menu ⋮.
   Dashboard: cartões com barra na cor de cada sentimento; distribuição em rosca com legenda
   escrita; **evolução no período** por dia, semana ou mês (`GET /analises/evolucao`, em UTC, só
