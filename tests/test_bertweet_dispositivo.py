@@ -583,3 +583,103 @@ def test_backend_adicional_indice_invalido(
 
     with pytest.raises(RuntimeError, match=modo):
         clf._selecionar_dispositivo()
+
+@pytest.mark.parametrize(
+    ("dispositivo", "mensagem"),
+    [
+        ("xpu:0", "XPU out of memory"),
+        ("xpu:1", "XPU out of memory"),
+        ("mps", "MPS backend out of memory"),
+    ],
+)
+def test_fallback_backends_adicionais(
+    monkeypatch, dispositivo, mensagem
+):
+    import sys
+
+    chamadas_cache = []
+    chamadas_factory = []
+
+    acelerador = SimpleNamespace(
+        empty_cache=lambda: chamadas_cache.append(True)
+    )
+
+    monkeypatch.setitem(
+        sys.modules,
+        "torch",
+        SimpleNamespace(
+            xpu=acelerador,
+            mps=acelerador,
+        ),
+    )
+
+    def falhar(textos):
+        raise RuntimeError(mensagem)
+
+    def factory(**kwargs):
+        chamadas_factory.append(
+            kwargs["model_name"]
+        )
+
+        if len(chamadas_factory) == 1:
+            return SimpleNamespace(predict=falhar)
+
+        return AnalisadorSimples()
+
+    monkeypatch.setattr(
+        ClassificadorBertweet,
+        "_obter_factory",
+        staticmethod(lambda: factory),
+    )
+
+    monkeypatch.setattr(
+        ClassificadorBertweet,
+        "_selecionar_dispositivo",
+        lambda self: dispositivo,
+    )
+
+    clf = ClassificadorBertweet()
+
+    assert clf.dispositivo_ativo == dispositivo
+    assert clf.prever("texto") == ["positivo"]
+    assert clf.dispositivo_ativo == "cpu"
+    assert len(chamadas_factory) == 2
+    assert chamadas_factory[0] == chamadas_factory[1]
+    assert chamadas_cache == [True]
+
+
+@pytest.mark.parametrize(
+    "dispositivo", ["xpu:0", "mps"]
+)
+def test_backend_adicional_propaga_erro_nao_oom(
+    monkeypatch, dispositivo
+):
+    def falhar(textos):
+        raise RuntimeError("Falha inesperada")
+
+    monkeypatch.setattr(
+        ClassificadorBertweet,
+        "_selecionar_dispositivo",
+        lambda self: dispositivo,
+    )
+
+    monkeypatch.setattr(
+        ClassificadorBertweet,
+        "_obter_factory",
+        staticmethod(
+            lambda: (
+                lambda **kwargs: SimpleNamespace(
+                    predict=falhar
+                )
+            )
+        ),
+    )
+
+    clf = ClassificadorBertweet()
+
+    with pytest.raises(
+        RuntimeError, match="Falha inesperada"
+    ):
+        clf.prever("texto")
+
+    assert clf.dispositivo_ativo == dispositivo

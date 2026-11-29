@@ -292,15 +292,30 @@ class ClassificadorBertweet:
             "Memória insuficiente na GPU durante a inferência BERTweet. "
             "Recriando o analisador na CPU e repetindo o lote."
         )
+
+        backend = self.dispositivo_ativo.split(":")[0]
+
         self._analisador = None
         gc.collect()
+
         try:
             import torch
 
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
+            acelerador = getattr(torch, backend, None)
+
+            if acelerador is not None:
+                limpar_cache = getattr(
+                    acelerador, "empty_cache", None
+                )
+
+                if callable(limpar_cache):
+                    limpar_cache()
+
         except (ImportError, RuntimeError, AttributeError):
-            logger.debug("Não foi possível limpar o cache da GPU.", exc_info=True)
+            logger.debug(
+                "Não foi possível limpar o cache da GPU.",
+                exc_info=True,
+            )
 
         self._analisador = self._criar_analisador("cpu")
         self.dispositivo_ativo = "cpu"
@@ -411,7 +426,7 @@ class ClassificadorBertweet:
                 resultados = self._prever_lote(lote)
             except RuntimeError as erro:
                 if (
-                    self.dispositivo_ativo != "cuda"
+                    self.dispositivo_ativo.split(":")[0] not in {"cuda", "xpu", "mps"}
                     or self._factory is None
                     or not self._eh_erro_memoria_gpu(erro)
                 ):
