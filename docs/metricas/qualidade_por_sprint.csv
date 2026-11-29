@@ -1,0 +1,6 @@
+sprint,janela_de_integracao,defeitos,corrigidos_na_revisao,corrigidos_apos_integracao,issues_concluidas,defeitos_por_issue,cobertura_src_pct,linhas_src,testes_aprovados,testes_pulados,testes_falhas,sha_ci,execucao_ci,prs_de_correcao
+Sprint 1 + Sprint 2 + Sprint 3,... a 2026-11-03,2,0,2,16,0.12,96,472,145,0,0,5781253,41676555060,#36 #42
+Sprint 4,2026-11-03 a 2026-11-09,7,5,2,5,1.40,94,1601,538,0,0,b30c518,42717843771,#45 #46 #55 #56 #67 #68 #71
+Sprint 5,2026-11-09 a 2026-11-16,3,1,2,6,0.50,93,3176,837,0,0,0ce9b71,43700218190,#77 #87 #88
+Sprint 6,2026-11-16 a 2026-11-23,0,0,0,7,0.00,93,3434,913,1,0,f3e5715,44933135783,
+Sprint 7,2026-11-23 a 2026-11-30,1,0,1,6,0.17,92,4074,1165,1,0,7a1baf0,46201463499,#115

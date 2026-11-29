@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Burndown por issues da Sprint 6" font-family="sans-serif" font-size="12">
+<title>Burndown por issues da Sprint 6</title>
+<rect width="520" height="320" fill="#ffffff"/>
+<text x="260.0" y="24" text-anchor="middle" font-size="15" font-weight="bold">Burndown por issues: Sprint 6</text>
+<line x1="50" y1="250" x2="470" y2="250" stroke="#333"/>
+<line x1="50.0" y1="50.0" x2="470.0" y2="250.0" stroke="#9AA5B1" stroke-dasharray="5,4"/>
+<polyline points="50.0,50.0 120.0,50.0 190.0,50.0 260.0,50.0 330.0,50.0 400.0,50.0 470.0,50.0" fill="none" stroke="#D97706" stroke-width="2"/>
+<polyline points="50.0,78.6 120.0,78.6 190.0,78.6 260.0,78.6 330.0,107.1 400.0,107.1 470.0,135.7" fill="none" stroke="#2F6FB2" stroke-width="2.5"/>
+<circle cx="50.0" cy="78.6" r="3" fill="#2F6FB2"/>
+<text x="50.0" y="71.6" text-anchor="middle">6</text>
+<circle cx="120.0" cy="78.6" r="3" fill="#2F6FB2"/>
+<text x="120.0" y="71.6" text-anchor="middle">6</text>
+<circle cx="190.0" cy="78.6" r="3" fill="#2F6FB2"/>
+<text x="190.0" y="71.6" text-anchor="middle">6</text>
+<circle cx="260.0" cy="78.6" r="3" fill="#2F6FB2"/>
+<text x="260.0" y="71.6" text-anchor="middle">6</text>
+<circle cx="330.0" cy="107.1" r="3" fill="#2F6FB2"/>
+<text x="330.0" y="100.1" text-anchor="middle">5</text>
+<circle cx="400.0" cy="107.1" r="3" fill="#2F6FB2"/>
+<text x="400.0" y="100.1" text-anchor="middle">5</text>
+<circle cx="470.0" cy="135.7" r="3" fill="#2F6FB2"/>
+<text x="470.0" y="128.7" text-anchor="middle">4</text>
+<text x="50.0" y="268" text-anchor="middle">17/11</text>
+<text x="120.0" y="268" text-anchor="middle">18/11</text>
+<text x="190.0" y="268" text-anchor="middle">19/11</text>
+<text x="260.0" y="268" text-anchor="middle">20/11</text>
+<text x="330.0" y="268" text-anchor="middle">21/11</text>
+<text x="400.0" y="268" text-anchor="middle">22/11</text>
+<text x="470.0" y="268" text-anchor="middle">23/11</text>
+<rect x="50" y="290" width="12" height="12" fill="#2F6FB2"/>
+<text x="68" y="300">Issues abertas</text>
+<rect x="190" y="290" width="12" height="12" fill="#D97706"/>
+<text x="208" y="300">Escopo</text>
+<rect x="330" y="290" width="12" height="12" fill="#9AA5B1"/>
+<text x="348" y="300">Ideal</text>
+</svg>
