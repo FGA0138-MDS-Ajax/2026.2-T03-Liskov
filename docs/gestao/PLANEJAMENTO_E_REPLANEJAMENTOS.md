@@ -2,10 +2,14 @@
 
 - **Projeto:** SentIA — Análise de Sentimentos em Português
 - **Grupo:** Liskov — Turma 03 (MDS — UnB/FGA, 2026.2)
-- **Corte de referência:** `origin/developer` @ `1723a7d62d55fa98fbf6eaf5cc9da80650dbe920` (**13/11/2026**, auditado em **14/11/2026**)
+- **Corte de referência:** `origin/developer` @ `1723a7d62d55fa98fbf6eaf5cc9da80650dbe920` (**13/11/2026**, auditado em **14/11/2026**). **Atualizado em 29/11/2026 (#111, M-07)** com as datas efetivas das Sprints 1 a 7, o carry-over e os replanejamentos 5 e 6; as seções de 14/11 ficam preservadas como registro histórico.
 - **Finalidade:** Registrar o ciclo de vida adotado, o confronto entre o planejamento original (*Documento de Visão v1.0.0*, 30/09/2026) e a execução observada no GitHub, os eventos formais de replanejamento e as incoerências documentais em aberto para avaliação e correção antes da inspeção cruzada (**LAMPORT → LISKOV**).
 
 > [!IMPORTANT]
+> **Desde a decisão D-14 (24/11/2026), o progresso é contado por issues concluídas por Sprint, sem estimativa por
+> pontos.** As datas e contagens da seção 2.1 vêm do histórico de milestones do GitHub, coletado por
+> `scripts/metricas_sprints.py` e versionado em `docs/metricas/dados/`.
+>
 > Este documento **não fabrica** Story Points, velocidade histórica ou série diária de *burndown* retroativamente. Quando a evidência não existe nos registros do projeto, o campo aparece explicitamente como **`N/D`**. O término técnico ou merge de código antecipado também **não** equivale ao encerramento formal da Sprint nem ao aceite da Product Owner (PO).
 
 ---
@@ -50,13 +54,39 @@ A tabela abaixo confronta o plano original da **Tabela 2.3.1** (*Documento de Vi
 | **Sprint 6** | 17/11 – 23/11/2026 | 23/11/2026 | **Visualização e integração:** dashboard conectado à API com listagem (`#27`), gráficos (`#28`), resumo textual (`#29`), nuvem de palavras opcional (`#30`), responsividade (`#31`), QA T14–T17 (`#32`), login UI (`#59`), coleta UI (`#61`) | Parte do cliente HTTP, indicadores numéricos e tela admin já existe em `src/apresentacao/` (`#70`, `#71`, `#81`); **faltam no dashboard:** listagem paginada de textos, gráficos de distribuição, resumo textual narrativo e nuvem de palavras. **`#31` e `#59` marcados `CLOSED` (14/11); `#27–#30`, `#32`, `#61` `OPEN`.** | **Planejada (Futura)** *(código antecipado não conclui a Sprint 6 nem substitui testes visuais T14–T18 e aceite)* |
 | **Sprint 7** | 24/11 – 30/11/2026 | 30/11/2026 | **Finalização e entrega:** implantação pública (`#62`), teste de usabilidade (`#63`), atualização acadêmica Visão/Arquitetura (`#86`), reparos da inspeção | Dossiê técnico, métricas GQM regularizadas e propostas de revisão já integrados na `developer` (PRs `#90`, `#91`, `#92` e `#94`). **`#62`, `#63` e `#86` `OPEN`.** | **Planejada (Futura)** *(aguarda conclusão da Sprint 5–6, inspeção LAMPORT e reparos)* |
 
+### 2.1 Datas efetivas e carry-over (atualizado em 29/11/2026)
+
+A tabela confronta o período da Visão v1.0.0 com o prazo do milestone, a data em que a última issue da Sprint
+fechou e o carry-over. As contagens são de **issues** (sem PRs) e seguem as definições do
+[Plano GQM](../metricas/PLANO_GQM_VIGENTE.md), Q2.1 a Q2.3.
+
+**Quadro 1 — Execução efetiva das Sprints**
+
+| Sprint | Período na Visão v1.0.0 | Prazo do milestone | Última issue fechada | Milestone encerrado | Comprometidas → concluídas | Carry-over para a Sprint seguinte | Situação |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sprint 1 | 13/10 – 19/10 | 03/11 | 03/11 | 10/11 | 4 → 4 | — | Concluída com o prazo estendido no Replanejamento 1 |
+| Sprint 2 | 20/10 – 26/10 | 03/11 | 10/11 | 10/11 | 10 → 10 | — | Concluída 7 dias depois do prazo do milestone, sem trocar de milestone |
+| Sprint 3 | 27/10 – 02/11 | 02/11 | 09/11 | 10/11 | 2 → 2 | — | Milestone criado no próprio prazo (02/11); concluída em 09/11 |
+| Sprint 4 | 03/11 – 09/11 | 09/11 | 14/11 | 16/11 | 5 → 5 | — | Concluída 5 dias depois do prazo, dentro do mesmo milestone |
+| Sprint 5 | 10/11 – 16/11 | 16/11 | 15/11 | 23/11 | 7 → 6 | #26 | Concluída no prazo; a #60, planejada na Sprint 6, foi entregue antes e contada aqui |
+| Sprint 6 | 17/11 – 23/11 | 23/11 | 24/11 | 24/11 | 12 → 7 (1 antecipada) | #26, #30, #31, #32 | Desvio de cumprimento (63,6%); quatro issues passaram para a Sprint 7 |
+| Sprint 7 | 24/11 – 30/11 | 30/11 | em andamento | aberto | 13 → 6 em 29/11 | — | Parcial: abertas #32, #62, #63, #86, #110, #111 e #112 |
+
+Fonte: milestones e eventos das issues no GitHub, retrato de 29/11/2026
+(`docs/metricas/dados/github-2026-11-29.json`); Visão v1.0.0, Tabela 2.3.1.
+
+**Leitura.** Nas Sprints 1 a 4, o cumprimento foi de 100%, mas com atraso: as issues fecharam depois do prazo e
+continuaram no mesmo milestone, sem registro de carry-over. A partir da Sprint 5, o atraso passou a aparecer como
+troca de milestone (carry-over explícito). A análise de cada Sprint está em
+[`REGISTRO_E_ANALISE.md`](../metricas/REGISTRO_E_ANALISE.md).
+
 ### Indicadores quantitativos de Sprint
 
 | Métrica de Planejamento | Valor Observado | Fonte / Observação |
 | --- | --- | --- |
-| Story Points planejados por Sprint | **`N/D`** | Não há estimativa de Story Points registrada no *Documento de Visão v1.0.0* nem nas issues. |
-| Velocidade real (SP / Sprint) | **`N/D`** | Impossível calcular sem pontuação original; contagem de PRs **não** deve ser convertida em velocidade. |
-| Série histórica diária de *Burndown* | **`N/D`** | Sem registro diário de esforço/pontos restantes. |
+| Story Points planejados por Sprint | **Não se aplica (D-14)** | A equipe não estima por pontos; o progresso é contado por issues concluídas por Sprint, em [`velocidade_equipe.csv`](../metricas/velocidade_equipe.csv). |
+| Issues concluídas por Sprint (D-14) | **4, 10, 2, 5, 6, 7 e 6 (Sprint 7 parcial em 29/11)** | Contagem de issues, sem PRs; contagem de PRs **não** é convertida em velocidade. Ver [`velocidade_equipe.csv`](../metricas/velocidade_equipe.csv). |
+| *Burndown* diário por issues | **Sprints 5, 6 e 7** | Reconstruído dos horários de entrada no milestone e de fechamento registrados pelo GitHub, em [`graficos/`](../metricas/graficos/). Nas Sprints 1 a 4, os milestones foram replanejados, e o burndown diário fica **`N/D`**. |
 | GitHub Projects (quadro Kanban) | **Acesso externo indisponível** | Token local da CLI (`gh`) não possui escopo `read:project`; auditoria baseada em *Issues*, *Milestones* e *Pull Requests*. |
 | Issues cadastradas no repositório | **46 issues** (`#1–#4`, `#5–#14`, `#16–#32`, `#49–#54`, `#57–#63`, `#85–#86`) | **25 fechadas** e **21 abertas** até 14/11/2026. |
 
@@ -96,6 +126,32 @@ A Seção 2.6 do *Documento de Visão v1.0.0* (p. 16) estabelece como gatilhos f
 - **O que mudou:**
   - Reconhecimento formal de que o desempenho por classe e a mudança de domínio (**TweetSentBR** → **BPSAD**) precisam de evidência reprodutível (`#85` / PR `#89`, ainda aberto com `67,70%` de acurácia e `0,5543` F1-macro reportados pelo autor para BERTweet em amostra de 10k textos, abaixo dos `~80%` de `RNF01`).
   - Organização do pacote de evidências auditáveis antes da entrega ao grupo inspetor (**LAMPORT**), separando rigorosamente o que está integrado em `1723a7d`, o que opera apenas em memória/mock e o que depende de deliberação da PO.
+
+### Replanejamento 5 — 16/11 a 24/11/2026: Sprint 6, ajuste fino do BERTweet e carry-over para a Sprint 7
+
+- **Evidências:** issues `#102` e `#103` (GPU e ajuste fino); PRs `#101` (listagem), `#105` (GPU), `#106` (gráfico), `#108` (resumo) e `#109` (seleção do modelo); reunião de fechamento da
+  Sprint 6 em 23/11 (ata 3), com as decisões D-01 a D-15 ratificadas pela PO em 24/11 e registradas na `#86`.
+- **O que mudou:**
+  - Entraram na Sprint 6 o uso da GPU (`#102`) e o ajuste fino do BERTweet (`#103`). O modelo ajustado chegou a 77,80% no
+    PC1 do BPSAD, abaixo da meta de 80%, e caiu no TweetSentBR; o **modelo original continua na API** (D-03).
+  - A validação das consultas (`#26`), a nuvem de palavras (`#30`), a responsividade (`#31`) e a validação do dashboard
+    (`#32`) passaram para a Sprint 7 (carry-over).
+  - Foram criadas as issues de reparo da inspeção para a Sprint 7: GC (`#110`), métricas (`#111`) e testes (`#112`).
+  - O progresso passou a ser contado por issues concluídas por Sprint, sem pontos (D-14).
+
+### Replanejamento 6 — 25/11 a 28/11/2026: busca do Usuário no X, painel de alta fidelidade e reunião adiada
+
+- **Evidências:** reunião de 25/11 (ata 4); issues `#113`, `#120` e `#121`; PRs `#114`, `#122` a `#127`; decisões da PO
+  registradas na `#86` em 28/11 (D-16 a D-19 e atualizações da D-01, D-08, D-09 e D-10).
+- **O que mudou:**
+  - **D-01 ampliada:** o Usuário passou a poder completar a pesquisa com o XFetch até 50 textos (`#120`), com limite de 15
+    buscas por dia e cache de 30 dias.
+  - A equipe aprovou o protótipo de alta fidelidade, e a PO decidiu pelo tema claro e escuro (`#121`). Em 27/11, a evolução
+    no período entrou no painel, e a `#30` passou a ser um gráfico de barras de termos frequentes, no lugar da nuvem.
+  - O deploy (`#62`) passou para o Renato, com o ambiente local documentado como plano B (D-10).
+  - A reunião e o ensaio de sexta (27/11) não aconteceram e passaram para sábado (28/11).
+  - Os PRs `#124` e `#125` estavam empilhados e foram integrados nas branches da Sprint, não na `developer`. O PR `#126`
+    levou o mesmo código para a `developer` em 28/11.
 
 ---
 
