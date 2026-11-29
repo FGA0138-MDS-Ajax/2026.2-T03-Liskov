@@ -47,7 +47,7 @@ O dispositivo de inferência do BERTweet é configurado pelas variáveis de ambi
 
 | Variável | Descrição | Padrão |
 |---|---|---|
-| `SENTIA_DISPOSITIVO` | Dispositivo de execução: `cpu`, `cuda` ou `auto`. | `cpu` |
+| `SENTIA_DISPOSITIVO` | Dispositivo de execução: `cpu`, `cuda`, `auto`, `xpu` ou `mps`. | `cpu` |
 | `SENTIA_GPU_INDEX` | Índice físico da GPU selecionada. | `0` |
 
 Se o runtime da GPU já tiver sido inicializado antes da seleção de uma GPU física diferente do índice zero, será necessário reiniciar o processo. Nesse cenário, o modo auto utiliza a CPU; o modo cuda informa o erro.
@@ -57,6 +57,10 @@ Os modos de execução são:
 - `cpu`: executa a inferência no processador, utilizando precisão FP32.
 - `cuda`: exige uma GPU compatível e gera erro se ela não estiver disponível. Na GPU, o modelo utiliza precisão FP16.
 - `auto`: seleciona a GPU quando disponível e utiliza a CPU como alternativa.
+- `xpu`: execução experimental em GPUs Intel compatíveis, utilizando FP32.
+- `mps`: execução experimental em dispositivos Apple compatíveis, utilizando FP32.
+
+Os backends XPU e MPS possuem testes simulados, mas ainda não foram validados em hardware real.
 
 Em máquinas com múltiplas GPUs, `SENTIA_GPU_INDEX` permite selecionar a placa desejada. O dispositivo lógico pode aparecer como `cuda:0`, mesmo quando outra GPU física foi selecionada, devido ao isolamento dos dispositivos pelo PyTorch.
 

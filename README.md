@@ -160,7 +160,7 @@ Execute somente aquele correspondente ao seu hardware.
 |---|---|---|
 | CPU | `--backend cpu` | `cpu` |
 | NVIDIA | `--backend cu132` | `cuda` |
-| AMD compatível | `--backend rocm7.2` | `cuda` |
+| AMD compatível | Instalação manual via índice ROCm | `cuda` |
 | Intel compatível | `--backend xpu` | `xpu` |
 | Apple Silicon | Instalação padrão do PyTorch no macOS | `mps` |
 
@@ -170,8 +170,8 @@ Exemplos de instalação manual:
 # NVIDIA CUDA
 uv run --no-sync python scripts/configurar_pytorch.py --backend cu132
 
-# AMD ROCm
-uv run --no-sync python scripts/configurar_pytorch.py --backend rocm7.2
+# AMD ROCm (Linux e hardware compatível)
+uv pip install --reinstall-package torch "torch==2.15.0" --index https://download.pytorch.org/whl/rocm7.14
 
 # Intel XPU (experimental)
 uv run --no-sync python scripts/configurar_pytorch.py --backend xpu
@@ -279,6 +279,7 @@ Copie o valor impresso em `SENTIA_ADMIN_SENHA_HASH` para o `.env`. Em seguida, i
 ```powershell
 uv run uvicorn src.servico.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+Caso tenha configurado uma distribuição personalizada do PyTorch para GPU, utilize `uv run --no-sync` no lugar de `uv run` para preservar o backend instalado.
 
 Verifique a saúde em [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health). A documentação interativa da API fica em [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
@@ -308,7 +309,7 @@ Acesse [http://localhost:8501](http://localhost:8501). Para o painel consultar e
 | `SENTIA_SESSAO_MINUTOS` | Duração das sessões administrativas. |
 | `SENTIA_LIMITE_CSV_MB` | Limite de tamanho dos arquivos CSV enviados. |
 | `SENTIA_LIMITE_COLETA` | Limite de textos por coleta. |
-| `SENTIA_DISPOSITIVO` | `cpu`, `cuda` ou `auto`; define o dispositivo de inferência do BERTweet. Padrão: `cpu`. |
+| `SENTIA_DISPOSITIVO` | `cpu`, `cuda`, `auto`, `xpu` ou `mps`; define o dispositivo de inferência do BERTweet. Padrão: `cpu`. XPU e MPS são experimentais. |
 | `SENTIA_GPU_INDEX` | Índice físico da GPU selecionada para a inferência do BERTweet. Padrão: `0`. |
 | `XFETCH_API_KEY` | Chave opcional do serviço externo XFetch; pode envolver cobrança. |
 

@@ -28,7 +28,8 @@ class ClassificadorBertweet:
     Entradas devem ser strings não vazias. Uma string isolada é tratada como
     um único texto; uma coleção vazia retorna uma lista vazia.
 
-    ``SENTIA_DISPOSITIVO`` aceita ``cpu`` (padrão), ``cuda`` ou ``auto``.
+    ``SENTIA_DISPOSITIVO`` aceita ``cpu`` (padrão), ``cuda``,
+    ``auto``, ``xpu`` ou ``mps``. XPU e MPS são experimentais.
     ``SENTIA_GPU_INDEX`` seleciona o índice físico da GPU (padrão: 0).
 
     Um analisador injetado é usado exatamente como recebido; seleção de
