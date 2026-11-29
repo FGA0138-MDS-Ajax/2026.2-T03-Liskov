@@ -1,0 +1,1776 @@
+{
+ "repositorio": "FGA0138-MDS-Ajax/2026.2-T03-Liskov",
+ "coletado_em": "2026-11-29T10:08:46+00:00",
+ "issues": [
+  {
+   "numero": 121,
+   "titulo": "[UI] Painel com o protótipo de alta fidelidade e tema claro e escuro",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-26T13:34:28Z",
+   "fechada_em": "2026-11-28T23:37:09Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 120,
+   "titulo": "[Painel/API] Usuário completa a pesquisa por assunto com textos recentes do XFetch (mínimo de 50)",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-26T13:34:24Z",
+   "fechada_em": "2026-11-28T23:37:04Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 113,
+   "titulo": "[Painel/API] Usuário filtra as análises por assunto",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-24T17:11:47Z",
+   "fechada_em": "2026-11-28T23:02:42Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 112,
+   "titulo": "[QA] Execução e registro dos testes para a documentação final",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-23T21:53:53Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 111,
+   "titulo": "[Métricas] Coletar e analisar as métricas de processo e do modelo por Sprint",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-23T21:53:47Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 110,
+   "titulo": "[GC] Repositório conforme o plano de gestão de configuração",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-23T21:53:40Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 103,
+   "titulo": "[RNF01][US08] Refinar o BERTweet (ajuste fino e calibração) para se aproximar da meta de 80%",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-17T03:02:40Z",
+   "fechada_em": "2026-11-24T16:56:45Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 102,
+   "titulo": "[ML][Desempenho] Usar a GPU na inferência do BERTweet, com volta automática ao processador",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-17T03:02:36Z",
+   "fechada_em": "2026-11-24T16:56:41Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 86,
+   "titulo": "[Docs] Documentação final v1.2.0: Visão e Arquitetura com as correções do professor e da inspeção",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-12T20:46:38Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 85,
+   "titulo": "[RNF01][US08] Reproduzir a avaliação do BERTweet no BPSAD e publicar métricas por classe",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-12T20:46:34Z",
+   "fechada_em": "2026-11-15T03:44:06Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 63,
+   "titulo": "[QA][Métrica 3.1] Executar teste de usabilidade do dashboard",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-08T00:24:49Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 62,
+   "titulo": "[Infra] Publicar o painel e a API na web",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-08T00:24:47Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 61,
+   "titulo": "[RF02][US23] Iniciar coleta e análise pelo painel",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-08T00:24:45Z",
+   "fechada_em": "2026-11-23T22:12:58Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 60,
+   "titulo": "[RF01][US22] Importar dataset pelo painel",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-08T00:24:43Z",
+   "fechada_em": "2026-11-10T23:40:07Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 59,
+   "titulo": "[US21][T03] Exibir a administração somente após login",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-08T00:24:41Z",
+   "fechada_em": "2026-11-14T21:22:21Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 58,
+   "titulo": "[API][T03] Autenticar o Administrador na API",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-08T00:24:40Z",
+   "fechada_em": "2026-11-15T00:54:37Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 57,
+   "titulo": "[Épico][E08] Administração com login",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-08T00:24:38Z",
+   "fechada_em": "2026-11-11T00:23:41Z",
+   "milestone": null
+  },
+  {
+   "numero": 54,
+   "titulo": "[Épico][E06] Visualização dos resultados",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-07T20:41:06Z",
+   "fechada_em": null,
+   "milestone": null
+  },
+  {
+   "numero": 53,
+   "titulo": "[Épico][E05] Consulta e filtragem",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-07T20:40:57Z",
+   "fechada_em": "2026-11-26T12:46:32Z",
+   "milestone": null
+  },
+  {
+   "numero": 52,
+   "titulo": "[Épico][E04] Persistência e disponibilização das análises",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-07T20:40:43Z",
+   "fechada_em": "2026-11-24T01:54:33Z",
+   "milestone": null
+  },
+  {
+   "numero": 51,
+   "titulo": "[Épico][E03] Análise de sentimentos",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-07T20:40:34Z",
+   "fechada_em": "2026-11-12T20:18:03Z",
+   "milestone": null
+  },
+  {
+   "numero": 50,
+   "titulo": "[Épico][E02] Preparação dos dados textuais",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-07T20:40:24Z",
+   "fechada_em": "2026-11-12T20:17:30Z",
+   "milestone": null
+  },
+  {
+   "numero": 49,
+   "titulo": "[Épico][E01] Aquisição de dados",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-07T20:40:15Z",
+   "fechada_em": "2026-11-10T22:29:36Z",
+   "milestone": null
+  },
+  {
+   "numero": 32,
+   "titulo": "[QA][T14-T17] Validar dashboard, gráficos, filtros e resumo integrado",
+   "estado": "OPEN",
+   "motivo": "",
+   "criada_em": "2026-11-02T21:50:13Z",
+   "fechada_em": null,
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 31,
+   "titulo": "[UI] Garantir legibilidade e responsividade do dashboard",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:11Z",
+   "fechada_em": "2026-11-26T12:42:30Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 30,
+   "titulo": "[RF16][US17] Visualizar nuvem de palavras (opcional)",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:10Z",
+   "fechada_em": "2026-11-29T02:33:36Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 29,
+   "titulo": "[RF15][US16] Exibir resumo textual das análises no dashboard",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:09Z",
+   "fechada_em": "2026-11-24T16:56:38Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 28,
+   "titulo": "[RF14][US15] Exibir gráficos de distribuição dos sentimentos",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:07Z",
+   "fechada_em": "2026-11-24T16:56:35Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 27,
+   "titulo": "[RF13][US14] Integrar dashboard Streamlit à API e listagem de análises",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:06Z",
+   "fechada_em": "2026-11-21T15:29:37Z",
+   "milestone": "Sprint 6"
+  },
+  {
+   "numero": 26,
+   "titulo": "[QA][T11-T13] Validar consultas e filtros na API",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:04Z",
+   "fechada_em": "2026-11-26T12:42:25Z",
+   "milestone": "Sprint 7"
+  },
+  {
+   "numero": 25,
+   "titulo": "[RF12][US13] Filtrar análises por sentimento",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:50:01Z",
+   "fechada_em": "2026-11-15T00:53:34Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 24,
+   "titulo": "[RF11][US12] Filtrar análises por intervalo temporal",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:59Z",
+   "fechada_em": "2026-11-15T00:52:59Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 23,
+   "titulo": "[RF10][US11] Consultar histórico de análises com paginação",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:57Z",
+   "fechada_em": "2026-11-15T00:52:24Z",
+   "milestone": "Sprint 5"
+  },
+  {
+   "numero": 22,
+   "titulo": "[QA][T09-T10] Testar persistência MongoDB e API FastAPI",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:55Z",
+   "fechada_em": "2026-11-15T00:51:00Z",
+   "milestone": "Sprint 4"
+  },
+  {
+   "numero": 21,
+   "titulo": "[RF09][US10] Implementar API FastAPI de análise e disponibilização básica",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:53Z",
+   "fechada_em": "2026-11-15T00:50:20Z",
+   "milestone": "Sprint 4"
+  },
+  {
+   "numero": 20,
+   "titulo": "[RF08][US09] Persistir análises e metadados no MongoDB",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:51Z",
+   "fechada_em": "2026-11-15T00:49:37Z",
+   "milestone": "Sprint 4"
+  },
+  {
+   "numero": 19,
+   "titulo": "[Integração] Definir contrato único entre datasets, ML, MongoDB e API",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:50Z",
+   "fechada_em": "2026-11-11T19:56:51Z",
+   "milestone": "Sprint 4"
+  },
+  {
+   "numero": 18,
+   "titulo": "[Infra] Alinhar developer à main, ativar CI e documentar execução",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-11-02T21:49:48Z",
+   "fechada_em": "2026-11-15T00:48:38Z",
+   "milestone": "Sprint 4"
+  },
+  {
+   "numero": 17,
+   "titulo": "[RNF01][US08] Avaliar BERTweet com dataset independente e comparar modelos",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-29T15:38:38Z",
+   "fechada_em": "2026-11-09T22:04:38Z",
+   "milestone": "Sprint 3"
+  },
+  {
+   "numero": 16,
+   "titulo": "[RF07][US07] Integrar classificador BERTweet pré-treinado ao SentIA",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-29T15:38:36Z",
+   "fechada_em": "2026-11-09T22:06:01Z",
+   "milestone": "Sprint 3"
+  },
+  {
+   "numero": 14,
+   "titulo": "[Frontend] Montar protótipo visual do dashboard com mocks",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:45:02Z",
+   "fechada_em": "2026-11-10T22:16:37Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 13,
+   "titulo": "[Frontend] Preparar aplicação base em Streamlit",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:59Z",
+   "fechada_em": "2026-11-09T22:02:50Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 12,
+   "titulo": "[Banco] Configurar MongoDB e validar conexão via pymongo",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:57Z",
+   "fechada_em": "2026-11-07T02:54:26Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 11,
+   "titulo": "[Banco] Documentar esquema MongoDB compatível com BERTweet e datasets heterogêneos",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:55Z",
+   "fechada_em": "2026-11-04T20:04:09Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 10,
+   "titulo": "[Testes] Validar entrada, tokenização e inferência BERTweet com pytest",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:52Z",
+   "fechada_em": "2026-11-10T23:26:54Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 9,
+   "titulo": "[Integração][ML] Encadear pipeline de inferência BERTweet em lote",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:50Z",
+   "fechada_em": "2026-11-10T23:27:23Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 8,
+   "titulo": "[RF06][US06] Integrar tokenização/representação do BERTweet e preservar baseline TF-IDF",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:47Z",
+   "fechada_em": "2026-11-06T22:23:27Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 7,
+   "titulo": "[RF05][US05] Reavaliar stemming na estratégia BERTweet",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:44Z",
+   "fechada_em": "2026-11-06T22:23:24Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 6,
+   "titulo": "[RF04][US04] Reavaliar stopwords na estratégia BERTweet",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:42Z",
+   "fechada_em": "2026-11-10T23:27:29Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 5,
+   "titulo": "[RF03][US03] Preparar entradas textuais compatíveis com BERTweet",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:38Z",
+   "fechada_em": "2026-11-09T22:03:51Z",
+   "milestone": "Sprint 2"
+  },
+  {
+   "numero": 4,
+   "titulo": "[Testes] Validar aquisição e importação de dados",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:34Z",
+   "fechada_em": "2026-11-03T16:41:00Z",
+   "milestone": "Sprint 1"
+  },
+  {
+   "numero": 3,
+   "titulo": "[Dados] Definir, inspecionar e documentar dataset independente para avaliação",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:31Z",
+   "fechada_em": "2026-11-03T16:40:57Z",
+   "milestone": "Sprint 1"
+  },
+  {
+   "numero": 2,
+   "titulo": "[RF01][US01] Implementar importação de datasets CSV",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:28Z",
+   "fechada_em": "2026-11-03T16:40:55Z",
+   "milestone": "Sprint 1"
+  },
+  {
+   "numero": 1,
+   "titulo": "[RF02][US02] Implementar módulo de aquisição de textos",
+   "estado": "CLOSED",
+   "motivo": "COMPLETED",
+   "criada_em": "2026-10-20T21:44:25Z",
+   "fechada_em": "2026-11-03T00:05:15Z",
+   "milestone": "Sprint 1"
+  }
+ ],
+ "eventos": {
+  "121": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-26T13:34:29Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-28T23:37:10Z"
+   }
+  ],
+  "120": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-26T13:34:24Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-27T20:41:41Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-28T00:46:00Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-28T23:37:04Z"
+   }
+  ],
+  "113": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-24T17:11:47Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-27T20:41:54Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-28T00:46:08Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-28T23:02:42Z"
+   }
+  ],
+  "112": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-23T21:53:53Z"
+   }
+  ],
+  "111": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-23T21:53:47Z"
+   }
+  ],
+  "110": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-23T21:53:41Z"
+   }
+  ],
+  "103": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-17T03:02:41Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-24T16:56:45Z"
+   }
+  ],
+  "102": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-17T03:02:36Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-24T16:56:42Z"
+   }
+  ],
+  "86": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-12T20:46:38Z"
+   }
+  ],
+  "85": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-12T20:46:35Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T03:44:06Z"
+   }
+  ],
+  "63": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-08T00:24:49Z"
+   }
+  ],
+  "62": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-08T00:24:47Z"
+   }
+  ],
+  "61": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-08T00:24:45Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-11T00:22:32Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-11T21:32:30Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-16T18:12:26Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-16T18:12:32Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-23T22:13:00Z"
+   }
+  ],
+  "60": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-08T00:24:43Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-10T23:39:41Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-10T23:39:42Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T23:40:09Z"
+   }
+  ],
+  "59": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-08T00:24:41Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-11T00:22:43Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-11T21:32:26Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-14T21:22:22Z"
+   }
+  ],
+  "58": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-08T00:24:40Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:54:37Z"
+   }
+  ],
+  "57": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-11T00:23:41Z"
+   }
+  ],
+  "54": [],
+  "53": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-26T12:46:33Z"
+   }
+  ],
+  "52": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-24T01:54:34Z"
+   }
+  ],
+  "51": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-12T20:18:03Z"
+   }
+  ],
+  "50": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-12T20:17:31Z"
+   }
+  ],
+  "49": [
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T22:29:36Z"
+   }
+  ],
+  "32": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:14Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-24T16:57:00Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-24T16:57:00Z"
+   }
+  ],
+  "31": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:12Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-14T21:22:20Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-23T21:52:19Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-23T21:52:21Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-23T21:52:21Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-26T12:42:31Z"
+   }
+  ],
+  "30": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:10Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-23T21:45:36Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-23T21:45:36Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-29T02:33:37Z"
+   }
+  ],
+  "29": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:09Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-24T16:56:38Z"
+   }
+  ],
+  "28": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:07Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-24T16:56:35Z"
+   }
+  ],
+  "27": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-02T21:50:06Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-21T15:29:38Z"
+   }
+  ],
+  "26": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-02T21:50:04Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-23T21:10:37Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-23T21:10:38Z"
+   },
+   {
+    "evento": "demilestoned",
+    "milestone": "Sprint 6",
+    "quando": "2026-11-24T16:56:58Z"
+   },
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 7",
+    "quando": "2026-11-24T16:56:58Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-26T12:42:26Z"
+   }
+  ],
+  "25": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-02T21:50:01Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:53:34Z"
+   }
+  ],
+  "24": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-02T21:49:59Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:52:59Z"
+   }
+  ],
+  "23": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 5",
+    "quando": "2026-11-02T21:49:57Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:52:25Z"
+   }
+  ],
+  "22": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 4",
+    "quando": "2026-11-02T21:49:55Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:51:00Z"
+   }
+  ],
+  "21": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 4",
+    "quando": "2026-11-02T21:49:54Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:50:20Z"
+   }
+  ],
+  "20": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 4",
+    "quando": "2026-11-02T21:49:52Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:49:37Z"
+   }
+  ],
+  "19": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 4",
+    "quando": "2026-11-02T21:49:50Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-11T19:56:52Z"
+   }
+  ],
+  "18": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 4",
+    "quando": "2026-11-02T21:49:48Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-15T00:48:39Z"
+   }
+  ],
+  "17": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 3",
+    "quando": "2026-11-02T21:49:40Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-06T22:23:30Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-09T21:35:08Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-09T22:04:40Z"
+   }
+  ],
+  "16": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 3",
+    "quando": "2026-11-02T21:49:38Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-09T22:06:03Z"
+   }
+  ],
+  "14": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:45:02Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-09T22:03:06Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-10T22:15:53Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T22:16:37Z"
+   }
+  ],
+  "13": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:59Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-09T22:02:51Z"
+   }
+  ],
+  "12": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:57Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-07T02:54:26Z"
+   }
+  ],
+  "11": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:55Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-04T20:04:11Z"
+   }
+  ],
+  "10": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:52Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T23:26:55Z"
+   }
+  ],
+  "9": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:50Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T23:27:24Z"
+   }
+  ],
+  "8": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:47Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-06T22:23:28Z"
+   }
+  ],
+  "7": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:44Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-06T22:23:26Z"
+   }
+  ],
+  "6": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:42Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-10T23:27:29Z"
+   }
+  ],
+  "5": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 2",
+    "quando": "2026-10-20T21:44:38Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-09T22:03:53Z"
+   }
+  ],
+  "4": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 1",
+    "quando": "2026-10-20T21:44:35Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-02T23:21:28Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-03T16:00:46Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-03T16:41:01Z"
+   }
+  ],
+  "3": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 1",
+    "quando": "2026-10-20T21:44:31Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-03T00:12:34Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-03T16:00:43Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-03T16:40:59Z"
+   }
+  ],
+  "2": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 1",
+    "quando": "2026-10-20T21:44:28Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-02T21:53:50Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-02T21:54:12Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-02T21:54:13Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-02T22:30:02Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-02T23:18:19Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-02T23:21:05Z"
+   },
+   {
+    "evento": "reopened",
+    "milestone": null,
+    "quando": "2026-11-03T16:00:40Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-03T16:40:56Z"
+   }
+  ],
+  "1": [
+   {
+    "evento": "milestoned",
+    "milestone": "Sprint 1",
+    "quando": "2026-10-20T21:44:25Z"
+   },
+   {
+    "evento": "closed",
+    "milestone": null,
+    "quando": "2026-11-03T00:05:15Z"
+   }
+  ]
+ },
+ "milestones": [
+  {
+   "titulo": "Sprint 3",
+   "prazo": "2026-11-02T00:00:00Z",
+   "criado_em": "2026-11-02T21:49:35Z"
+  },
+  {
+   "titulo": "Sprint 1",
+   "prazo": "2026-11-03T00:00:00Z",
+   "criado_em": "2026-10-20T21:44:19Z"
+  },
+  {
+   "titulo": "Sprint 2",
+   "prazo": "2026-11-03T00:00:00Z",
+   "criado_em": "2026-10-20T21:44:20Z"
+  },
+  {
+   "titulo": "Sprint 4",
+   "prazo": "2026-11-09T00:00:00Z",
+   "criado_em": "2026-11-02T21:49:36Z"
+  },
+  {
+   "titulo": "Sprint 5",
+   "prazo": "2026-11-16T00:00:00Z",
+   "criado_em": "2026-11-02T21:49:36Z"
+  },
+  {
+   "titulo": "Sprint 6",
+   "prazo": "2026-11-23T00:00:00Z",
+   "criado_em": "2026-11-02T21:49:37Z"
+  },
+  {
+   "titulo": "Sprint 7",
+   "prazo": "2026-11-30T00:00:00Z",
+   "criado_em": "2026-11-07T20:40:12Z"
+  }
+ ],
+ "prs_integrados": [
+  {
+   "numero": 126,
+   "titulo": "feat(painel,api): integrar #120 e #121 na developer (PRs #124 e #125 já aprovados)",
+   "integrado_em": "2026-11-28T23:24:34Z",
+   "base": "developer"
+  },
+  {
+   "numero": 125,
+   "titulo": "feat(painel,api): painel de alta fidelidade com tema claro e escuro, termos e evolução (#121, #30)",
+   "integrado_em": "2026-11-28T02:49:38Z",
+   "base": "feat/issue-120-busca-usuario-x"
+  },
+  {
+   "numero": 124,
+   "titulo": "feat(painel,api): permitir que o Usuário complete a pesquisa com o X (#120)",
+   "integrado_em": "2026-11-28T02:49:22Z",
+   "base": "feat/issue-113-filtro-assunto"
+  },
+  {
+   "numero": 123,
+   "titulo": "feat(painel,api): filtrar as análises por assunto (#113)",
+   "integrado_em": "2026-11-28T02:49:06Z",
+   "base": "developer"
+  },
+  {
+   "numero": 122,
+   "titulo": "docs(frontend): registrar telas do tema claro e escuro",
+   "integrado_em": "2026-11-26T15:21:21Z",
+   "base": "developer"
+  },
+  {
+   "numero": 119,
+   "titulo": "test(api): validar consultas e filtros com MongoDB real (#26)",
+   "integrado_em": "2026-11-26T12:40:17Z",
+   "base": "developer"
+  },
+  {
+   "numero": 118,
+   "titulo": "docs(frontend): registrar evidências do T18 de responsividade (#31)",
+   "integrado_em": "2026-11-26T12:40:42Z",
+   "base": "developer"
+  },
+  {
+   "numero": 117,
+   "titulo": "docs(atas): adicionar atas das reuniões de 23/11 e 25/11",
+   "integrado_em": "2026-11-26T11:31:35Z",
+   "base": "docs"
+  },
+  {
+   "numero": 116,
+   "titulo": "docs: adicionar análise de erros do BERTweet M-04",
+   "integrado_em": "2026-11-26T12:41:09Z",
+   "base": "developer"
+  },
+  {
+   "numero": 115,
+   "titulo": "fix(ml): fixar revisão do checkpoint BERTweet — R-08 (#110)",
+   "integrado_em": "2026-11-26T01:39:48Z",
+   "base": "developer"
+  },
+  {
+   "numero": 114,
+   "titulo": "docs(frontend): registrar telas atuais e proposta de wireframe",
+   "integrado_em": "2026-11-25T22:54:54Z",
+   "base": "developer"
+  },
+  {
+   "numero": 109,
+   "titulo": "feat: permitir seleção de modelo BERTweet",
+   "integrado_em": "2026-11-24T16:25:04Z",
+   "base": "developer"
+  },
+  {
+   "numero": 108,
+   "titulo": "feat(frontend): resumo textual das análises no dashboard (#29)",
+   "integrado_em": "2026-11-21T18:00:39Z",
+   "base": "developer"
+  },
+  {
+   "numero": 106,
+   "titulo": " feat(frontend): gráfico de distribuição dos sentimentos no dashboard (#28)",
+   "integrado_em": "2026-11-21T17:42:06Z",
+   "base": "developer"
+  },
+  {
+   "numero": 105,
+   "titulo": "feat: adicionar suporte a inferencia GPU no BERTweet",
+   "integrado_em": "2026-11-21T17:41:44Z",
+   "base": "developer"
+  },
+  {
+   "numero": 104,
+   "titulo": "docs(pages): publica os Documentos de Visão e de Arquitetura (v1.0.0 e v1.1.0)",
+   "integrado_em": "2026-11-17T13:46:04Z",
+   "base": "docs"
+  },
+  {
+   "numero": 101,
+   "titulo": "feat(frontend): listagem paginada de análises no dashboard (#27)",
+   "integrado_em": "2026-11-17T13:54:36Z",
+   "base": "developer"
+  },
+  {
+   "numero": 100,
+   "titulo": "Subir developer para main",
+   "integrado_em": "2026-11-15T09:47:51Z",
+   "base": "main"
+  },
+  {
+   "numero": 99,
+   "titulo": "Atualiza documentação e organização do projeto",
+   "integrado_em": "2026-11-15T09:38:27Z",
+   "base": "developer"
+  },
+  {
+   "numero": 96,
+   "titulo": "feat: unifica persistência de análises, datasets, corpus e cache híbrido no MongoDB",
+   "integrado_em": "2026-11-15T03:57:00Z",
+   "base": "developer"
+  },
+  {
+   "numero": 95,
+   "titulo": "docs(inspecao): consolida links relativos e estado pós-merge (#90-#92, #94)",
+   "integrado_em": "2026-11-15T00:27:35Z",
+   "base": "developer"
+  },
+  {
+   "numero": 94,
+   "titulo": "docs(gqm): regulariza F1 por classe, M3 temporal e faixas historicas",
+   "integrado_em": "2026-11-14T23:58:23Z",
+   "base": "developer"
+  },
+  {
+   "numero": 93,
+   "titulo": "docs(mkdocs): atualiza inicio e navegacao do portal para estado pos-PC1 e inspecao",
+   "integrado_em": "2026-11-15T00:42:16Z",
+   "base": "docs"
+  },
+  {
+   "numero": 92,
+   "titulo": "docs(inspecao,gestao): consolida dossie de inspecao, gestao e indices pos-PC1",
+   "integrado_em": "2026-11-15T00:01:31Z",
+   "base": "developer"
+  },
+  {
+   "numero": 91,
+   "titulo": "docs(qa-gqm): evidencia metricas, testes e lacunas sem retroestimativas",
+   "integrado_em": "2026-11-14T23:31:50Z",
+   "base": "developer"
+  },
+  {
+   "numero": 90,
+   "titulo": "docs(visao-arquitetura): proposta de atualização rastreável para inspeção",
+   "integrado_em": "2026-11-14T23:59:42Z",
+   "base": "developer"
+  },
+  {
+   "numero": 89,
+   "titulo": "feat: reproduzir avaliacao BERTweet no BPSAD (#85)",
+   "integrado_em": "2026-11-15T02:28:53Z",
+   "base": "developer"
+  },
+  {
+   "numero": 88,
+   "titulo": "fix: corrige testes do PR #84 na branch de origem",
+   "integrado_em": "2026-11-13T20:37:33Z",
+   "base": "feat/issue-20-persistencia-mongodb"
+  },
+  {
+   "numero": 87,
+   "titulo": "fix: reaproveita buscas pontuais do PR #84 — Etapa 1A",
+   "integrado_em": "2026-11-13T20:40:15Z",
+   "base": "developer"
+  },
+  {
+   "numero": 84,
+   "titulo": "feat(persistencia): adiciona leitura, filtros e contagem de análises …",
+   "integrado_em": "2026-11-13T20:39:54Z",
+   "base": "developer"
+  },
+  {
+   "numero": 82,
+   "titulo": "docs: atualiza contrato único e homologação pendente (#19)",
+   "integrado_em": "2026-11-11T19:54:44Z",
+   "base": "developer"
+  },
+  {
+   "numero": 81,
+   "titulo": "feat(administracao): pesquisa híbrida por assunto (versão de teste)",
+   "integrado_em": "2026-11-13T20:40:34Z",
+   "base": "developer"
+  },
+  {
+   "numero": 80,
+   "titulo": "feat: consultas e filtros de análises (#23, #24, #25)",
+   "integrado_em": "2026-11-11T19:43:20Z",
+   "base": "developer"
+  },
+  {
+   "numero": 79,
+   "titulo": "test(api): validar contrato e integração com pipeline ML",
+   "integrado_em": "2026-11-11T19:40:05Z",
+   "base": "feat/issue-21-api-analises"
+  },
+  {
+   "numero": 78,
+   "titulo": "feat: integra MongoDB e POST /analises (#20, #21)",
+   "integrado_em": "2026-11-11T19:11:21Z",
+   "base": "developer"
+  },
+  {
+   "numero": 77,
+   "titulo": "test: corrige expectativas T10 após rotas administrativas",
+   "integrado_em": "2026-11-11T18:52:55Z",
+   "base": "developer"
+  },
+  {
+   "numero": 76,
+   "titulo": "docs,test: contrato único de dados, governança CI e suíte QA T09/T10 (#18, #19, #22)",
+   "integrado_em": "2026-11-11T00:22:15Z",
+   "base": "developer"
+  },
+  {
+   "numero": 75,
+   "titulo": "feat(administracao): autenticação e rotas da administração na API",
+   "integrado_em": "2026-11-11T00:21:22Z",
+   "base": "developer"
+  },
+  {
+   "numero": 74,
+   "titulo": "test(ml): preservar negacao no fluxo BERTweet",
+   "integrado_em": "2026-11-10T15:00:33Z",
+   "base": "developer"
+  },
+  {
+   "numero": 73,
+   "titulo": "[Consolidado no #72] docs(pc1): sincronizar e limpar branch documental",
+   "integrado_em": "2026-11-09T23:07:31Z",
+   "base": "developer"
+  },
+  {
+   "numero": 72,
+   "titulo": "docs(pc1): consolidar README, roteiro PC1, arquitetura, contratos, matriz e status final",
+   "integrado_em": "2026-11-09T23:07:33Z",
+   "base": "developer"
+  },
+  {
+   "numero": 71,
+   "titulo": "fix(painel): corrigir importacao CSV e limpeza dos filtros para PC1",
+   "integrado_em": "2026-11-09T23:05:39Z",
+   "base": "developer"
+  },
+  {
+   "numero": 70,
+   "titulo": "feat(painel): filtros do dashboard e administração com login (dados de exemplo)",
+   "integrado_em": "2026-11-09T22:58:12Z",
+   "base": "developer"
+  },
+  {
+   "numero": 69,
+   "titulo": "chore(pc1): preparar demonstracao offline, Makefile, CI e template de PR",
+   "integrado_em": "2026-11-09T23:04:49Z",
+   "base": "developer"
+  },
+  {
+   "numero": 68,
+   "titulo": "fix: limitar paginacao e proteger metadados do XFetch no PR #65",
+   "integrado_em": "2026-11-09T19:39:46Z",
+   "base": "xfetch"
+  },
+  {
+   "numero": 67,
+   "titulo": "fix: corrigir seguranca e reproducao dos experimentos do PR #64",
+   "integrado_em": "2026-11-09T19:37:22Z",
+   "base": "feat/integrar-classificador"
+  },
+  {
+   "numero": 65,
+   "titulo": "Adicionado modulo de aquisicao de tweet pelo  XFetch",
+   "integrado_em": "2026-11-09T21:11:23Z",
+   "base": "developer"
+  },
+  {
+   "numero": 64,
+   "titulo": "test: avaliar BPSAD e preservar entradas do BERTweetFeat/integrar classificador",
+   "integrado_em": "2026-11-09T21:57:38Z",
+   "base": "developer"
+  },
+  {
+   "numero": 56,
+   "titulo": "fix(banco): corrigir conexão, CLI e dependências do PR #47",
+   "integrado_em": "2026-11-07T23:28:23Z",
+   "base": "feature/config-mongodb-pymongo"
+  },
+  {
+   "numero": 55,
+   "titulo": "fix(frontend): validar contratos HTTP e timeout do PR #48",
+   "integrado_em": "2026-11-07T23:27:58Z",
+   "base": "feat/frontend-fundacao"
+  },
+  {
+   "numero": 48,
+   "titulo": "Feat/frontend fundacao",
+   "integrado_em": "2026-11-07T23:28:55Z",
+   "base": "developer"
+  },
+  {
+   "numero": 47,
+   "titulo": "feat(banco): configurar MongoDB Atlas e implementar script de validacao via pymongo (#12)",
+   "integrado_em": "2026-11-07T23:29:29Z",
+   "base": "developer"
+  },
+  {
+   "numero": 46,
+   "titulo": "fix(ml): compatibilizar PR #44 com #45 e validar contrato do pipeline",
+   "integrado_em": "2026-11-06T22:19:50Z",
+   "base": "feat/integrar-classificador"
+  },
+  {
+   "numero": 45,
+   "titulo": "fix(ml): corrigir validação e comparação do classificador",
+   "integrado_em": "2026-11-06T22:20:12Z",
+   "base": "developer"
+  },
+  {
+   "numero": 44,
+   "titulo": "feat(ml): avaliar BERTweet com TweetSentBR",
+   "integrado_em": "2026-11-06T22:20:52Z",
+   "base": "developer"
+  },
+  {
+   "numero": 43,
+   "titulo": "Feat: Esquema mongodb",
+   "integrado_em": "2026-11-04T20:03:47Z",
+   "base": "developer"
+  },
+  {
+   "numero": 42,
+   "titulo": "fix(sprint-1): concluir aquisição, testes e documentação de datasets",
+   "integrado_em": "2026-11-03T16:40:10Z",
+   "base": "developer"
+  },
+  {
+   "numero": 40,
+   "titulo": "Adicionar documentacao dos datasets e acesso",
+   "integrado_em": "2026-11-03T00:11:56Z",
+   "base": "developer"
+  },
+  {
+   "numero": 39,
+   "titulo": "Merge pull request #36 from FGA0138-MDS-Ajax/fix/issue-2-qa-importaca…",
+   "integrado_em": "2026-11-02T23:27:34Z",
+   "base": "main"
+  },
+  {
+   "numero": 38,
+   "titulo": "chore: sincronizar testes da main com developer",
+   "integrado_em": "2026-11-02T23:28:22Z",
+   "base": "developer"
+  },
+  {
+   "numero": 37,
+   "titulo": "Test/issue 4 validacao importador corrigido",
+   "integrado_em": "2026-11-02T23:19:35Z",
+   "base": "main"
+  },
+  {
+   "numero": 36,
+   "titulo": "fix: corrigir rastreabilidade e contrato do importador CSV",
+   "integrado_em": "2026-11-02T23:20:14Z",
+   "base": "developer"
+  },
+  {
+   "numero": 35,
+   "titulo": "Adicionar importacao de CSV e adaptar o BPSAD",
+   "integrado_em": "2026-11-02T22:28:55Z",
+   "base": "developer"
+  },
+  {
+   "numero": 34,
+   "titulo": "chore: inicializar developer com estrutura do SentIA",
+   "integrado_em": "2026-11-02T22:20:26Z",
+   "base": "developer"
+  },
+  {
+   "numero": 15,
+   "titulo": "Chore/inicializacao projeto",
+   "integrado_em": "2026-10-28T15:04:54Z",
+   "base": "main"
+  }
+ ],
+ "cobertura": [
+  {
+   "sprint": "Sprint 3",
+   "execucao": 41551110262,
+   "sha": "eb74c92bca63b766a3a46720c72c481c5fc1de83",
+   "quando": "2026-11-03T00:11:59Z",
+   "linhas": 290,
+   "linhas_sem_cobertura": 15,
+   "cobertura_pct": 95,
+   "aprovados": 117,
+   "falhas": 0,
+   "pulados": 14
+  },
+  {
+   "sprint": "Sprint 1",
+   "execucao": 41676555060,
+   "sha": "5781253da83e9281889a0c60fee50ff30405a820",
+   "quando": "2026-11-03T16:40:13Z",
+   "linhas": 472,
+   "linhas_sem_cobertura": 17,
+   "cobertura_pct": 96,
+   "aprovados": 145,
+   "falhas": 0,
+   "pulados": 0
+  },
+  {
+   "sprint": "Sprint 2",
+   "execucao": 41676555060,
+   "sha": "5781253da83e9281889a0c60fee50ff30405a820",
+   "quando": "2026-11-03T16:40:13Z",
+   "linhas": 472,
+   "linhas_sem_cobertura": 17,
+   "cobertura_pct": 96,
+   "aprovados": 145,
+   "falhas": 0,
+   "pulados": 0
+  },
+  {
+   "sprint": "Sprint 4",
+   "execucao": 42717843771,
+   "sha": "b30c5189bd7ac63f3c87b6d99e892196f335d8d5",
+   "quando": "2026-11-09T23:07:34Z",
+   "linhas": 1601,
+   "linhas_sem_cobertura": 96,
+   "cobertura_pct": 94,
+   "aprovados": 538,
+   "falhas": 0,
+   "pulados": 0
+  },
+  {
+   "sprint": "Sprint 5",
+   "execucao": 43700218190,
+   "sha": "0ce9b7119581654dcd7c02ce6424cd4af1c0e68c",
+   "quando": "2026-11-15T09:38:30Z",
+   "linhas": 3176,
+   "linhas_sem_cobertura": 220,
+   "cobertura_pct": 93,
+   "aprovados": 837,
+   "falhas": 0,
+   "pulados": 0
+  },
+  {
+   "sprint": "Sprint 6",
+   "execucao": 44933135783,
+   "sha": "f3e5715596d2d824db2cb547450200cdcc3ca917",
+   "quando": "2026-11-21T18:00:42Z",
+   "linhas": 3434,
+   "linhas_sem_cobertura": 245,
+   "cobertura_pct": 93,
+   "aprovados": 913,
+   "falhas": 0,
+   "pulados": 1
+  },
+  {
+   "sprint": "Sprint 7",
+   "execucao": 46201463499,
+   "sha": "7a1baf024a962759469506184e899acdc671edf7",
+   "quando": "2026-11-28T23:24:37Z",
+   "linhas": 4074,
+   "linhas_sem_cobertura": 306,
+   "cobertura_pct": 92,
+   "aprovados": 1165,
+   "falhas": 0,
+   "pulados": 1
+  }
+ ]
+}
