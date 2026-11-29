@@ -28,7 +28,8 @@ class ClassificadorBertweet:
     Entradas devem ser strings não vazias. Uma string isolada é tratada como
     um único texto; uma coleção vazia retorna uma lista vazia.
 
-    ``SENTIA_DISPOSITIVO`` aceita ``cpu`` (padrão), ``cuda`` ou ``auto``.
+    ``SENTIA_DISPOSITIVO`` aceita ``cpu`` (padrão), ``cuda``,
+    ``auto``, ``xpu`` ou ``mps``. XPU e MPS são experimentais.
     ``SENTIA_GPU_INDEX`` seleciona o índice físico da GPU (padrão: 0).
 
     Um analisador injetado é usado exatamente como recebido; seleção de
@@ -104,21 +105,39 @@ class ClassificadorBertweet:
 
         return criar_analisador_versionado
 
+    
     @staticmethod
     def _ler_configuracao() -> tuple[str, int]:
-        dispositivo = os.getenv("SENTIA_DISPOSITIVO", "cpu").strip().lower()
-        if dispositivo not in {"cpu", "cuda", "auto"}:
+        dispositivo = os.getenv(
+            "SENTIA_DISPOSITIVO", "cpu"
+        ).strip().lower()
+
+        dispositivos_validos = {
+            "cpu", "cuda", "xpu", "mps", "auto"
+        }
+
+        if dispositivo not in dispositivos_validos:
             raise ValueError(
-                "SENTIA_DISPOSITIVO deve ser 'cpu', 'cuda' ou 'auto'"
+                "SENTIA_DISPOSITIVO deve ser "
+                "'cpu', 'cuda', 'xpu', 'mps' ou 'auto'"
             )
 
-        valor_indice = os.getenv("SENTIA_GPU_INDEX", "0").strip()
+        valor_indice = os.getenv(
+            "SENTIA_GPU_INDEX", "0"
+        ).strip()
+
         try:
             indice = int(valor_indice)
         except ValueError as exc:
-            raise ValueError("SENTIA_GPU_INDEX deve ser um inteiro não negativo") from exc
+            raise ValueError(
+                "SENTIA_GPU_INDEX deve ser um inteiro não negativo"
+            ) from exc
+
         if indice < 0:
-            raise ValueError("SENTIA_GPU_INDEX deve ser um inteiro não negativo")
+            raise ValueError(
+                "SENTIA_GPU_INDEX deve ser um inteiro não negativo"
+            )
+
         return dispositivo, indice
 
     def _selecionar_dispositivo(self) -> str:
@@ -136,9 +155,22 @@ class ClassificadorBertweet:
                 return "cpu"
 
             raise RuntimeError(
-                "SENTIA_DISPOSITIVO=cuda exige PyTorch instalado."
+                f"SENTIA_DISPOSITIVO={modo} exige PyTorch instalado."
             ) from exc
+        
+        if modo in {"xpu", "mps"}:
+            dispositivo = self._selecionar_backend_adicional(
+                torch, modo, indice
+            )
 
+            if dispositivo is not None:
+                return dispositivo
+
+            raise RuntimeError(
+                f"SENTIA_DISPOSITIVO={modo}, mas não foi "
+                f"possível acessar o dispositivo de índice {indice}."
+            )
+              
         cuda = torch.cuda
         if cuda.is_initialized() and indice != 0:
             mensagem = (
@@ -186,15 +218,45 @@ class ClassificadorBertweet:
             f"de índice {indice}."
         )
 
+
+    @staticmethod
+    def _selecionar_backend_adicional(
+        torch, modo: str, indice: int
+    ) -> str | None:
+        """Seleciona aceleradores Intel XPU ou Apple MPS."""
+
+        if modo == "xpu":
+            xpu = getattr(torch, "xpu", None)
+
+            if (
+                xpu is not None
+                and xpu.is_available()
+                and indice < xpu.device_count()
+            ):
+                return f"xpu:{indice}"
+
+        elif modo == "mps":
+            backends = getattr(torch, "backends", None)
+            mps = getattr(backends, "mps", None)
+
+            if (
+                mps is not None
+                and mps.is_available()
+                and indice == 0
+            ):
+                return "mps"
+
+        return None
+
+
     def _criar_analisador(self, dispositivo: str):
         # PySentimiento 0.7.3 cria um Transformers Trainer
         # internamente. TrainingArguments/Accelerate lê
         # ACCELERATE_USE_CPU ao inicializar.
         anterior = os.environ.get("ACCELERATE_USE_CPU")
         os.environ["ACCELERATE_USE_CPU"] = (
-            "true" if dispositivo == "cpu" else "false"
-        )
-
+            "false" if dispositivo == "cuda" else "true"
+)
         try:
             analisador = self._factory(
                 task="sentiment",
@@ -231,15 +293,30 @@ class ClassificadorBertweet:
             "Memória insuficiente na GPU durante a inferência BERTweet. "
             "Recriando o analisador na CPU e repetindo o lote."
         )
+
+        backend = self.dispositivo_ativo.split(":")[0]
+
         self._analisador = None
         gc.collect()
+
         try:
             import torch
 
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
+            acelerador = getattr(torch, backend, None)
+
+            if acelerador is not None:
+                limpar_cache = getattr(
+                    acelerador, "empty_cache", None
+                )
+
+                if callable(limpar_cache):
+                    limpar_cache()
+
         except (ImportError, RuntimeError, AttributeError):
-            logger.debug("Não foi possível limpar o cache da GPU.", exc_info=True)
+            logger.debug(
+                "Não foi possível limpar o cache da GPU.",
+                exc_info=True,
+            )
 
         self._analisador = self._criar_analisador("cpu")
         self.dispositivo_ativo = "cpu"
@@ -350,7 +427,7 @@ class ClassificadorBertweet:
                 resultados = self._prever_lote(lote)
             except RuntimeError as erro:
                 if (
-                    self.dispositivo_ativo != "cuda"
+                    self.dispositivo_ativo.split(":")[0] not in {"cuda", "xpu", "mps"}
                     or self._factory is None
                     or not self._eh_erro_memoria_gpu(erro)
                 ):

@@ -47,7 +47,7 @@ O dispositivo de inferência do BERTweet é configurado pelas variáveis de ambi
 
 | Variável | Descrição | Padrão |
 |---|---|---|
-| `SENTIA_DISPOSITIVO` | Dispositivo de execução: `cpu`, `cuda` ou `auto`. | `cpu` |
+| `SENTIA_DISPOSITIVO` | Dispositivo de execução: `cpu`, `cuda`, `auto`, `xpu` ou `mps`. | `cpu` |
 | `SENTIA_GPU_INDEX` | Índice físico da GPU selecionada. | `0` |
 
 Se o runtime da GPU já tiver sido inicializado antes da seleção de uma GPU física diferente do índice zero, será necessário reiniciar o processo. Nesse cenário, o modo auto utiliza a CPU; o modo cuda informa o erro.
@@ -57,6 +57,10 @@ Os modos de execução são:
 - `cpu`: executa a inferência no processador, utilizando precisão FP32.
 - `cuda`: exige uma GPU compatível e gera erro se ela não estiver disponível. Na GPU, o modelo utiliza precisão FP16.
 - `auto`: seleciona a GPU quando disponível e utiliza a CPU como alternativa.
+- `xpu`: execução experimental em GPUs Intel compatíveis, utilizando FP32.
+- `mps`: execução experimental em dispositivos Apple compatíveis, utilizando FP32.
+
+Os backends XPU e MPS possuem testes simulados, mas ainda não foram validados em hardware real.
 
 Em máquinas com múltiplas GPUs, `SENTIA_GPU_INDEX` permite selecionar a placa desejada. O dispositivo lógico pode aparecer como `cuda:0`, mesmo quando outra GPU física foi selecionada, devido ao isolamento dos dispositivos pelo PyTorch.
 
@@ -187,12 +191,29 @@ Antes da mudança de pasta, o modelo real produziu:
 Essa demonstração confirma carregamento e inferência.
 Não representa medição de acurácia ou avaliação independente.
 
-## Pendências
 
-- Avaliação independente e comparação com baseline (#17).
-- Pipeline de registros com IDs, fonte e metadados (#9).
-- Verificação das versões das dependências para fins de reprodutibilidade.
-- Benchmark complementar com amostra representativa e textos de comprimentos variados.
-- Revisão por outro integrante, verificação da CI e aceite da PO.
+## Estado atual da implementação
 
-Esta entrega é parcial e não encerra automaticamente as issues nela referenciadas.
+- Pipeline de classificação em lote integrado à aplicação (#9).
+- Avaliação do BERTweet e comparação com o baseline realizadas
+  e documentadas (#17 e #85).
+- Experimentos de calibração e ajuste fino realizados (#103).
+- Revisão do modelo fixada para garantir a reprodutibilidade
+  do checkpoint utilizado (R-08 da #110).
+- Análise de erros e métricas por classe documentadas
+  (M-04 da #111).
+- Configuração e diagnóstico de dispositivos de inferência,
+  com suporte experimental aos backends XPU e MPS.
+
+## Limitações e trabalhos futuros
+
+- A meta de acurácia de 80% não foi atingida no conjunto
+  de avaliação definido pela decisão D-03.
+- O modelo original permanece como classificador da API,
+  conforme decisão da Product Owner.
+- Novos refinamentos do modelo ficam como trabalho futuro.
+- A validação em hardware real dos backends XPU e MPS
+  permanece como oportunidade de ampliação da compatibilidade.
+
+O encerramento das entregas segue os critérios de aceitação
+e a Definition of Done das respectivas issues.

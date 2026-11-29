@@ -130,37 +130,113 @@ uv sync --locked --group ml
 
 Esse grupo instala `pysentimiento` e `torch` e pode exigir um download considerável na primeira execução. Sem ele, os testes e fluxos que usam um classificador simulado continuam disponíveis, mas a inferência BERTweet real não.
 
-### Configuração do dispositivo de inferência
 
-O dispositivo utilizado pelo BERTweet é configurado por meio das seguintes variáveis de ambiente:
+### Configuração do PyTorch e do dispositivo de inferência
 
-| Variável | Descrição |
-|---|---|
-| `SENTIA_DISPOSITIVO` | Aceita `cpu`, `cuda` ou `auto`. O padrão é `cpu`. |
-| `SENTIA_GPU_INDEX` | Índice físico da GPU utilizada. O padrão é `0`. |
+Após instalar o grupo de dependências ML, é possível configurar
+automaticamente a distribuição do PyTorch conforme o hardware:
 
-Se o runtime da GPU já tiver sido inicializado antes da seleção de uma GPU física diferente do índice zero, será necessário reiniciar o processo. Nesse cenário, o modo auto utiliza a CPU; o modo cuda informa o erro.
-
-Os modos de execução são:
-
-- `cpu`: executa a inferência no processador, utilizando precisão FP32.
-- `cuda`: exige uma GPU compatível e gera erro se ela não estiver disponível. Na GPU, o modelo utiliza precisão FP16.
-- `auto`: utiliza a GPU quando disponível e, caso contrário, utiliza a CPU.
-
-Em máquinas com múltiplas GPUs, `SENTIA_GPU_INDEX` permite selecionar a placa desejada. Mesmo quando uma GPU física diferente da primeira é selecionada, o dispositivo pode aparecer internamente como `cuda:0`, devido ao isolamento feito pelo PyTorch.
-
-Se ocorrer falta de memória da GPU (OOM) durante a inferência de um lote, o classificador tenta novamente o lote afetado na CPU e continua a inferência nesse dispositivo.
-
-Exemplo de configuração no `.env`:
-
-```dotenv
-SENTIA_DISPOSITIVO=cuda
-SENTIA_GPU_INDEX=1
+```bash
+uv sync --locked --group ml
+uv run --no-sync python scripts/configurar_pytorch.py
 ```
 
-Para executar sem GPU, utilize `SENTIA_DISPOSITIVO=cpu`. A configuração auto permite selecionar automaticamente entre GPU e CPU.
+O script utiliza a versão registrada no `uv.lock`, tenta selecionar
+uma distribuição compatível com o hardware e executa um diagnóstico
+ao finalizar a instalação.
 
-A disponibilidade de GPU depende da instalação de uma versão do PyTorch compatível com o hardware e os respectivos drivers. A instalação do grupo ML, isoladamente, não garante suporte a GPU.
+Para simular a instalação sem alterar o ambiente:
+
+```bash
+uv run --no-sync python scripts/configurar_pytorch.py --dry-run
+```
+
+#### Instalação manual por hardware
+
+Os comandos abaixo são alternativas à instalação automática.
+Execute somente aquele correspondente ao seu hardware.
+
+| Hardware | Argumento do script | Dispositivo no SentIA |
+|---|---|---|
+| CPU | `--backend cpu` | `cpu` |
+| NVIDIA | `--backend cu132` | `cuda` |
+| AMD compatível | Instalação manual via índice ROCm | `cuda` |
+| Intel compatível | `--backend xpu` | `xpu` |
+| Apple Silicon | Instalação padrão do PyTorch no macOS | `mps` |
+
+Exemplos de instalação manual:
+
+```bash
+# NVIDIA CUDA
+uv run --no-sync python scripts/configurar_pytorch.py --backend cu132
+
+# AMD ROCm (Linux e hardware compatível)
+uv pip install --reinstall-package torch "torch==2.15.0" --index https://download.pytorch.org/whl/rocm7.14
+
+# Intel XPU (experimental)
+uv run --no-sync python scripts/configurar_pytorch.py --backend xpu
+```
+
+As versões CUDA e ROCm são exemplos e dependem da disponibilidade
+de distribuições compatíveis com a versão do PyTorch, o sistema
+operacional, a GPU e seus drivers.
+
+Consulte a documentação oficial:
+- https://pytorch.org/get-started/locally/
+- https://docs.astral.sh/uv/guides/integration/pytorch/
+
+#### Diagnóstico de hardware
+
+```bash
+uv run --no-sync python scripts/diagnosticar_gpu.py
+```
+
+O diagnóstico apresenta os backends disponíveis e realiza operações
+com tensores para verificar se os dispositivos estão operacionais.
+
+#### Seleção do dispositivo
+
+Configure as variáveis no arquivo `.env`:
+
+```dotenv
+SENTIA_DISPOSITIVO=cpu
+SENTIA_GPU_INDEX=0
+```
+
+| Modo | Comportamento |
+|---|---|
+| `cpu` | Execução em CPU com FP32. Padrão do projeto. |
+| `cuda` | NVIDIA CUDA ou AMD ROCm com FP16. |
+| `auto` | Seleciona CUDA/ROCm quando disponível ou CPU. |
+| `xpu` | Intel XPU com FP32. Experimental. |
+| `mps` | Apple MPS com FP32. Experimental. |
+
+O índice permite selecionar a GPU desejada. Em CUDA/ROCm,
+a seleção respeita as máscaras de visibilidade e deve ocorrer
+antes da inicialização do runtime. Em XPU, o índice corresponde
+ao dispositivo visível pelo PyTorch. MPS aceita apenas o índice zero.
+
+Caso ocorra um erro reconhecido de memória insuficiente durante
+a inferência em GPU, o classificador recria o analisador na CPU,
+repete o lote afetado e continua o processamento nesse dispositivo.
+Outros erros são propagados normalmente.
+
+#### Limitações e validação
+
+- CPU e NVIDIA CUDA foram validados com inferência real.
+- AMD ROCm é suportado pela interface `torch.cuda`.
+- XPU e MPS possuem cobertura por testes simulados, mas ainda
+  não foram validados com inferência em hardware real.
+- A compatibilidade depende dos drivers e das distribuições
+  disponíveis do PyTorch.
+- Após uma instalação personalizada, utilize `uv run --no-sync`
+  para evitar que a sincronização automática substitua a distribuição.
+
+Exemplo de inicialização da API preservando o ambiente configurado:
+
+```bash
+uv run --no-sync uvicorn src.servico.main:app --host 127.0.0.1 --port 8000
+```
 
 ### 2. Configurar o MongoDB
 
@@ -203,6 +279,7 @@ Copie o valor impresso em `SENTIA_ADMIN_SENHA_HASH` para o `.env`. Em seguida, i
 ```powershell
 uv run uvicorn src.servico.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+Caso tenha configurado uma distribuição personalizada do PyTorch para GPU, utilize `uv run --no-sync` no lugar de `uv run` para preservar o backend instalado.
 
 Verifique a saúde em [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health). A documentação interativa da API fica em [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
@@ -232,7 +309,7 @@ Acesse [http://localhost:8501](http://localhost:8501). Para o painel consultar e
 | `SENTIA_SESSAO_MINUTOS` | Duração das sessões administrativas. |
 | `SENTIA_LIMITE_CSV_MB` | Limite de tamanho dos arquivos CSV enviados. |
 | `SENTIA_LIMITE_COLETA` | Limite de textos por coleta. |
-| `SENTIA_DISPOSITIVO` | `cpu`, `cuda` ou `auto`; define o dispositivo de inferência do BERTweet. Padrão: `cpu`. |
+| `SENTIA_DISPOSITIVO` | `cpu`, `cuda`, `auto`, `xpu` ou `mps`; define o dispositivo de inferência do BERTweet. Padrão: `cpu`. XPU e MPS são experimentais. |
 | `SENTIA_GPU_INDEX` | Índice físico da GPU selecionada para a inferência do BERTweet. Padrão: `0`. |
 | `XFETCH_API_KEY` | Chave opcional do serviço externo XFetch; pode envolver cobrança. |
 
