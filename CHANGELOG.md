@@ -21,6 +21,11 @@ versões publicadas; outras frentes também podem registrar suas entregas aqui.
 
 ### Adicionado
 
+- Validação do dashboard integrado, T14 a T17 (#32): `tests/test_qa_dashboard_mongodb.py` roda o painel
+  contra a API e o MongoDB reais, com base conhecida, 24 combinações de filtros, troca de filtros na mesma
+  sessão e os estados vazio, banco indisponível e API fora do ar. `scripts/conferir_dashboard_base_real.py`
+  compara o painel com uma contagem independente na base real. Evidências em
+  `docs/qa/evidencias/t14-t17-2026-11-28/`.
 - Painel com o layout de alta fidelidade e tema claro e escuro (#121), com troca pelo menu ⋮.
   Dashboard: cartões com barra na cor de cada sentimento; distribuição em rosca com legenda
   escrita; **evolução no período** por dia, semana ou mês (`GET /analises/evolucao`, em UTC, só
