@@ -1,0 +1,44 @@
+# Controle de versão e metadados Git
+.git
+.gitignore
+.github
+
+# Credenciais e variáveis de ambiente locais (nunca enviar para a imagem)
+.env
+.env.*
+
+# Ambientes virtuais e caches Python
+.venv
+.venv-*
+.venv312
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+htmlcov
+
+# IDEs e notebooks
+.idea
+.vscode
+.ipynb_checkpoints
+notebooks
+
+# Arquivos não necessários para o runtime da API
+docs
+tests
+Datasets
+data
+models
+modelos
+scripts
+.streamlit
+*.md
+Makefile
+pytest.ini
+amostrar_bpsad.py
+test_mongo.py
