@@ -16,7 +16,7 @@ respostas simuladas **não comprovam integração**.
 | Rota | Situação | Origem |
 |---|---|---|
 | `GET /health` | **Existe** | `src/servico/main.py` |
-| `POST /analises` | **Implementada** | Issue #21: classificação e persistência de lotes |
+| `POST /analises` | **Implementada (protegida)** | Issue #21 (classificação e persistência de lotes) + Issue #148 (R14: exige `Authorization: Bearer <token>` de Administrador; retorna `401` se ausente, inválido ou expirado) |
 | `GET /analises` | **Implementada** | Issues #23, #24 e #25: consulta MongoDB com paginação e filtros |
 | `GET /analises/resumo` | **Implementada** | Agregação MongoDB do mesmo conjunto filtrado, sem paginação |
 | `GET /analises/termos` | **Implementada** | Termos mais frequentes do filtro (#30, em barras na #121) |

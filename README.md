@@ -338,9 +338,9 @@ A API é implementada em `src/servico/`. As rotas principais disponíveis na lin
 | Método | Endpoint | Finalidade |
 |---|---|---|
 | `GET` | `/health` | Verifica se o serviço responde. |
-| `POST` | `/analises` | Classifica e persiste um lote de registros. |
-| `GET` | `/analises` | Consulta análises com paginação e filtros. |
-| `GET` | `/analises/resumo` | Retorna indicadores agregados conforme os filtros. |
+| `POST` | `/analises` | Classifica e persiste um lote de registros (**requer autenticação administrativa** via `Authorization: Bearer <token>`). |
+| `GET` | `/analises` | Consulta análises com paginação e filtros (leitura pública). |
+| `GET` | `/analises/resumo` | Retorna indicadores agregados conforme os filtros (leitura pública). |
 | `POST` | `/auth/login` | Inicia sessão administrativa. |
 | `POST` | `/auth/logout` | Encerra sessão administrativa. |
 | `POST` | `/datasets` | Recebe um dataset CSV. |
@@ -350,7 +350,7 @@ A API é implementada em `src/servico/`. As rotas principais disponíveis na lin
 
 Os filtros de consulta incluem período (`inicio` e `fim`) e sentimento (`positivo`, `negativo` ou `neutro`); a listagem também aceita `pagina` e `tamanho`. Os parâmetros, esquemas JSON, exemplos e códigos de resposta estão no [Contrato API ↔ Painel](docs/frontend/CONTRATO-API.md) e na especificação interativa `/docs`.
 
-**Nota de acesso:** as rotas `/analises` e `/analises/resumo` não exigem login administrativo na implementação descrita. As rotas administrativas utilizam autenticação por token. Antes de disponibilizar a API publicamente, as decisões de autorização e publicação ainda precisam ser tratadas.
+**Nota de acesso:** as rotas de leitura pública (`GET /analises`, `GET /analises/resumo`, `GET /analises/termos` e `GET /analises/evolucao`) não exigem login administrativo. A rota de escrita `POST /analises` e as rotas administrativas (`/datasets`, `/coletas/*` e `/auth/logout`) exigem autenticação administrativa por token Bearer (`Authorization: Bearer <token>`, obtido em `POST /auth/login`), rejeitando requisições sem credenciais válidas com `HTTP 401` (vulnerabilidade **R14**, issue `#148`).
 
 ## Testes e qualidade
 
