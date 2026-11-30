@@ -70,10 +70,10 @@ fechou e o carry-over. As contagens são de **issues** (sem PRs) e seguem as def
 | Sprint 4 | 03/11 – 09/11 | 09/11 | 14/11 | 16/11 | 5 → 5 | — | Concluída 5 dias depois do prazo, dentro do mesmo milestone |
 | Sprint 5 | 10/11 – 16/11 | 16/11 | 15/11 | 23/11 | 7 → 6 | #26 | Concluída no prazo; a #60, planejada na Sprint 6, foi entregue antes e contada aqui |
 | Sprint 6 | 17/11 – 23/11 | 23/11 | 24/11 | 24/11 | 12 → 7 (1 antecipada) | #26, #30, #31, #32 | Desvio de cumprimento (63,6%); quatro issues passaram para a Sprint 7 |
-| Sprint 7 | 24/11 – 30/11 | 30/11 | em andamento | aberto | 13 → 6 em 29/11 | — | Parcial: abertas #32, #62, #63, #86, #110, #111 e #112 |
+| Sprint 7 | 24/11 – 30/11 | 30/11 | 30/11 | 30/11 | 13 → 13 | — | Concluída no prazo (100%), com as quatro issues herdadas da Sprint 6 |
 
-Fonte: milestones e eventos das issues no GitHub, retrato de 29/11/2026
-(`docs/metricas/dados/github-2026-11-29.json`); Visão v1.0.0, Tabela 2.3.1.
+Fonte: milestones e eventos das issues no GitHub, retrato de 30/11/2026
+(`docs/metricas/dados/github-2026-11-30.json`); Visão v1.0.0, Tabela 2.3.1.
 
 **Leitura.** Nas Sprints 1 a 4, o cumprimento foi de 100%, mas com atraso: as issues fecharam depois do prazo e
 continuaram no mesmo milestone, sem registro de carry-over. A partir da Sprint 5, o atraso passou a aparecer como
@@ -85,7 +85,7 @@ troca de milestone (carry-over explícito). A análise de cada Sprint está em
 | Métrica de Planejamento | Valor Observado | Fonte / Observação |
 | --- | --- | --- |
 | Story Points planejados por Sprint | **Não se aplica (D-14)** | A equipe não estima por pontos; o progresso é contado por issues concluídas por Sprint, em [`velocidade_equipe.csv`](../metricas/velocidade_equipe.csv). |
-| Issues concluídas por Sprint (D-14) | **4, 10, 2, 5, 6, 7 e 6 (Sprint 7 parcial em 29/11)** | Contagem de issues, sem PRs; contagem de PRs **não** é convertida em velocidade. Ver [`velocidade_equipe.csv`](../metricas/velocidade_equipe.csv). |
+| Issues concluídas por Sprint (D-14) | **4, 10, 2, 5, 6, 7 e 13** | Contagem de issues, sem PRs; contagem de PRs **não** é convertida em velocidade. Ver [`velocidade_equipe.csv`](../metricas/velocidade_equipe.csv). |
 | *Burndown* diário por issues | **Sprints 5, 6 e 7** | Reconstruído dos horários de entrada no milestone e de fechamento registrados pelo GitHub, em [`graficos/`](../metricas/graficos/). Nas Sprints 1 a 4, os milestones foram replanejados, e o burndown diário fica **`N/D`**. |
 | GitHub Projects (quadro Kanban) | **Acesso externo indisponível** | Token local da CLI (`gh`) não possui escopo `read:project`; auditoria baseada em *Issues*, *Milestones* e *Pull Requests*. |
 | Issues cadastradas no repositório | **46 issues** (`#1–#4`, `#5–#14`, `#16–#32`, `#49–#54`, `#57–#63`, `#85–#86`) | **25 fechadas** e **21 abertas** até 14/11/2026. |

@@ -15,6 +15,10 @@ versões publicadas; outras frentes também podem registrar suas entregas aqui.
 
 ### Alterado
 
+- Métricas de Sprint (#111): `scripts/metricas_sprints.py` considera encerrada a Sprint cujo
+  marco está fechado no GitHub, não conta PR do tipo `docs` como defeito e, quando o log de uma
+  CI antiga expira, reaproveita a cobertura gravada no retrato anterior. Retrato de 30/11/2026
+  com a Sprint 7 encerrada (13 de 13 issues).
 
 - Dependências migradas de `requirements*.txt` para `pyproject.toml` e `uv.lock`. A instalação
   agora usa `uv sync --locked`, com Python 3.11 definido em `.python-version`.

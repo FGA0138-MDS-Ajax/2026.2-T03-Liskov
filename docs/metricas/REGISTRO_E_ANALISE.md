@@ -1,14 +1,14 @@
 # Registro e análise de métricas
 
-Data de coleta da parte histórica: **14/11/2026**. A análise por Sprint, logo abaixo, é de **29/11/2026**. Base B: `developer`,
+Data de coleta da parte histórica: **14/11/2026**. A análise por Sprint, logo abaixo, é de **30/11/2026**, com as sete Sprints encerradas. Base B: `developer`,
 `1723a7d62d55fa98fbf6eaf5cc9da80650dbe920`, conferida por `git fetch origin`.
 Registros abaixo distinguem execução auditada, declaração histórica e proposta.
 Fórmulas, limites e cadência futura: [plano GQM](PLANO_GQM_VIGENTE.md).
 
-## Análise por Sprint (atualizado em 29/11/2026, #111, M-03)
+## Análise por Sprint (atualizado em 30/11/2026, #111, M-03)
 
 Números de [`velocidade_equipe.csv`](velocidade_equipe.csv), gerados pelo M-01 a partir do histórico de milestones
-do GitHub (retrato de 29/11/2026). A unidade é a **issue concluída por Sprint** (D-14); as regras e as faixas estão
+do GitHub (retrato de 30/11/2026, depois do fechamento do marco da Sprint 7). A unidade é a **issue concluída por Sprint** (D-14); as regras e as faixas estão
 no [plano GQM](PLANO_GQM_VIGENTE.md), Q2.1 a Q2.3. Defeitos, cobertura e débito técnico (M-02) estão em
 [Qualidade por Sprint](#qualidade-por-sprint-m-02).
 
@@ -22,15 +22,17 @@ no [plano GQM](PLANO_GQM_VIGENTE.md), Q2.1 a Q2.3. Defeitos, cobertura e débito
 | 4 | 5 | 5 | 100% | adequada | 0% | −6,2% | — |
 | 5 | 7 | 6 | 85,7% | atenção | 100% | +14,3% | #26 |
 | 6 | 12 (1 antecipada) | 7 | 63,6% | desvio | 42,9% | +29,6% | #26, #30, #31, #32 |
-| 7 (fecha em 30/11; atualizado em 30/11) | 13 | 9 | 69,2% até 30/11 | parcial | 100% | parcial | — |
+| 7 | 13 | 13 | 100% | adequada | 100% | +129,4% | — |
 
-Fonte: `docs/metricas/velocidade_equipe.csv`, retrato do GitHub de 29/11/2026 atualizado com o fechamento de `#32`, `#62` e `#63` em 30/11/2026.
+Fonte: `docs/metricas/velocidade_equipe.csv`, retrato do GitHub de 30/11/2026 (`docs/metricas/dados/github-2026-11-30.json`), com todos os marcos fechados.
 
 **Leitura geral.** Nenhuma Sprint ficou abaixo de −20% da média, então o gatilho de replanejamento por queda de
 entrega (Q2.1) não disparou. O problema do projeto não foi o volume entregue, e sim o **prazo**: nas Sprints 2 a
 4, todas as issues fecharam depois do prazo do milestone, sem trocar de milestone. O cumprimento de 100% nessas
 Sprints esconde o atraso, e foi por isso que a pontualidade entrou como medida separada. A partir da Sprint 5, o
-atraso passou a aparecer como carry-over explícito.
+atraso passou a aparecer como carry-over explícito. A variação de +129,4% da Sprint 7 não indica
+mais capacidade: a Sprint somou as quatro issues herdadas da Sprint 6, a entrada da #113 e da #120 durante a
+Sprint e as issues da entrega final.
 
 ### Sprint 1 (prazo do milestone: 03/11)
 - **Números:** 4 de 4 concluídas, todas até o prazo estendido.
@@ -76,18 +78,19 @@ atraso passou a aparecer como carry-over explícito.
   criar as issues de reparo da inspeção (#110 a #112); manter o modelo original na API (D-03); e, pela faixa de
   desvio, reduzir o compromisso novo da Sprint 7 ao que a entrega exige.
 
-### Sprint 7 (prazo: 30/11, atualizado em 30/11)
-- **Números até 30/11:** **9 de 13 concluídas (`69,2%`)**, todas dentro do prazo (pontualidade `100%`): `#26`, `#30`, `#31`, `#32`, `#62`, `#63`, `#113`, `#120` e `#121`. Permanecem **4 issues abertas** (`#86`, `#110`, `#111` e `#112`), todas com entregas técnicas integradas ou em revisão final, aguardando revisão por pares e aceite formal da Product Owner. O burndown mostra o escopo crescendo de 11 para 13 issues em 26/11, com a entrada da `#113` e da `#120`.
+### Sprint 7 (prazo: 30/11)
+- **Números:** **13 de 13 concluídas (`100%`, adequada)**, todas dentro do prazo (pontualidade `100%`): `#26`, `#30`, `#31`, `#32`, `#62`, `#63`, `#86`, `#110`, `#111`, `#112`, `#113`, `#120` e `#121`. As últimas a fechar, em 30/11, foram as da entrega final (`#86` e `#110` a `#112`). O marco foi fechado em 30/11, e a tag `sprint-7` aponta para o commit `8df115c` (PR `#145`). O burndown mostra o escopo crescendo de 11 para 13 issues em 26/11, com a entrada da `#113` e da `#120`.
 - **Desvio:** as decisões de 25 a 27/11 (busca do Usuário no X, painel de alta fidelidade, tema escuro e evolução) entraram durante a Sprint; a reunião de 27/11 não aconteceu e passou para 28/11.
-- **Decisão e fechamento:** o deploy em nuvem (`#62`: Streamlit Community Cloud + Railway + MongoDB Atlas), a validação integrada (`#32`, T14–T17), a medição de desempenho `< 2 s` (T-08, `99,75%` em até 2 s, PR `#138`) e o teste de usabilidade (`#63`, Métrica 3.1: `100%` em 15/15 tarefas) foram entregues e registrados. Permanecem explicitamente como **`N/D`** (sem fabricação de dados): **M3 temporal** (sem duas avaliações consecutivas comparáveis), **concordância O3/Q2** (sem medição suficiente) e **lote de 50 textos em até 2 minutos** (sem protocolo de medição executado). O encerramento definitivo das 4 issues abertas (`#86`, `#110`, `#111`, `#112`) depende de revisão por pares e aceite explícito da PO.
+- **Decisão e fechamento:** o deploy em nuvem (`#62`: Streamlit Community Cloud + Railway + MongoDB Atlas), a validação integrada (`#32`, T14–T17), a medição de desempenho `< 2 s` (T-08, `99,75%` em até 2 s, PR `#138`) e o teste de usabilidade (`#63`, Métrica 3.1: `100%` em 15/15 tarefas) foram entregues e registrados. Permanecem explicitamente como **`N/D`** (sem fabricação de dados): **M3 temporal** (sem duas avaliações consecutivas comparáveis), **concordância O3/Q2** (sem medição suficiente) e **lote de 50 textos em até 2 minutos** (sem protocolo de medição executado). As issues da entrega final (`#86`, `#110`, `#111`, `#112`) foram fechadas em 30/11, com revisão por pares e aceite da PO.
 
 ## Qualidade por Sprint (M-02)
 
 Números de [`qualidade_por_sprint.csv`](qualidade_por_sprint.csv), gerados pelo mesmo script do M-01 a partir do
-retrato de 29/11/2026. As regras estão no [plano GQM](PLANO_GQM_VIGENTE.md), Q3.2 e Q3.4:
+retrato de 30/11/2026. As regras estão no [plano GQM](PLANO_GQM_VIGENTE.md), Q3.2 e Q3.4:
 
 - um **defeito** é um PR de correção integrado (título com `fix` ou "corrige") ou um item do
-  [registro de defeitos](../qa/inspecao/DEFEITOS_E_CORRECOES.md);
+  [registro de defeitos](../qa/inspecao/DEFEITOS_E_CORRECOES.md); PR do tipo `docs` que corrige texto (como o
+  `#143`) não é defeito do produto e fica fora da conta;
 - ele foi **corrigido na revisão** quando o PR de correção mirava a branch da própria funcionalidade (o defeito
   não chegou à `developer`), e **após a integração** quando mirava a `developer` ou a `main`;
 - a **cobertura** é a da última CI verde da `developer` até o fim do prazo da Sprint.
@@ -103,7 +106,7 @@ contagem usa os PRs de correção, que têm data e autoria registradas.
 | 4 | 7 | 5 | 2 | 1,40 | 94% | 1.601 | 538 | #45, #46, #55, #56, #67, #68, #71 |
 | 5 | 3 | 1 | 2 | 0,50 | 93% | 3.176 | 837 | #77, #87, #88 |
 | 6 | 0 | 0 | 0 | 0,00 | 93% | 3.434 | 913 | — |
-| 7 (fecha em 30/11; parcial em 29/11) | 1 | 0 | 1 | 0,17 | 92% | 4.074 | 1.165 | #115 |
+| 7 | 1 | 0 | 1 | 0,08 | 92% | 4.096 | 1.024 | #115 |
 
 Fonte: `docs/metricas/qualidade_por_sprint.csv`; CIs da `developer` (execuções e SHAs no CSV); registro de defeitos.
 
@@ -112,7 +115,7 @@ Fonte: `docs/metricas/qualidade_por_sprint.csv`; CIs da `developer` (execuções
   integrados pela primeira vez. Cinco dos sete foram pegos **na revisão**, antes de chegar à `developer`: a revisão
   por PR funcionou como barreira. Depois do PC1, os defeitos caíram para 0,50 e 0 por issue.
 - **A cobertura ficou acima de 90% em todas as Sprints,** caindo devagar (96% → 92%) enquanto o código cresceu de
-  472 para 4.074 linhas, quase 9 vezes. A queda é pequena para esse crescimento e fica dentro da meta proposta (pelo
+  472 para 4.096 linhas, quase 9 vezes. A queda é pequena para esse crescimento e fica dentro da meta proposta (pelo
   menos 90%, sem cair mais de 2 pontos entre Sprints).
 - **Limite da medida:** um defeito corrigido dentro do mesmo PR que o criou não aparece, e a cobertura mede linhas
   exercitadas, não a qualidade dos testes.
