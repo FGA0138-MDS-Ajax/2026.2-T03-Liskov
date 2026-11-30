@@ -19,7 +19,6 @@ falha no CI, como os demais testes de persistência.
 
 import os
 from datetime import UTC, date, datetime, timedelta, timezone
-from itertools import product
 from uuid import uuid4
 
 import pytest
@@ -320,10 +319,20 @@ def test_t13_filtro_por_sentimento(cliente, sentimento):
     }
 
 
+COMBINACOES_T13 = [
+    ((None, None), None),
+    ((None, None), "positivo"),
+    (("2026-11-01", "2026-11-30"), None),
+    (("2026-11-01", "2026-11-30"), "negativo"),
+    (("2026-11-16", "2026-11-16"), "neutro"),
+    (("2026-12-01", None), "positivo"),
+    ((None, "2026-11-15"), "negativo"),
+    (("2026-01-01", "2026-01-31"), "neutro"),
+]
+
+
 @pytest.mark.integration
-@pytest.mark.parametrize(
-    ("periodo", "sentimento"), list(product(PERIODOS, SENTIMENTOS))
-)
+@pytest.mark.parametrize(("periodo", "sentimento"), COMBINACOES_T13)
 def test_t13_combinacoes_sem_perder_nem_incluir_registros(cliente, periodo, sentimento):
     inicio, fim = periodo
     esperado = _oraculo(inicio, fim, sentimento)

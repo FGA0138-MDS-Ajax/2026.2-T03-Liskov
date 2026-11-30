@@ -147,9 +147,8 @@ def test_falhas_de_rede_viram_mensagem_clara(excecao, trecho):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+def test_resumo_rejeita_tipos_classes_e_totais_invalidos():
+    casos = [
         ("total", "3"),
         ("total", -1),
         ("total", True),
@@ -167,14 +166,13 @@ def test_falhas_de_rede_viram_mensagem_clara(excecao, trecho):
         ("sem_data_publicacao", "2"),
         ("sem_data_publicacao", 2.5),
         ("sem_data_publicacao", None),
-    ],
-)
-def test_resumo_rejeita_tipos_classes_e_totais_invalidos(campo, valor):
-    corpo = {"total": 3, "por_sentimento": {"positivo": 1, "neutro": 1, "negativo": 1}}
-    corpo[campo] = valor
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.resumir(FiltrosAnalises(inicio=date(2026, 10, 1)))
+    ]
+    for campo, valor in casos:
+        corpo = {"total": 3, "por_sentimento": {"positivo": 1, "neutro": 1, "negativo": 1}}
+        corpo[campo] = valor
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.resumir(FiltrosAnalises(inicio=date(2026, 10, 1)))
 
 
 @pytest.mark.unit
@@ -202,9 +200,8 @@ def test_resumo_vazio_e_excluidos_separados_do_total(sem_data):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+def test_analise_incompativel_e_rejeitada():
+    casos = [
         ("id_origem", 123),
         ("id_origem", ""),
         ("id_origem", "  "),
@@ -226,15 +223,14 @@ def test_resumo_vazio_e_excluidos_separados_do_total(sem_data):
         ("data_publicacao", ""),
         ("data_publicacao", "invalida"),
         ("data_publicacao", False),
-    ],
-)
-def test_analise_incompativel_e_rejeitada(campo, valor):
-    item = deepcopy(ANALISE_JSON)
-    item[campo] = valor
-    corpo = {"itens": [item], "pagina": 1, "tamanho": 20, "total": 1}
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.listar(FiltrosAnalises())
+    ]
+    for campo, valor in casos:
+        item = deepcopy(ANALISE_JSON)
+        item[campo] = valor
+        corpo = {"itens": [item], "pagina": 1, "tamanho": 20, "total": 1}
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.listar(FiltrosAnalises())
 
 
 @pytest.mark.unit
@@ -259,9 +255,8 @@ def test_datas_validas_sao_normalizadas_para_utc_sem_inventar_publicacao(publica
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+def test_paginacao_da_resposta_deve_seguir_o_contrato():
+    casos = [
         ("pagina", 0),
         ("pagina", -1),
         ("pagina", True),
@@ -276,14 +271,13 @@ def test_datas_validas_sao_normalizadas_para_utc_sem_inventar_publicacao(publica
         ("itens", {}),
         ("itens", None),
         ("itens", [None]),
-    ],
-)
-def test_paginacao_da_resposta_deve_seguir_o_contrato(campo, valor):
-    corpo = {"itens": [ANALISE_JSON], "pagina": 1, "tamanho": 20, "total": 1}
-    corpo[campo] = valor
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.listar(FiltrosAnalises())
+    ]
+    for campo, valor in casos:
+        corpo = {"itens": [ANALISE_JSON], "pagina": 1, "tamanho": 20, "total": 1}
+        corpo[campo] = valor
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.listar(FiltrosAnalises())
 
 
 @pytest.mark.unit

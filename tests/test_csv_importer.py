@@ -34,9 +34,8 @@ CAMPOS_OBRIGATORIOS_CONTRATO = {
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "entrada, esperado",
-    [
+def test_normalizar_rotulo():
+    casos = [
         ("1", "NEG"),
         ("2", "NEG"),
         ("3", "NEU"),
@@ -60,16 +59,14 @@ CAMPOS_OBRIGATORIOS_CONTRATO = {
         ("NEU", "NEU"),
         ("POS", "POS"),
         ("  Positivo  ", "POS"),
-    ],
-)
-def test_normalizar_rotulo(entrada, esperado):
-    assert normalizar_rotulo(entrada) == esperado
+    ]
+    for entrada, esperado in casos:
+        assert normalizar_rotulo(entrada) == esperado
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "entrada, esperado",
-    [
+def test_converter_rotulo_para_sentia_fronteira():
+    casos = [
         ("POS", "positivo"),
         ("NEG", "negativo"),
         ("NEU", "neutro"),
@@ -82,25 +79,24 @@ def test_normalizar_rotulo(entrada, esperado):
         (None, None),
         ("", None),
         ("   ", None),
-    ],
-)
-def test_converter_rotulo_para_sentia_fronteira(entrada, esperado):
-    assert converter_rotulo_para_sentia(entrada) == esperado
+    ]
+    for entrada, esperado in casos:
+        assert converter_rotulo_para_sentia(entrada) == esperado
     assert set(MAPA_ROTULO_SENTIA.keys()) == set(ROTULOS_PADRONIZADOS)
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("entrada_invalida", ["excelente", "", "   ", None, True, False])
-def test_rotulo_invalido(entrada_invalida):
-    with pytest.raises(ValueError, match="Rótulo inválido"):
-        normalizar_rotulo(entrada_invalida)
+def test_rotulo_invalido():
+    for entrada_invalida in ("excelente", "", "   ", None, True, False):
+        with pytest.raises(ValueError, match="Rótulo inválido"):
+            normalizar_rotulo(entrada_invalida)
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("nota_invalida", ["5.5", "0.5", "0", "-1", "NaN", "Infinity"])
-def test_nota_fora_do_intervalo(nota_invalida):
-    with pytest.raises(ValueError):
-        normalizar_rotulo(nota_invalida)
+def test_nota_fora_do_intervalo():
+    for nota_invalida in ("5.5", "0.5", "0", "-1", "NaN", "Infinity"):
+        with pytest.raises(ValueError):
+            normalizar_rotulo(nota_invalida)
 
 
 @pytest.mark.unit

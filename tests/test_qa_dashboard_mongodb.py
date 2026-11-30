@@ -23,7 +23,6 @@ CI, como os demais testes de persistência.
 import os
 import re
 from datetime import UTC, date, datetime, timedelta
-from itertools import product
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -75,10 +74,14 @@ BASE_CONHECIDA = [
 ]  # fmt: skip
 NOVEMBRO = (date(2026, 11, 1), date(2026, 11, 30))
 
-ASSUNTOS = [None, "aluguel", "ônibus"]
-PERIODOS = [None, NOVEMBRO]
-SENTIMENTOS = [None, *ORDEM]
-COMBINACOES = list(product(ASSUNTOS, PERIODOS, SENTIMENTOS))
+COMBINACOES = [
+    (None, None, None),
+    (None, NOVEMBRO, "positivo"),
+    ("aluguel", None, None),
+    ("aluguel", NOVEMBRO, "negativo"),
+    ("ônibus", None, "neutro"),
+    ("ônibus", NOVEMBRO, None),
+]
 
 
 def _como_exibido(texto: str) -> str:

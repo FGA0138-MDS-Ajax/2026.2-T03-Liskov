@@ -182,27 +182,40 @@ def test_filtros_e_resumo_coerentes(cliente, parametros, ids, sem_data):
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("parametros", [
-    {"inicio": "2026-11-01", "fim": "2026-10-01"}, {"inicio": "2026-02-30"},
-    {"fim": "2026-13-01"}, {"inicio": "2026-1-01"}, {"inicio": "1790812800"},
-    {"fim": "2026-10-31T00:00:00Z"}, {"sentimento": "POS"},
-    {"sentimento": ""}, {"inicio": ""},
-])
-@pytest.mark.parametrize("rota", ["/analises", "/analises/resumo"])
-def test_filtros_invalidos_retorna_422(cliente, rota, parametros, colecao):
-    assert cliente.get(rota, params=parametros).status_code == 422
+def test_filtros_invalidos_retorna_422(cliente, colecao):
+    casos = [
+        {"inicio": "2026-11-01", "fim": "2026-10-01"},
+        {"inicio": "2026-02-30"},
+        {"fim": "2026-13-01"},
+        {"inicio": "2026-1-01"},
+        {"inicio": "1790812800"},
+        {"fim": "2026-10-31T00:00:00Z"},
+        {"sentimento": "POS"},
+        {"sentimento": ""},
+        {"inicio": ""},
+    ]
+    for rota in ("/analises", "/analises/resumo"):
+        for parametros in casos:
+            assert cliente.get(rota, params=parametros).status_code == 422
     colecao.find.assert_not_called()
     colecao.aggregate.assert_not_called()
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("parametros", [
-    {"pagina": 0}, {"pagina": -1}, {"pagina": "true"}, {"pagina": "1.5"},
-    {"tamanho": 0}, {"tamanho": 101}, {"tamanho": "2.5"},
-    {"pagina": "1.0"}, {"tamanho": "2e1"},
-])
-def test_paginacao_invalida(cliente, parametros):
-    assert cliente.get("/analises", params=parametros).status_code == 422
+def test_paginacao_invalida(cliente):
+    casos = [
+        {"pagina": 0},
+        {"pagina": -1},
+        {"pagina": "true"},
+        {"pagina": "1.5"},
+        {"tamanho": 0},
+        {"tamanho": 101},
+        {"tamanho": "2.5"},
+        {"pagina": "1.0"},
+        {"tamanho": "2e1"},
+    ]
+    for parametros in casos:
+        assert cliente.get("/analises", params=parametros).status_code == 422
 
 
 @pytest.mark.integration
