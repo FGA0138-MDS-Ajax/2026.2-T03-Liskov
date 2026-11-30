@@ -37,6 +37,7 @@ def _filtrar(app: AppTest, assunto: str = "", sentimento: str = "Todos") -> AppT
     return app.button(key="aplicar_filtros").click().run()
 
 
+@pytest.mark.component
 def test_secoes_novas_aparecem_sem_erro(app):
     assert not app.exception and not app.error
     titulos = [m.value for m in app.markdown]
@@ -49,6 +50,7 @@ def test_secoes_novas_aparecem_sem_erro(app):
         assert titulo in titulos
 
 
+@pytest.mark.component
 def test_termos_mostram_as_palavras_do_filtro_em_tabela(app):
     termos = _tabela(app, "Termo")
 
@@ -56,6 +58,7 @@ def test_termos_mostram_as_palavras_do_filtro_em_tabela(app):
     assert int(termos["Quantidade"].iloc[0]) == 3
 
 
+@pytest.mark.component
 def test_termos_acompanham_o_assunto_e_tiram_as_palavras_dele(app):
     _filtrar(app, "aplicativo")
 
@@ -63,6 +66,7 @@ def test_termos_acompanham_o_assunto_e_tiram_as_palavras_dele(app):
     assert "aplicativo" not in termos and termos
 
 
+@pytest.mark.component
 def test_evolucao_soma_os_textos_com_data_e_avisa_os_sem_data(app):
     evolucao = _tabela(app, "Período")
     com_data = sum(a.data_publicacao is not None for a in ANALISES_DE_EXEMPLO)
@@ -73,6 +77,7 @@ def test_evolucao_soma_os_textos_com_data_e_avisa_os_sem_data(app):
     assert any(f"{sem_data} texto(s) sem data" in c.value for c in app.caption)
 
 
+@pytest.mark.component
 def test_evolucao_troca_entre_dia_semana_e_mes(app):
     por_semana = len(_tabela(app, "Período"))
     app.segmented_control(key="evolucao_granularidade").set_value("mes").run()
@@ -82,6 +87,7 @@ def test_evolucao_troca_entre_dia_semana_e_mes(app):
     assert por_mes == 3 and por_semana >= por_mes  # agosto, setembro e outubro
 
 
+@pytest.mark.component
 def test_etiqueta_do_assunto_remove_so_o_assunto(app):
     _filtrar(app, "aplicativo", sentimento="Negativo")
     assert app.metric[0].value == "1"
@@ -94,6 +100,7 @@ def test_etiqueta_do_assunto_remove_so_o_assunto(app):
     assert not [b for b in app.button if b.key == "remover_assunto"]
 
 
+@pytest.mark.component
 def test_ultima_analise_aparece_no_topo_sem_inventar_data(app):
     legenda = next(
         c.value for c in app.caption if c.value.startswith("Última análise:")
@@ -102,6 +109,7 @@ def test_ultima_analise_aparece_no_topo_sem_inventar_data(app):
     assert legenda.endswith("(UTC)")
 
 
+@pytest.mark.component
 def test_selo_mostra_o_sentimento_predominante_com_icone_e_nome(app):
     _filtrar(app, sentimento="Negativo")
 
@@ -112,6 +120,7 @@ def test_selo_mostra_o_sentimento_predominante_com_icone_e_nome(app):
 # --- Gráficos: especificação e cores por tema ----------------------------------------
 
 
+@pytest.mark.component
 @pytest.mark.parametrize("tema", ["light", "dark"])
 def test_grafico_de_termos_usa_a_cor_primaria_do_tema(tema):
     from src.apresentacao.secoes.termos import construir_grafico
@@ -125,6 +134,7 @@ def test_grafico_de_termos_usa_a_cor_primaria_do_tema(tema):
     assert rotulos["mark"]["type"] == "text"
 
 
+@pytest.mark.component
 @pytest.mark.parametrize("tema", ["light", "dark"])
 def test_grafico_de_evolucao_tem_uma_cor_por_sentimento_do_tema(tema):
     from src.apresentacao.secoes.evolucao import ORDEM, construir_grafico

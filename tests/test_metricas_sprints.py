@@ -69,6 +69,7 @@ def sprints():
     return {s.nome: s for s in calcular(RETRATO)}
 
 
+@pytest.mark.unit
 def test_concluidas_comprometidas_e_carry_over(sprints):
     s5, s6, s7 = sprints["Sprint 5"], sprints["Sprint 6"], sprints["Sprint 7"]
 
@@ -80,21 +81,25 @@ def test_concluidas_comprometidas_e_carry_over(sprints):
     assert s7.carry_over_entrada == {3} and s7.abertas == {7}
 
 
+@pytest.mark.unit
 def test_issue_sem_milestone_nao_entra_em_nenhuma_sprint(sprints):
     assert all(8 not in s.comprometidas for s in sprints.values())
 
 
+@pytest.mark.unit
 def test_prazo_e_contado_no_horario_de_brasilia(sprints):
     # Fechada às 23h de 16/11 em Brasília (02h de 17/11 em UTC): ainda no prazo.
     assert sprints["Sprint 5"].no_prazo == {1, 2, 4}
     assert sprints["Sprint 6"].no_prazo == set()
 
 
+@pytest.mark.unit
 def test_cumprimento_desconta_as_antecipadas(sprints):
     assert sprints["Sprint 5"].cumprimento == pytest.approx(75.0)  # 3 de 4
     assert sprints["Sprint 6"].cumprimento == pytest.approx(100 / 3)  # 1 de 3
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("percentual", "faixa"),
     [(100, "adequada"), (90, "adequada"), (89.9, "atenção"), (70, "atenção"),
@@ -104,11 +109,13 @@ def test_faixas_de_cumprimento_sem_sobreposicao(percentual, faixa):
     assert faixa_cumprimento(percentual) == faixa
 
 
+@pytest.mark.unit
 def test_variacao_so_existe_com_tres_sprints_anteriores(sprints):
     lista = list(sprints.values())
     assert [variacao_vs_media(lista, i) for i in range(3)] == [None, None, None]
 
 
+@pytest.mark.unit
 def test_sprint_em_andamento_fica_parcial(sprints):
     linhas = linhas_csv(list(sprints.values()), date(2026, 11, 29))
 
@@ -117,6 +124,7 @@ def test_sprint_em_andamento_fica_parcial(sprints):
     assert linhas[0]["situacao"] == "encerrada"
 
 
+@pytest.mark.unit
 def test_burndown_conta_a_entrada_no_escopo_e_os_fechamentos():
     pontos = {
         dia: (escopo, abertas) for dia, escopo, abertas in burndown(RETRATO, "Sprint 7")
@@ -127,6 +135,7 @@ def test_burndown_conta_a_entrada_no_escopo_e_os_fechamentos():
     assert pontos[date(2026, 11, 30)] == (2, 1)
 
 
+@pytest.mark.unit
 def test_gerar_escreve_csv_e_graficos(tmp_path):
     import json
 
@@ -150,6 +159,7 @@ TOTAL                   4074   306    92%
 """
 
 
+@pytest.mark.unit
 def test_le_cobertura_e_contagens_do_log_da_ci():
     from scripts.metricas_sprints import ler_log_ci
 
@@ -164,6 +174,7 @@ def test_le_cobertura_e_contagens_do_log_da_ci():
     assert ler_log_ci("sem cobertura")["cobertura_pct"] is None
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("titulo", "e_correcao"),
     [
@@ -180,6 +191,7 @@ def test_reconhece_pr_de_correcao_pelo_titulo(titulo, e_correcao):
     assert bool(PADRAO_CORRECAO.search(titulo)) is e_correcao
 
 
+@pytest.mark.unit
 def test_defeitos_por_janela_separam_revisao_e_integracao():
     from scripts.metricas_sprints import calcular_qualidade
 

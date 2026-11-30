@@ -297,6 +297,8 @@ def _conferir_tela(app, assunto, periodo, sentimento):
 # ---------- T14 a T17 em todas as combinações ----------
 
 
+@pytest.mark.component
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("assunto", "periodo", "sentimento"),
     COMBINACOES,
@@ -317,6 +319,8 @@ def test_t14_a_t17_dashboard_bate_com_a_base_em_cada_combinacao(
 # ---------- T14: dashboard ----------
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_t14_abre_com_toda_a_base_e_a_ultima_analise_real(painel):
     app = painel()
 
@@ -330,6 +334,8 @@ def test_t14_abre_com_toda_a_base_e_a_ultima_analise_real(painel):
     assert not [i for i in app.info if "ficaram fora do filtro" in i.value]
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_t14_periodo_avisa_os_textos_sem_data_que_ficaram_de_fora(painel):
     app = _aplicar(painel(), periodo=NOVEMBRO)
 
@@ -343,6 +349,8 @@ def test_t14_periodo_avisa_os_textos_sem_data_que_ficaram_de_fora(painel):
 # ---------- Consistência ao alternar as seleções numa mesma sessão ----------
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_filtros_alternados_na_mesma_sessao_continuam_consistentes(painel):
     app = painel()
     sequencia = [
@@ -358,6 +366,8 @@ def test_filtros_alternados_na_mesma_sessao_continuam_consistentes(painel):
         _conferir_tela(app, oraculo, periodo, sentimento)
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_remover_o_assunto_pela_etiqueta_mantem_os_outros_filtros(painel):
     app = _aplicar(painel(), "aluguel", NOVEMBRO, "negativo")
     _conferir_tela(app, "aluguel", NOVEMBRO, "negativo")
@@ -367,6 +377,8 @@ def test_remover_o_assunto_pela_etiqueta_mantem_os_outros_filtros(painel):
     _conferir_tela(app, None, NOVEMBRO, "negativo")
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_limpar_volta_para_a_base_inteira(painel):
     app = _aplicar(painel(), "ônibus", NOVEMBRO, "positivo")
 
@@ -375,6 +387,8 @@ def test_limpar_volta_para_a_base_inteira(painel):
     _conferir_tela(app, None, None, None)
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_t15_evolucao_por_mes_tem_um_periodo_por_mes_com_texto(painel):
     app = painel()
     app.segmented_control(key="evolucao_granularidade").set_value("mes").run()
@@ -387,6 +401,8 @@ def test_t15_evolucao_por_mes_tem_um_periodo_por_mes_com_texto(painel):
     )
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_t16_selo_do_predominante_acompanha_o_filtro(painel):
     app = _aplicar(painel(), "ônibus")  # 2 negativos e 1 positivo
 
@@ -396,6 +412,8 @@ def test_t16_selo_do_predominante_acompanha_o_filtro(painel):
     ]
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_t17_termos_tiram_o_assunto_mencoes_e_links(painel):
     app = _aplicar(painel(), "aluguel")
     tabela = _tabela(app, "Termo")
@@ -411,6 +429,8 @@ def test_t17_termos_tiram_o_assunto_mencoes_e_links(painel):
 # ---------- Estados vazio, erro e API fora do ar ----------
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_estado_vazio_com_assunto_sem_textos(painel):
     app = _aplicar(painel(), "inexistentexyz")
 
@@ -418,6 +438,8 @@ def test_estado_vazio_com_assunto_sem_textos(painel):
     assert "Nenhum texto sobre “inexistentexyz” na base." in [i.value for i in app.info]
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_estado_vazio_com_assunto_e_outros_filtros(painel):
     app = _aplicar(painel(), "aluguel", None, "neutro")
     assert len(app.metric) == 4  # existe: a04
@@ -439,6 +461,8 @@ class _ColecaoForaDoAr:
         return falhar
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_banco_indisponivel_mostra_erro_claro_sem_quebrar(painel):
     def colecao_fora_do_ar():
         yield _ColecaoForaDoAr()
@@ -456,6 +480,8 @@ def test_banco_indisponivel_mostra_erro_claro_sem_quebrar(painel):
     assert not app.metric and not app.dataframe
 
 
+@pytest.mark.component
+@pytest.mark.integration
 def test_api_fora_do_ar_mostra_erro_claro_sem_quebrar(painel, monkeypatch):
     def sem_conexao(self, url, params=None, timeout=None):
         raise requests.ConnectionError("conexão recusada")

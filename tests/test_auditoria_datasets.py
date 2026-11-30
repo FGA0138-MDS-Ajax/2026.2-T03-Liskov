@@ -15,6 +15,7 @@ from src.processamento.aquisicao.auditoria_datasets import (
 )
 
 
+@pytest.mark.unit
 def test_auditoria_dataset_sintetico_metricas_e_hash(
     arquivo_csv_valido: Path,
 ) -> None:
@@ -58,6 +59,7 @@ def test_auditoria_dataset_sintetico_metricas_e_hash(
     assert relatorio.duplicatas_normalizadas.grupos_conflitantes == 0
 
 
+@pytest.mark.unit
 def test_auditoria_bpsad_sample_e_cli(
     arquivo_bpsad_sample: Path,
     capsys: pytest.CaptureFixture[str],
@@ -80,6 +82,7 @@ def test_auditoria_bpsad_sample_e_cli(
     assert dados["contagem_por_classe"] == {"POS": 2, "NEU": 1, "NEG": 2}
 
 
+@pytest.mark.unit
 def test_auditoria_modo_sem_duplicatas_e_descartes_tolerantes(
     tmp_path: Path,
 ) -> None:

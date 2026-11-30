@@ -19,6 +19,7 @@ def _modulos_importados(arquivo: Path) -> set[str]:
     return modulos
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "arquivo", sorted(PASTA_PAINEL.rglob("*.py")), ids=lambda a: a.name
 )

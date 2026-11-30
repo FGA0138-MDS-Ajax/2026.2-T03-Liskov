@@ -14,24 +14,45 @@ A configuração do Pytest está em `pytest.ini`:
 
 - `testpaths = tests`
 - `pythonpath = .`
+- `markers`: `unit`, `integration` e `component`
 
 As fixtures compartilhadas ficam em `tests/conftest.py`; arquivos pequenos de entrada e casos controlados ficam em `tests/fixtures/`.
 
-## 2. Executar os testes
+## 2. Níveis de teste (marcadores Pytest)
+
+Os testes são classificados individualmente por nível por meio de marcadores `@pytest.mark.<nivel>`, refletindo o comportamento efetivamente verificado em cada caso de teste (e não apenas o nome do arquivo):
+
+| Marcador | Significado | Exemplos de cobertura |
+|---|---|---|
+| `unit` | Testes de unidade: verificam funções, métodos, validações, regras de negócio e comportamentos isolados (usando dublês/mocks quando há dependências externas). | Normalização de rótulos, regras de busca textual, parser CSV, transformações do painel, regras de autenticação/sessão, cliente HTTP isolado. |
+| `integration` | Testes de integração: verificam a interação entre módulos, serviços, rotas da API FastAPI (`TestClient`), repositórios ou persistência real em MongoDB. | Rotas `/analises`, `/analises/resumo`, `/analises/termos`, `/analises/evolucao`, administração via API, persistência no MongoDB, pipeline integrado com aquisição/CSV/XFetch. |
+| `component` | Testes de componentes da aplicação: verificam componentes visuais e fluxos da interface Streamlit via `streamlit.testing.v1.AppTest` e especificações de gráficos. | Renderização do dashboard, filtros de período/sentimento/assunto, busca pública no X, fluxos administrativos na UI. *(Não são classificados como E2E.)* |
+
+Um mesmo teste pode receber **mais de um marcador** quando tecnicamente justificável — por exemplo, testes que exercitam a interface Streamlit (`streamlit.testing`) conectada à API FastAPI real e/ou MongoDB real recebem ambos `@pytest.mark.component` e `@pytest.mark.integration`.
+
+## 3. Executar os testes
 
 ```bash
 # Suíte completa
+uv run pytest
+
+# Suíte completa com relatório de cobertura
 uv run pytest -ra --cov=src --cov-report=term-missing
 
-# Apenas testes da interface
-uv run pytest tests/test_painel_*.py -q
+# Somente testes de unidade
+uv run pytest -m unit
 
-# Testes de persistência e repositório
-uv run pytest tests/test_database.py tests/test_repositorio.py tests/test_persistencia_leitura.py -ra
+# Somente testes de integração
+uv run pytest -m integration
 
-# Testes do pipeline e classificação
-uv run pytest tests/test_pipeline.py tests/test_classificacao.py tests/test_avaliacao.py -ra
+# Somente testes de componentes
+uv run pytest -m component
+
+# Verificar se existe algum teste sem classificação
+uv run pytest -m "not unit and not integration and not component" --collect-only
 ```
+
+Caso utilize uma instalação personalizada do PyTorch (ex.: GPU), use `uv run --no-sync pytest ...` para preservar o ambiente configurado.
 
 Verificações equivalentes às principais etapas do workflow de CI:
 
@@ -43,15 +64,15 @@ uv lock --check
 
 O atalho `make check` reúne as verificações disponíveis no `Makefile`.
 
-## 3. Dependência de MongoDB
+## 4. Dependência de MongoDB
 
 A CI da branch `developer` provisiona um serviço `mongo:7` e define `MONGODB_URI_TESTE`. Os testes de banco/repositório precisam de uma instância MongoDB acessível para reproduzir esse cenário.
 
 Em execução local sem `MONGODB_URI_TESTE` ou sem MongoDB acessível, os testes que dependem do serviço podem ser ignorados (*skipped*), conforme as fixtures e condições da suíte. Portanto, não é correto descrever toda a suíte atual como 100% offline.
 
-## 4. Organização por área
+## 5. Organização por área
 
-Os módulos permanecem diretamente em `tests/` para manter descoberta simples e preservar os imports/fixtures compartilhados. A categorização abaixo é temática; não representa marcadores Pytest nem subpastas configuradas.
+Os módulos permanecem diretamente em `tests/` para manter descoberta simples e preservar os imports/fixtures compartilhados. A categorização abaixo é temática (complementar aos marcadores de nível `unit`, `integration` e `component` definidos em `pytest.ini`):
 
 | Área | Módulos de teste |
 |---|---|
@@ -63,7 +84,7 @@ Os módulos permanecem diretamente em `tests/` para manter descoberta simples e 
 | XFetch | `test_xfetch.py`, `test_xfetch_pipeline.py` |
 | QA/regressão | `test_qa_t09_t10.py` |
 
-## 5. Fixtures e dados de teste
+## 6. Fixtures e dados de teste
 
 - `conftest.py`: fixtures compartilhadas e configuração da suíte.
 - `fixtures/bpsad_sample.csv`: amostra sintética/controlada para testes do adaptador BPSAD.
@@ -71,7 +92,7 @@ Os módulos permanecem diretamente em `tests/` para manter descoberta simples e 
 
 Os datasets de teste não devem ser confundidos com os corpora versionados em `Datasets/`.
 
-## 6. Observações de manutenção
+## 7. Observações de manutenção
 
 - Não mover testes para `unitarios/`, `integracao/` e `sistema/` sem ajustar `pytest.ini`, imports, caminhos de fixtures, comandos do Makefile e workflow da CI.
 - Não remover testes só por nomes parecidos; comparar cenários, asserts e cobertura antes de consolidar.

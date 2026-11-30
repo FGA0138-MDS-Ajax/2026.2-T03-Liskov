@@ -5,6 +5,7 @@ import pytest
 from scripts.comparar_modelos import ler
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("conteudo", [
     # Formato SentIA com siglas nos rótulos.
     (
@@ -41,6 +42,7 @@ def test_leitura_padroniza_formatos(tmp_path, conteudo):
     assert rotulos == ["positivo", "negativo", "neutro"]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("conteudo,mensagem", [
     (
         "texto,rotulo,fonte\nGostei,,teste\n",

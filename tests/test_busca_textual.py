@@ -63,6 +63,7 @@ def _corresponde_por_regex(consulta: str, texto: str) -> bool:
     return presentes >= minimo_de_termos(termos)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("consulta", CONSULTAS)
 def test_expressao_regular_decide_igual_a_regra_em_python(consulta):
     for texto in TEXTOS:
@@ -71,6 +72,7 @@ def test_expressao_regular_decide_igual_a_regra_em_python(consulta):
         ), texto
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("consulta", "texto", "esperado"),
     [
@@ -88,6 +90,7 @@ def test_casos_da_regra(consulta, texto, esperado):
     assert corresponde(consulta, texto) is esperado
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("total", range(1, 13))
 def test_minimo_de_termos_e_a_relevancia_minima_em_inteiro(total):
     termos = [f"termo{i}" for i in range(total)]
@@ -96,6 +99,7 @@ def test_minimo_de_termos_e_a_relevancia_minima_em_inteiro(total):
     assert (minimo - 1) / total < relevancia_minima(termos)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("digitado", [".*", "a+b", "(x)", "[abc]", "\\d", "$1", "a|b"])
 def test_texto_digitado_nunca_vira_expressao_regular(digitado):
     for termo in termos_da_consulta(digitado) or [digitado]:

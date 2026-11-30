@@ -61,6 +61,7 @@ def _buscas_do_dia(contexto) -> int:
 # --- Regra de produto -----------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_nao_precisa_de_login(montar):
     cliente, _ = montar(XFalso(_tweets("t1")))
     resposta = cliente.post("/pesquisas", json={"termo": "vacina"})  # sem cabeçalho
@@ -68,6 +69,7 @@ def test_nao_precisa_de_login(montar):
     assert resposta.status_code == 202
 
 
+@pytest.mark.integration
 def test_base_com_50_ou_mais_nao_chama_o_x_nem_conta_no_limite(montar):
     x = XFalso(_tweets("t1"))
     cliente, contexto = montar(x, na_base=55)
@@ -80,6 +82,7 @@ def test_base_com_50_ou_mais_nao_chama_o_x_nem_conta_no_limite(montar):
     assert _buscas_do_dia(contexto) == 0
 
 
+@pytest.mark.integration
 def test_base_com_menos_de_50_pede_ao_x_so_a_diferenca(montar):
     x = XFalso(_tweets(*[f"t{i}" for i in range(47)]))
     cliente, contexto = montar(x, na_base=3)
@@ -92,6 +95,7 @@ def test_base_com_menos_de_50_pede_ao_x_so_a_diferenca(montar):
     assert _buscas_do_dia(contexto) == 1
 
 
+@pytest.mark.integration
 def test_usuario_nao_escolhe_quantidade_nem_forca_atualizacao(montar):
     x = XFalso(_tweets("t1"), _tweets("t2"))
     cliente, _ = montar(x, na_base=3)
@@ -101,6 +105,7 @@ def test_usuario_nao_escolhe_quantidade_nem_forca_atualizacao(montar):
     assert x.pedidos == [("vacina", 47)]  # meta fixa de 50, X ligado, sem forçar
 
 
+@pytest.mark.integration
 def test_x_com_poucos_textos_avisa_quantos_vieram(montar):
     cliente, _ = montar(XFalso(_tweets("t1", "t2")), na_base=3)
 
@@ -113,6 +118,7 @@ def test_x_com_poucos_textos_avisa_quantos_vieram(montar):
 # --- Limite diário --------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_limite_diario_corta_a_busca_no_x_e_mostra_so_a_base(montar):
     x = XFalso(_tweets("a1"), _tweets("b1"), _tweets("c1"))
     cliente, contexto = montar(x, na_base=0, limite=2)
@@ -128,6 +134,7 @@ def test_limite_diario_corta_a_busca_no_x_e_mostra_so_a_base(montar):
     assert terceira["origem"] == {"base": 3, "x": 0, "duplicatas": 0}
 
 
+@pytest.mark.integration
 def test_limite_do_usuario_nao_afeta_a_administracao(montar):
     x = XFalso(_tweets("t1"))
     cliente, _ = montar(x, na_base=3, limite=0)
@@ -142,6 +149,7 @@ def test_limite_do_usuario_nao_afeta_a_administracao(montar):
     assert x.pedidos == [("vacina", 2)]
 
 
+@pytest.mark.unit
 def test_reserva_concorrente_nunca_passa_do_limite():
     repo = RepositorioAnalises(ColecaoAnalisesFalsa())
     agora = datetime(2026, 11, 26, 15, tzinfo=UTC)
@@ -154,6 +162,7 @@ def test_reserva_concorrente_nunca_passa_do_limite():
     assert len(repo.colecao.database[NOME_COLECAO_BUSCAS_X_PUBLICAS].documentos) == 2
 
 
+@pytest.mark.unit
 def test_limite_vale_por_dia_em_utc():
     repo = RepositorioAnalises(ColecaoAnalisesFalsa())
     hoje = datetime(2026, 11, 26, 23, 59, tzinfo=UTC)
@@ -166,6 +175,7 @@ def test_limite_vale_por_dia_em_utc():
 # --- Cache de 30 dias -----------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_repetir_a_busca_usa_o_cache_avisa_a_data_e_nao_gasta(montar):
     x = XFalso(_tweets("t1", "t2"), _tweets("t3"))
     cliente, contexto = montar(x, na_base=3)
@@ -181,6 +191,7 @@ def test_repetir_a_busca_usa_o_cache_avisa_a_data_e_nao_gasta(montar):
     )
 
 
+@pytest.mark.integration
 def test_cache_com_mais_de_30_dias_deixa_buscar_de_novo(montar):
     x = XFalso(_tweets("t1", "t2"), _tweets("t3"))
     cliente, contexto = montar(x, na_base=3)
@@ -197,6 +208,7 @@ def test_cache_com_mais_de_30_dias_deixa_buscar_de_novo(montar):
 # --- Erros e fronteiras ---------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_sem_chave_do_xfetch_mostra_so_a_base(montar):
     cliente, _ = montar(None, na_base=3)
 
@@ -206,6 +218,7 @@ def test_sem_chave_do_xfetch_mostra_so_a_base(montar):
     assert "não está configurada" in dados["mensagem"]
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("termo", ["", "   ", "a" * 101])
 def test_termo_invalido_e_recusado(montar, termo):
     cliente, _ = montar(XFalso())
@@ -216,6 +229,7 @@ def test_termo_invalido_e_recusado(montar, termo):
     assert "até 100 caracteres" in resposta.json()["mensagem"]
 
 
+@pytest.mark.integration
 def test_pesquisa_publica_nao_mostra_coletas_da_administracao(montar):
     cliente, _ = montar(XFalso(), na_base=3)
     resposta = cliente.post(
@@ -226,6 +240,7 @@ def test_pesquisa_publica_nao_mostra_coletas_da_administracao(montar):
     assert cliente.get("/pesquisas/nao-existe").status_code == 404
 
 
+@pytest.mark.integration
 def test_limite_diario_e_cache_com_mongodb_real():
     """Mesma regra num MongoDB real: contador do dia e validade do cache."""
     import os

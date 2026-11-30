@@ -5,6 +5,7 @@ import pytest
 from src.servico.pesquisa import chave, pesquisar, pontuar, termos_da_consulta
 
 
+@pytest.mark.unit
 def test_consulta_ignora_palavras_vazias_e_acentos():
     assert termos_da_consulta("O preço das coisas não está aumentando") == [
         "preco",
@@ -13,10 +14,12 @@ def test_consulta_ignora_palavras_vazias_e_acentos():
     ]
 
 
+@pytest.mark.unit
 def test_consulta_so_com_palavras_vazias_usa_todas():
     assert termos_da_consulta("de o") == ["de", "o"]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("consulta", "texto", "esperado"),
     [
@@ -34,6 +37,7 @@ def _registro(i, texto, fonte="teste"):
     return {"id_origem": i, "texto_original": texto, "fonte": fonte}
 
 
+@pytest.mark.unit
 def test_consulta_curta_exige_todos_os_termos_e_nao_repete():
     base = [
         _registro("1", "O custo do aluguel subiu"),
@@ -47,6 +51,7 @@ def test_consulta_curta_exige_todos_os_termos_e_nao_repete():
     assert sem_ia.da_base == []
 
 
+@pytest.mark.unit
 def test_consulta_longa_aceita_dois_tercos_dos_termos():
     base = [
         _registro("1", "preço do arroz e do feijão subiu no mercado"),
@@ -58,6 +63,7 @@ def test_consulta_longa_aceita_dois_tercos_dos_termos():
     assert [r["id_origem"] for r in resultado.da_base] == ["1"]
 
 
+@pytest.mark.unit
 def test_meta_limita_os_textos_da_base():
     base = [_registro(str(i), "vacina") for i in range(10)]
     resultado = pesquisar("vacina", 4, base, buscar_x=None, complementar_com_x=True)
@@ -65,6 +71,7 @@ def test_meta_limita_os_textos_da_base():
     assert resultado.aviso is None
 
 
+@pytest.mark.unit
 def test_reutiliza_cache_quando_origem_esgotada_ou_meta_coberta():
     chamadas = []
 
@@ -111,6 +118,7 @@ def test_reutiliza_cache_quando_origem_esgotada_ou_meta_coberta():
     assert resultado_maior.esgotado_na_origem is True  # retornou 1 < 5
 
 
+@pytest.mark.unit
 def test_forcar_atualizacao_ignora_cache_e_consulta_x():
     chamadas = []
 
@@ -135,6 +143,7 @@ def test_forcar_atualizacao_ignora_cache_e_consulta_x():
     assert len(resultado.registros) == 2
 
 
+@pytest.mark.unit
 def test_chave_gera_fallback_deterministico_quando_id_origem_ausente():
     r1 = {"fonte": "X", "texto_original": "Sem ID", "data_publicacao": "2026-11-01T10:00:00Z"}
     r2 = {"fonte": "x", "id_origem": "nan", "texto_original": "Sem ID", "data_publicacao": "2026-11-01T10:00:00"}
@@ -144,6 +153,7 @@ def test_chave_gera_fallback_deterministico_quando_id_origem_ausente():
     assert chave(r1) != chave(r3)
 
 
+@pytest.mark.unit
 def test_pesquisar_normaliza_id_invalido_do_x_e_deduplica_fonte_por_caixa():
     base = [{"id_origem": "t1", "fonte": "X", "texto_original": "vacina salvou vidas"}]
 

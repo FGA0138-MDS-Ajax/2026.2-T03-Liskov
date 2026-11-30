@@ -30,6 +30,7 @@ def avisos(app: AppTest) -> list[str]:
     return [elemento.value for elemento in app.warning]
 
 
+@pytest.mark.component
 def test_modo_mock_carrega_e_identifica_os_dados_de_exemplo(monkeypatch):
     app = executar_app(monkeypatch)
     assert not app.exception
@@ -37,6 +38,7 @@ def test_modo_mock_carrega_e_identifica_os_dados_de_exemplo(monkeypatch):
     assert MENSAGEM_DADOS_DE_EXEMPLO in avisos(app)
 
 
+@pytest.mark.component
 def test_indicadores_refletem_os_dados_e_percentuais_somam_100(monkeypatch):
     app = executar_app(monkeypatch)
     valores = [metrica.value for metrica in app.metric]
@@ -47,6 +49,7 @@ def test_indicadores_refletem_os_dados_e_percentuais_somam_100(monkeypatch):
         assert rotulo in rotulos
 
 
+@pytest.mark.component
 def test_sem_dados_mostra_estado_vazio_sem_percentuais_enganosos(monkeypatch):
     app = executar_app(monkeypatch, cenario="vazio")
     assert not app.exception
@@ -54,6 +57,7 @@ def test_sem_dados_mostra_estado_vazio_sem_percentuais_enganosos(monkeypatch):
     assert not app.metric
 
 
+@pytest.mark.component
 def test_erro_da_fonte_mostra_mensagem_sem_quebrar_a_tela(monkeypatch):
     app = executar_app(monkeypatch, cenario="erro")
     assert not app.exception
@@ -61,6 +65,7 @@ def test_erro_da_fonte_mostra_mensagem_sem_quebrar_a_tela(monkeypatch):
     assert not app.metric
 
 
+@pytest.mark.component
 def test_modo_api_indisponivel_mostra_erro_e_nao_apresenta_mock(monkeypatch):
     # Porta 9 (discard) recusa a conexão: não depende de backend em execução.
     app = executar_app(monkeypatch, fonte="api", SENTIA_API_URL="http://127.0.0.1:9")
@@ -70,12 +75,14 @@ def test_modo_api_indisponivel_mostra_erro_e_nao_apresenta_mock(monkeypatch):
     assert not app.metric
 
 
+@pytest.mark.component
 def test_configuracao_invalida_mostra_erro_claro(monkeypatch):
     app = executar_app(monkeypatch, fonte="desconhecida")
     assert not app.exception
     assert "SENTIA_FONTE_DADOS" in app.error[0].value
 
 
+@pytest.mark.component
 @pytest.mark.parametrize("cenario", ["normal", "vazio", "erro"])
 def test_todos_os_cenarios_de_exemplo_mantem_o_aviso(monkeypatch, cenario):
     assert MENSAGEM_DADOS_DE_EXEMPLO in avisos(
@@ -83,6 +90,7 @@ def test_todos_os_cenarios_de_exemplo_mantem_o_aviso(monkeypatch, cenario):
     )
 
 
+@pytest.mark.component
 @pytest.mark.parametrize("valor", ["-1", "0", "NaN", "inf", "-inf", "texto"])
 def test_timeout_invalido_mostra_erro_de_configuracao_sem_excecao(monkeypatch, valor):
     app = executar_app(monkeypatch, fonte="api", SENTIA_API_TIMEOUT_SEGUNDOS=valor)
@@ -91,6 +99,7 @@ def test_timeout_invalido_mostra_erro_de_configuracao_sem_excecao(monkeypatch, v
     assert not app.metric
 
 
+@pytest.mark.component
 @pytest.mark.parametrize(
     "corpo",
     [
@@ -113,6 +122,7 @@ def test_resposta_http_invalida_nao_quebra_a_interface(monkeypatch, corpo):
 # --- Listagem de análises (#27) ---------------------------------------------------
 
 
+@pytest.mark.component
 def test_listagem_mostra_todas_as_analises_de_exemplo_com_as_colunas_previstas(monkeypatch):
     app = executar_app(monkeypatch)
     assert not app.exception
@@ -127,16 +137,19 @@ def test_listagem_mostra_todas_as_analises_de_exemplo_com_as_colunas_previstas(m
     assert MENSAGEM_DADOS_DE_EXEMPLO in avisos(app)
 
 
+@pytest.mark.component
 def test_sem_dados_nao_mostra_tabela(monkeypatch):
     app = executar_app(monkeypatch, cenario="vazio")
     assert not app.dataframe
 
 
+@pytest.mark.component
 def test_erro_da_fonte_nao_mostra_tabela(monkeypatch):
     app = executar_app(monkeypatch, cenario="erro")
     assert not app.dataframe
 
 
+@pytest.mark.component
 def test_paginacao_navega_entre_paginas_sem_repetir_nem_perder_itens(monkeypatch):
     monkeypatch.setattr(listagem, "TAMANHO_PAGINA", 6)
     app = executar_app(monkeypatch)
@@ -156,6 +169,7 @@ def test_paginacao_navega_entre_paginas_sem_repetir_nem_perder_itens(monkeypatch
     assert "Exibindo 13 a 17 de 17 análises." in app.caption[-1].value
 
 
+@pytest.mark.component
 def test_mudar_o_filtro_volta_a_listagem_para_a_primeira_pagina(monkeypatch):
     monkeypatch.setattr(listagem, "TAMANHO_PAGINA", 4)
     app = executar_app(monkeypatch)
@@ -169,6 +183,7 @@ def test_mudar_o_filtro_volta_a_listagem_para_a_primeira_pagina(monkeypatch):
     assert "Página 1 de 2" in app.caption[-1].value
 
 
+@pytest.mark.component
 def test_filtro_de_sentimento_filtra_a_lista_na_fonte(monkeypatch):
     app = executar_app(monkeypatch)
     app.selectbox(key="filtro_sentimento").select("Negativo")
@@ -179,6 +194,7 @@ def test_filtro_de_sentimento_filtra_a_lista_na_fonte(monkeypatch):
     assert set(tabela["Sentimento"]) == {"Negativo"}
 
 
+@pytest.mark.component
 def test_falha_so_na_listagem_mantem_os_indicadores_e_mostra_o_erro(monkeypatch):
     def falhar(self, filtros, pagina=1, tamanho=20):
         raise ErroFonteDados("Falha simulada na listagem.")
@@ -190,6 +206,7 @@ def test_falha_so_na_listagem_mantem_os_indicadores_e_mostra_o_erro(monkeypatch)
     assert app.metric and not app.dataframe
 
 
+@pytest.mark.component
 def test_modo_api_com_resposta_invalida_na_listagem_nao_quebra_a_tela(monkeypatch):
     def responder(self, url, params=None, timeout=None):
         corpo = (
@@ -214,6 +231,7 @@ def grafico(app):
     return app.get("vega_lite_chart")
 
 
+@pytest.mark.component
 def test_grafico_aparece_com_os_mesmos_numeros_dos_indicadores(monkeypatch):
     app = executar_app(monkeypatch)
     assert not app.exception
@@ -228,6 +246,7 @@ def test_grafico_aparece_com_os_mesmos_numeros_dos_indicadores(monkeypatch):
     assert app.metric[0].value == str(len(ANALISES_DE_EXEMPLO))
 
 
+@pytest.mark.component
 def test_grafico_acompanha_o_filtro_de_sentimento(monkeypatch):
     app = executar_app(monkeypatch)
     app.selectbox(key="filtro_sentimento").select("Negativo")
@@ -237,6 +256,7 @@ def test_grafico_acompanha_o_filtro_de_sentimento(monkeypatch):
     assert quantidades[0] == 0 and quantidades[1] == 0 and quantidades[2] > 0
 
 
+@pytest.mark.component
 def test_sem_dados_ou_com_erro_nao_mostra_grafico(monkeypatch):
     for cenario in ("vazio", "erro"):
         app = executar_app(monkeypatch, cenario=cenario)
@@ -251,6 +271,7 @@ LINHAS_GRAFICO = [
 ]
 
 
+@pytest.mark.component
 @pytest.mark.parametrize("tema", ["light", "dark"])
 def test_rosca_usa_as_cores_do_tema_ordem_fixa_e_total_no_centro(tema):
     from src.apresentacao.secoes.distribuicao import ORDEM, construir_grafico
@@ -273,6 +294,7 @@ def test_rosca_usa_as_cores_do_tema_ordem_fixa_e_total_no_centro(tema):
     assert any(d and d[0].get("t") == "17" for d in conjuntos), "o centro mostra o total"
 
 
+@pytest.mark.unit
 def test_cores_do_escuro_sao_mais_claras_que_as_do_claro():
     from src.apresentacao.tema import PALETAS
 
@@ -306,6 +328,7 @@ def texto_do_resumo(app) -> str:
     return achados[0]
 
 
+@pytest.mark.component
 def test_resumo_textual_aparece_e_bate_com_indicadores_e_grafico(monkeypatch):
     app = executar_app(monkeypatch)
     assert not app.exception
@@ -318,6 +341,7 @@ def test_resumo_textual_aparece_e_bate_com_indicadores_e_grafico(monkeypatch):
     assert all(p in texto for p in percentuais)
 
 
+@pytest.mark.component
 def test_resumo_textual_acompanha_o_filtro_de_sentimento(monkeypatch):
     app = executar_app(monkeypatch)
     app.selectbox(key="filtro_sentimento").select("Negativo")
@@ -328,6 +352,7 @@ def test_resumo_textual_acompanha_o_filtro_de_sentimento(monkeypatch):
     assert "predominante:" not in texto
 
 
+@pytest.mark.component
 def test_resumo_textual_sem_dados_informa_ausencia_sem_afirmar_sentimento(monkeypatch):
     app = executar_app(monkeypatch, cenario="vazio")
     assert not app.exception
@@ -336,6 +361,7 @@ def test_resumo_textual_sem_dados_informa_ausencia_sem_afirmar_sentimento(monkey
     assert "%" not in texto
 
 
+@pytest.mark.component
 def test_resumo_textual_nao_aparece_com_erro_da_fonte(monkeypatch):
     app = executar_app(monkeypatch, cenario="erro")
     assert not app.exception
