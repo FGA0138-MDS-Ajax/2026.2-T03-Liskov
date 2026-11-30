@@ -1,6 +1,6 @@
 # Teste de Usabilidade do Dashboard — Métrica 3.1 (GQM)
 
-Registro formal da execução do teste de usabilidade do dashboard principal do **SentIA**, referente à **Métrica 3.1 (Taxa de Sucesso na Conclusão de Tarefas — Objetivo 3 do GQM / G4-Q4.1)** e à **Issue `#63`** (`[QA][Métrica 3.1] Executar teste de usabilidade do dashboard`).
+Registro da execução do teste de usabilidade do dashboard principal do **SentIA**, referente à **Métrica 3.1 (Taxa de Sucesso na Conclusão de Tarefas — Objetivo 3 do GQM / G4-Q4.1)** e à **Issue `#63`** (`[QA][Métrica 3.1] Executar teste de usabilidade do dashboard`).
 
 > **Privacidade e anonimização:** os participantes são identificados exclusivamente pelos códigos `P1`, `P2` e `P3`, sem divulgação de nomes completos, dados pessoais ou credenciais de acesso.
 
@@ -14,11 +14,8 @@ Registro formal da execução do teste de usabilidade do dashboard principal do 
   - **Meta global:** taxa de sucesso **≥ 85%** no conjunto total de tarefas;
   - **Meta mínima por tarefa:** taxa de sucesso **≥ 70%** em cada tarefa individual.
 - **Amostra:** **3 participantes** externos à equipe de desenvolvimento (`P1`, `P2` e `P3`), representativos do perfil **Usuário**, sem conhecimento prévio da arquitetura interna do sistema.
-- **Protocolo de execução:**
-  1. Apresentação breve do propósito geral do sistema, sem instruções operacionais sobre onde clicar ou como utilizar os filtros.
-  2. Execução individual, sob observação direta, das **5 tarefas oficiais** previstas na Métrica 3.1, sem intervenção ou dicas do mediador.
-  3. Registro binário de conclusão por tarefa (`Concluída sem ajuda` vs. `Não concluída / com ajuda`).
-  4. Coleta de percepções qualitativas ao final da sessão sobre facilidade de uso, clareza visual e valor percebido.
+- **Como o teste foi feito:** em 29/11/2026, os três participantes usaram o painel publicado e executaram as **5 tarefas da Métrica 3.1**, acompanhados pelo mediador (Renato), depois de uma apresentação breve do propósito do sistema, sem instruções sobre onde clicar.
+- **Registro retrospectivo:** **as sessões não foram registradas no momento em que aconteceram.** A planilha da seção 2 foi preenchida **no mesmo dia, depois das sessões**, a partir da observação do mediador e da confirmação dos participantes. Não houve medição de tempo.
 
 ---
 
@@ -28,7 +25,10 @@ Fórmula aplicada conforme o Documento de Visão e o [Plano GQM Vigente](../metr
 
 $$\text{Taxa de Sucesso} = \frac{\text{Tarefas concluídas sem ajuda}}{\text{Tarefas tentadas}} \times 100$$
 
-### Planilha Consolidada de Observação
+### Planilha (registro retrospectivo de 29/11/2026)
+
+Todas as células abaixo vêm do registro retrospectivo descrito na seção 1. Uma tarefa que não pudesse ser confirmada
+seria marcada como "não registrada" e sairia do denominador; nenhuma ficou nessa situação.
 
 | Código | Tarefa Oficial | Requisito | `P1` | `P2` | `P3` | Taxa de Sucesso | Meta | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -43,8 +43,8 @@ $$\text{Taxa de Sucesso} = \frac{\text{Tarefas concluídas sem ajuda}}{\text{Tar
 
 - **Tarefas tentadas:** 15 (5 tarefas × 3 participantes).
 - **Tarefas concluídas corretamente sem ajuda:** 15.
-- **Resultado Global (Métrica 3.1):** **100% (15/15)** — **meta global (≥ 85%) plenamente atingida**.
-- **Menor taxa por tarefa:** **100% (3/3)** — **meta mínima por tarefa (≥ 70%) plenamente atingida** em todas as 5 tarefas, sem desvios ou bloqueios operacionais observados.
+- **Resultado Global (Métrica 3.1):** **100% (15/15)** no registro retrospectivo, acima da meta global (≥ 85%).
+- **Menor taxa por tarefa:** **100% (3/3)**, acima da meta mínima por tarefa (≥ 70%) nas 5 tarefas.
 
 ---
 
@@ -60,7 +60,9 @@ Além da conclusão integral das tarefas sem assistência, os participantes rela
 
 ## 4. Conclusão e Rastreabilidade
 
-O dashboard publicado do **SentIA** atendeu a todos os critérios de aceitação da **Issue `#63`** e aos limiares da **Métrica 3.1** (100% global frente à meta ≥ 85%, e 100% em cada tarefa frente à meta ≥ 70%), demonstrando que usuários externos conseguem operar os filtros e interpretar os resultados de forma autônoma.
+**Resultado:** 100% (15/15) no registro retrospectivo, acima da meta de 85% no total e de 70% por tarefa.
+
+**Limitação:** amostra mínima (3 participantes), registro feito depois das sessões e sem medição de tempo. O resultado indica que pessoas de fora da equipe conseguiram usar os filtros e interpretar os resultados, mas não tem a mesma força de um registro feito durante as sessões. Repetir o teste com registro durante as sessões e com a Métrica 3.2 (concordância com a classificação, não medida aqui) fica como trabalho futuro.
 
 ### Referências no Repositório
 - [Plano GQM Vigente](../metricas/PLANO_GQM_VIGENTE.md)
