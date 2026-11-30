@@ -318,3 +318,65 @@ de execução conjunta com os pesos reais do modelo.
 
 Esta execução complementar não representa homologação integral do sistema nem
 conclusão automática das demais tarefas da Issue #112.
+
+## Execução complementar — T-03 / T08a e T08b (BERTweet real e avaliação D-03)
+
+**Data:** 29/11/2026
+**Responsáveis:** Ricardo e Gabriel
+**Issue:** [#112 — Execução e registro dos testes para a documentação final](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/112)
+**Tarefa:** T-03 — dividir T08 em T08a e T08b e executar ambos.
+**Base de código:** `developer`, commit `5813df516794dad2df80c8576b4ac421cb568849`.
+
+Esta execução é posterior à inspeção original de 14/11/2026 e não substitui nem
+altera os registros históricos daquela inspeção.
+
+### Resumo de execução (Resultado, Reparos e Ciclos)
+
+| Caso | Escopo | Resultado | Reparos | Ciclos | Evidência |
+|---|---|---|---:|---:|---|
+| **T08a** | Inferência real do `ClassificadorBertweet` com pesos fixados (`726612815d49447cbfe3f55bbfc2993c1f5fad10`) | **PASS** | 0 | 1 | [`t08a-inferencia-real.json`](evidencias/t08-bertweet-real-2026-11-29/t08a-inferencia-real.json), [`pytest-t08.log`](evidencias/t08-bertweet-real-2026-11-29/pytest-t08.log) |
+| **T08b** | Desempenho do modelo no conjunto da D-03 (teste PC1 do BPSAD, 2.000 textos, meta RNF01 ≥ 80%) | **FAIL** (meta ≥ 80% não atingida; limitação ratificada na D-03) | 1 (tentativa #103 / PR #109) | 2 | [`t08b-avaliacao-d03.json`](evidencias/t08-bertweet-real-2026-11-29/t08b-avaliacao-d03.json) |
+
+Documentação detalhada: [`evidencias/t08-bertweet-real-2026-11-29/README.md`](evidencias/t08-bertweet-real-2026-11-29/README.md).
+
+### 1. T08a — Inferência com pesos reais (RF07 / US07)
+
+Foi instanciado `ClassificadorBertweet()` em CPU (Windows 11, Python 3.12.10,
+`torch 2.15.0+cpu`, `pysentimiento 0.7.3`, `transformers 5.22.2`), carregando o
+checkpoint `pysentimiento/bertweet-pt-sentiment` na revisão fixada
+`726612815d49447cbfe3f55bbfc2993c1f5fad10` em `2,68 s`.
+
+- Lote de 6 textos (positivo, negativo, neutro, negação e tweet com menção/URL/emoji)
+  inferido em `0,0423 s`, retornando rótulos padronizados (`positivo`, `negativo`,
+  `neutro`) e probabilidades válidas em `[0, 1]` somando `1,0`.
+- `prever(str)` e `prever_com_probabilidades([])` validados contra o contrato.
+- Suíte automatizada de apoio (`test_classificacao.py`, `test_avaliacao.py`,
+  `test_bertweet_dispositivo.py`, `test_experimentos_bpsad.py`): **88 passed,
+  0 failed** em `8,70 s`.
+
+**Conclusão T08a:** **PASS**.
+
+### 2. T08b — Desempenho por classe no conjunto da D-03 (RNF01 / US08)
+
+Executado via `scripts/experimentos/validar_bpsad.py --bertweet` sobre
+`data/BPSAD/amostra_pc1.csv` (SHA-256 `607fd459fdf7cb1721d154dce7322d9256d9dcd9d4cc712ccc589907eeb659b6`,
+partição de teste com `2.000` textos, `seed 42`, lote `32`).
+
+- **BERTweet original (produção na API):** Acurácia `67,70%` | F1 macro `55,43%` | Tempo `76,39 s` | RSS `1,09 GB`.
+  - `positivo` (1.371): Precisão `85,21%`, Revocação `75,20%`, F1 `79,89%`.
+  - `negativo` (319): Precisão `52,42%`, Revocação `78,06%`, F1 `62,72%`.
+  - `neutro` (310): Precisão `23,49%`, Revocação `23,87%`, F1 `23,68%`.
+- **Baseline comparativo (TF-IDF + Regressão Logística):** Acurácia `70,10%` | F1 macro `59,65%` | Tempo `0,65 s`.
+
+**Conclusão T08b:** **FAIL** frente à meta de acurácia ≥ 80% da RNF01. Conforme
+decisão **D-03** (#86), após a tentativa de ajuste fino (#103 / PR #109) atingir
+`77,80%` no PC1 mas regredir de `83,90%` para `64,87%` no TweetSentBR, o modelo
+original foi mantido na API e novos refinamentos ficaram registrados como
+trabalho futuro.
+
+### 3. Limitações e alcance da evidência
+
+Esta execução comprova a inferência funcional do checkpoint real fixado e
+reproduz formalmente as métricas por classe no conjunto da D-03. Não comprova
+independência do conjunto em relação ao pré-treinamento público do checkpoint
+nem substitui testes integrados de navegador/API/MongoDB.
