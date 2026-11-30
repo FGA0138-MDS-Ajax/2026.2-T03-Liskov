@@ -315,6 +315,22 @@ Acesse [http://localhost:8501](http://localhost:8501). Para o painel consultar e
 
 A lista completa e os valores de exemplo estão em [`.env.example`](.env.example).
 
+## Implantação em Nuvem (Produção)
+
+Em produção, o SentIA é publicado em uma arquitetura distribuída de três camadas desacopladas, sem exposição direta do banco de dados ao frontend e sem credenciais versionadas no repositório:
+
+| Camada | Plataforma | Função e configuração principal |
+|---|---|---|
+| **Frontend (Painel)** | **Streamlit Community Cloud** | Hospeda `src/apresentacao/app.py` via HTTPS a partir da branch `developer`, consumindo a API REST via *Secrets* em TOML (`SENTIA_FONTE_DADOS = "api"`, `SENTIA_API_URL`, `SENTIA_API_TIMEOUT_SEGUNDOS = 30`). |
+| **Backend + Inferência IA** | **Railway** | Executa a API FastAPI e o classificador BERTweet em CPU via [`Dockerfile`](Dockerfile) (`python:3.11-slim` + `uv` + PyTorch CPU-only, porta `7860`) no plano Hobby (até 8 GB de RAM, necessário para os 1,2–1,8 GB exigidos pelo modelo). |
+| **Persistência** | **MongoDB Atlas** | Cluster gratuito `M0` (AWS São Paulo `sa-east-1`), banco `sentia` com as coleções `analises`, `registros`, `datasets` e `pesquisas`, acessado exclusivamente pela API via TLS (`mongodb+srv`). |
+
+```text
+Navegador ──(HTTPS)──▶ Streamlit Community Cloud ──(HTTPS / REST JSON)──▶ Railway (FastAPI + BERTweet) ──(TLS / TCP)──▶ MongoDB Atlas (M0)
+```
+
+Consulte o guia completo passo a passo, a tabela consolidada de variáveis/Secrets, o roteiro de validação pós-deploy e as boas práticas operacionais no [Walkthrough de Implantação em Nuvem](docs/deploy/WALKTHROUGH_DEPLOY.md).
+
 ## API REST
 
 A API é implementada em `src/servico/`. As rotas principais disponíveis na linha de base são:
@@ -392,6 +408,7 @@ O [índice de documentação](docs/README.md) organiza os materiais disponíveis
 | Visão do Produto e Projeto | [Visão atualizada — rascunho de revisão](docs/revisao-academica/VISAO_ATUALIZADA_RASCUNHO.md) |
 | Contratos e dados | [Contrato único de dados](docs/contratos-dados.md) · [Esquema MongoDB](docs/banco/esquema-mongodb.md) |
 | Instalação e banco | [Este README](#instalação-e-execução) · [Configuração MongoDB](docs/mongodb_setup.md) |
+| Implantação em nuvem | [Walkthrough de Implantação em Nuvem](docs/deploy/WALKTHROUGH_DEPLOY.md) · [`Dockerfile`](Dockerfile) |
 | Desenvolvimento do painel | [Guia do frontend](docs/frontend/README.md) · [Wireframes e estado dos componentes](docs/frontend/WIREFRAMES.md) |
 | API | [Contrato API ↔ Painel](docs/frontend/CONTRATO-API.md) |
 | Testes | [README da suíte](tests/README.md) · [Plano de testes](docs/qa/inspecao/PLANO_TESTES_ATUAL.md) |
