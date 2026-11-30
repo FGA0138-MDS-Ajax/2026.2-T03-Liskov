@@ -40,6 +40,7 @@ def snapshot_bertweet(monkeypatch):
 
     return snapshot
 
+@pytest.mark.unit
 def test_normalizar_rotulo():
     assert normalizar_rotulo("POS") == "positivo"
     assert normalizar_rotulo("Negativo") == "negativo"
@@ -47,6 +48,7 @@ def test_normalizar_rotulo():
         normalizar_rotulo("talvez")
 
 
+@pytest.mark.unit
 def test_bertweet_mapeia_rotulos_e_respeita_lotes():
     clf = ClassificadorBertweet(analisador=AnalisadorFalso(), tamanho_lote=2)
     textos = ["muito bom", "muito ruim", "ok", "bom demais", "ruim demais"]
@@ -55,18 +57,21 @@ def test_bertweet_mapeia_rotulos_e_respeita_lotes():
     assert set(r["probabilidades"]) == {"positivo", "negativo", "neutro"}
 
 
+@pytest.mark.unit
 def test_bertweet_aceita_texto_unico_e_lista_vazia():
     clf = ClassificadorBertweet(analisador=AnalisadorFalso())
     assert clf.prever("muito bom") == ["positivo"]
     assert clf.prever([]) == []
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("tamanho_lote", [0, -1])
 def test_bertweet_rejeita_lote_invalido(tamanho_lote):
     with pytest.raises(ValueError, match="maior que zero"):
         ClassificadorBertweet(analisador=AnalisadorFalso(), tamanho_lote=tamanho_lote)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("texto", ["", "   "])
 def test_bertweet_rejeita_texto_vazio(texto):
     clf = ClassificadorBertweet(analisador=AnalisadorFalso())
@@ -74,12 +79,14 @@ def test_bertweet_rejeita_texto_vazio(texto):
         clf.prever(texto)
 
 
+@pytest.mark.unit
 def test_bertweet_rejeita_entrada_que_nao_seja_texto():
     clf = ClassificadorBertweet(analisador=AnalisadorFalso())
     with pytest.raises(TypeError, match="deve ser uma string"):
         clf.prever(["texto", None])
 
 
+@pytest.mark.unit
 def test_baseline_treina_e_preve_somente_rotulos_validos(tmp_path):
     x = ["otimo produto", "adorei o produto", "pessimo produto", "odiei o produto", "produto comum", "produto normal"] * 3
     y = ["positivo", "positivo", "negativo", "negativo", "neutro", "neutro"] * 3
@@ -90,6 +97,7 @@ def test_baseline_treina_e_preve_somente_rotulos_validos(tmp_path):
     assert baseline.carregar(tmp_path / "m.pkl").predict(["otimo"]).shape == (1,)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("entrada", [
     {},
     {"texto": "Adorei o atendimento!"},
@@ -109,6 +117,7 @@ def test_bertweet_rejeita_dicionarios_antes_da_inferencia(entrada):
     analisador.predict.assert_not_called()
 
 
+@pytest.mark.unit
 def test_bertweet_configura_modelo_e_tamanho_do_lote(monkeypatch, snapshot_bertweet):
     import sys
     from unittest.mock import Mock
@@ -137,6 +146,7 @@ def test_bertweet_configura_modelo_e_tamanho_do_lote(monkeypatch, snapshot_bertw
         ignore_patterns=["pytorch_model.bin"],
     )
 
+@pytest.mark.unit
 @pytest.mark.parametrize("nome_modelo", ["", "   ", None, 123])
 def test_bertweet_rejeita_nome_modelo_invalido(nome_modelo):
     with pytest.raises(ValueError, match="nome_modelo"):
@@ -146,6 +156,7 @@ def test_bertweet_rejeita_nome_modelo_invalido(nome_modelo):
         )
 
 
+@pytest.mark.unit
 def test_bertweet_usa_modelo_original_por_padrao(monkeypatch, snapshot_bertweet):
     import sys
     from unittest.mock import Mock
@@ -164,6 +175,7 @@ def test_bertweet_usa_modelo_original_por_padrao(monkeypatch, snapshot_bertweet)
     assert criar_analisador.call_args.kwargs["model_name"] == snapshot_bertweet.return_value
     snapshot_bertweet.assert_called_once()
 
+@pytest.mark.unit
 def test_bertweet_carrega_modelo_local_selecionado(monkeypatch, snapshot_bertweet):
     import sys
     from unittest.mock import Mock
@@ -183,6 +195,7 @@ def test_bertweet_carrega_modelo_local_selecionado(monkeypatch, snapshot_bertwee
     assert criar_analisador.call_args.kwargs["model_name"] == caminho_modelo
     snapshot_bertweet.assert_not_called()
 
+@pytest.mark.unit
 def test_bertweet_preserva_revisao_no_fallback_cpu(monkeypatch, snapshot_bertweet):
     import sys
     from unittest.mock import Mock
@@ -225,6 +238,7 @@ def test_bertweet_preserva_revisao_no_fallback_cpu(monkeypatch, snapshot_bertwee
     for chamada in snapshot_bertweet.call_args_list:
         assert chamada.kwargs["revision"] == "726612815d49447cbfe3f55bbfc2993c1f5fad10"
 
+@pytest.mark.unit
 def test_bertweet_preserva_negacoes_antes_da_inferencia():
     from unittest.mock import Mock
 
@@ -246,6 +260,7 @@ def test_bertweet_preserva_negacoes_antes_da_inferencia():
     analisador.predict.assert_called_once_with(textos)
 
 
+@pytest.mark.unit
 def test_bertweet_preserva_urls_mencoes_emojis_pontuacao_e_acentos():
     from unittest.mock import Mock
 

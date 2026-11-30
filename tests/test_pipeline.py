@@ -45,6 +45,7 @@ def registro(texto="Texto de teste", **extras):
     return base
 
 
+@pytest.mark.unit
 def test_preserva_dados_e_associa_previsao():
     classificador = ClassificadorFalso()
     pipeline = PipelineClassificacao(classificador=classificador)
@@ -64,6 +65,7 @@ def test_preserva_dados_e_associa_previsao():
     assert documento["data_processamento"].tzinfo is not None
 
 
+@pytest.mark.unit
 def test_processa_em_lotes_preservando_ordem():
     classificador = ClassificadorFalso()
     pipeline = PipelineClassificacao(
@@ -83,6 +85,7 @@ def test_processa_em_lotes_preservando_ordem():
     assert classificador.lotes == [["primeiro", "segundo"], ["terceiro"]]
 
 
+@pytest.mark.unit
 def test_omite_campos_opcionais_ausentes():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
 
@@ -103,6 +106,7 @@ def test_omite_campos_opcionais_ausentes():
     assert "metadados" not in documento
 
 
+@pytest.mark.unit
 def test_preserva_texto_tratado_nao_vazio_e_omite_em_branco():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
     com_tratado = pipeline.processar_registros([
@@ -113,6 +117,7 @@ def test_preserva_texto_tratado_nao_vazio_e_omite_em_branco():
     assert "texto_tratado" not in com_tratado[1]
 
 
+@pytest.mark.unit
 def test_converte_data_publicacao_para_utc():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
     data = "2026-11-03T12:00:00-03:00"
@@ -126,6 +131,7 @@ def test_converte_data_publicacao_para_utc():
     )
 
 
+@pytest.mark.unit
 def test_rejeita_data_sem_fuso_horario():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
 
@@ -135,6 +141,7 @@ def test_rejeita_data_sem_fuso_horario():
         ])
 
 
+@pytest.mark.unit
 def test_rejeita_lote_com_quantidade_incorreta():
     classificador = ClassificadorFalso()
 
@@ -148,6 +155,7 @@ def test_rejeita_lote_com_quantidade_incorreta():
         pipeline.processar_registros([registro()])
 
 
+@pytest.mark.unit
 def test_classificador_com_falha_gera_erro_de_inferencia():
     classificador = ClassificadorFalso()
 
@@ -161,6 +169,7 @@ def test_classificador_com_falha_gera_erro_de_inferencia():
         pipeline.processar_registros([registro()])
 
 
+@pytest.mark.unit
 def test_rejeita_registros_vazios():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
 
@@ -168,6 +177,7 @@ def test_rejeita_registros_vazios():
         pipeline.processar_registros([])
 
 
+@pytest.mark.unit
 def test_rejeita_texto_vazio():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
 
@@ -175,6 +185,7 @@ def test_rejeita_texto_vazio():
         pipeline.processar_registros([registro(texto="   ")])
 
 
+@pytest.mark.unit
 def test_inclui_versao_quando_informada():
     pipeline = PipelineClassificacao(
         classificador=ClassificadorFalso(),
@@ -186,6 +197,7 @@ def test_inclui_versao_quando_informada():
     assert resultado[0]["modelo"]["versao"] == "commit-abc123"
 
 
+@pytest.mark.unit
 def test_rejeita_metadados_invalidos_antes_da_inferencia():
     classificador = ClassificadorFalso()
     pipeline = PipelineClassificacao(classificador=classificador)
@@ -196,6 +208,7 @@ def test_rejeita_metadados_invalidos_antes_da_inferencia():
     assert classificador.lotes == []
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "probabilidades",
     [
@@ -226,6 +239,7 @@ def test_rejeita_probabilidades_invalidas(probabilidades):
         pipeline.processar_registros([registro()])
 
 
+@pytest.mark.unit
 def test_aceita_probabilidades_validas():
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())
     resultado = pipeline.processar_registros([registro()])
@@ -236,6 +250,7 @@ def test_aceita_probabilidades_validas():
         "neutro": 0.1,
     }
 
+@pytest.mark.integration
 def test_processa_csv_com_rotulos_metadados_e_registros_nao_rotulados(tmp_path):
     caminho = tmp_path / "entrada.csv"
     colunas = [

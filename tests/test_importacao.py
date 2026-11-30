@@ -36,6 +36,7 @@ def _extrair_identificador(registro: dict[str, Any]) -> Any:
     return None
 
 
+@pytest.mark.unit
 def test_importacao_csv_valido_sucesso(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -60,6 +61,7 @@ def test_importacao_csv_valido_sucesso(
         )
 
 
+@pytest.mark.unit
 def test_importacao_csv_preservacao_campos_minimos_e_metadados(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -106,6 +108,7 @@ def test_importacao_csv_preservacao_campos_minimos_e_metadados(
             )
 
 
+@pytest.mark.unit
 def test_importacao_csv_campos_id_rotulo_e_data_opcionais(
     tmp_path: Path,
     importar_csv: Callable[..., list[dict[str, Any]]],
@@ -130,6 +133,7 @@ def test_importacao_csv_campos_id_rotulo_e_data_opcionais(
     assert "sentimento" not in registro
 
 
+@pytest.mark.unit
 def test_importacao_conversao_fronteira_rotulo_para_avaliacao_e_mongodb(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -145,6 +149,7 @@ def test_importacao_conversao_fronteira_rotulo_para_avaliacao_e_mongodb(
     ]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "id_registro,texto_pt_br,caractere_foco",
     [
@@ -211,6 +216,7 @@ def test_importacao_csv_caracteres_brasileiros(
     assert registros[0]["rotulo_padronizado"] == "POS"
 
 
+@pytest.mark.unit
 def test_importacao_fixture_valida_contem_todos_caracteres_brasileiros_obrigatorios(
     arquivo_csv_valido: Path,
     importar_csv: Callable[..., list[dict[str, Any]]],
@@ -225,6 +231,7 @@ def test_importacao_fixture_valida_contem_todos_caracteres_brasileiros_obrigator
         )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "cenario_vazio",
     [
@@ -256,6 +263,7 @@ def test_importacao_csv_vazio_ou_sem_registros(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "cabecalho_invalido,linha_exemplo",
     [
@@ -290,6 +298,7 @@ def test_importacao_csv_colunas_obrigatorias_ausentes(
     )
 
 
+@pytest.mark.unit
 def test_importacao_fixture_dataset_invalido_rejeitado(
     arquivo_csv_invalido: Path,
     importar_csv: Callable[..., list[dict[str, Any]]],
@@ -303,6 +312,7 @@ def test_importacao_fixture_dataset_invalido_rejeitado(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "nome_arquivo,conteudo_bytes,excecoes_aceitas",
     [

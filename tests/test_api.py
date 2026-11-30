@@ -14,12 +14,14 @@ from src.servico.dependencias import obter_colecao_analises, obter_pipeline
 client = TestClient(app)
 
 
+@pytest.mark.integration
 def test_health():
     resposta = client.get("/health")
     assert resposta.status_code == 200
     assert resposta.json() == {"status": "ok"}
 
 
+@pytest.mark.integration
 def test_falha_de_inferencia_retorna_servico_indisponivel(monkeypatch):
     class PipelineComFalha:
         def processar_registros(self, registros):
@@ -74,6 +76,7 @@ def recursos(monkeypatch):
     return classificador, colecao
 
 
+@pytest.mark.integration
 def test_post_analises_classifica_e_persiste(recursos):
     classificador, colecao = recursos
     resposta = client.post("/analises", json={"registros": [REGISTRO]})
@@ -88,6 +91,7 @@ def test_post_analises_classifica_e_persiste(recursos):
     assert colecao.insert_many.call_args.kwargs == {"ordered": False}
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("registros", [[], [{}], [{**REGISTRO, "texto_original": " "}],
                                       [{**REGISTRO, "fonte": 123}],
                                       [{**REGISTRO, "campo_extra": True}]])
@@ -99,6 +103,7 @@ def test_post_analises_rejeita_entrada_pydantic_invalida(recursos, registros):
     colecao.insert_many.assert_not_called()
 
 
+@pytest.mark.integration
 def test_post_analises_rejeita_data_invalida_sem_gravar(recursos):
     _, colecao = recursos
     resposta = client.post("/analises", json={"registros": [
@@ -108,6 +113,7 @@ def test_post_analises_rejeita_data_invalida_sem_gravar(recursos):
     colecao.insert_many.assert_not_called()
 
 
+@pytest.mark.integration
 def test_post_analises_conta_duplicata(recursos):
     _, colecao = recursos
     colecao.insert_many.side_effect = BulkWriteError({
@@ -118,6 +124,7 @@ def test_post_analises_conta_duplicata(recursos):
     assert resposta.json() == {"recebidos": 1, "inseridos": 0, "duplicados": 1}
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("origem", ["banco", "classificador"])
 def test_post_analises_sanitiza_falhas_operacionais(recursos, origem):
     classificador, colecao = recursos
@@ -134,6 +141,7 @@ def test_post_analises_sanitiza_falhas_operacionais(recursos, origem):
     )
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("fase", ["conexao", "colecao", "indices", "encerramento"])
 def test_dependencia_mongodb_sanitiza_falhas_e_fecha_cliente(monkeypatch, fase):
     mongo = Mock()
@@ -172,6 +180,7 @@ def test_dependencia_mongodb_sanitiza_falhas_e_fecha_cliente(monkeypatch, fase):
         fechar.assert_called_once_with(mongo)
 
 
+@pytest.mark.integration
 def test_dependencia_classificador_sanitiza_falha_de_carregamento(monkeypatch):
     carregar = Mock(side_effect=RuntimeError(SEGREDO))
     monkeypatch.setattr(dependencias, "_carregar_pipeline", carregar)

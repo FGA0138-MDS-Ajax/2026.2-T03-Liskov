@@ -32,6 +32,7 @@ def corpus(tmp_path):
     return caminho
 
 
+@pytest.mark.unit
 def test_exata_deterministica_sem_vazamento(corpus):
     a, relatorio = amostragem.amostrar(corpus, tamanho=31, tamanho_bloco=7)
     b, _ = amostragem.amostrar(corpus, tamanho=31, tamanho_bloco=19)
@@ -49,6 +50,7 @@ def test_exata_deterministica_sem_vazamento(corpus):
     assert not a.equals(c)
 
 
+@pytest.mark.unit
 def test_cotas_desbalanceadas_e_arredondamento():
     for tamanho in (6, 7, 11, 53):
         cotas = amostragem._cotas({"positivo": 90, "negativo": 10, "neutro": 2}, tamanho)
@@ -58,17 +60,20 @@ def test_cotas_desbalanceadas_e_arredondamento():
         amostragem._cotas({"positivo": 99, "neutro": 1, "negativo": 2}, 30)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("tamanho", [0, 5, 1000])
 def test_rejeita_tamanho_impossivel(corpus, tamanho):
     with pytest.raises(ValueError):
         amostragem.amostrar(corpus, tamanho=tamanho)
 
 
+@pytest.mark.unit
 def test_arquivo_inexistente(tmp_path):
     with pytest.raises(FileNotFoundError):
         amostragem.amostrar(tmp_path / "ausente.csv")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("falha", [False, True])
 def test_limpeza_e_preservacao_sqlite_preexistente(corpus, monkeypatch, falha):
     preexistente = corpus.parent / "bpsad_grupos_temp.sqlite"
@@ -93,6 +98,7 @@ def test_limpeza_e_preservacao_sqlite_preexistente(corpus, monkeypatch, falha):
     assert preexistente.read_bytes() == b"NAO APAGAR"
 
 
+@pytest.mark.unit
 def test_cli_e_protecao_contra_sobrescrita(corpus):
     saida = corpus.parent / "amostra.csv"
     comando = [sys.executable, "-m", "scripts.experimentos.amostrar_bpsad", "--entrada",
@@ -108,6 +114,7 @@ def test_cli_e_protecao_contra_sobrescrita(corpus):
     assert len(treino) == 24 and len(teste) == 6
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("campo,valor", [("rotulo", "desconhecido"), ("divisao", "validacao"),
                                           ("review_text", "")])
 def test_avaliacao_rejeita_amostra_invalida(corpus, campo, valor):
@@ -119,6 +126,7 @@ def test_avaliacao_rejeita_amostra_invalida(corpus, campo, valor):
         ler_amostra(saida)
 
 
+@pytest.mark.unit
 def test_avaliacao_rejeita_duplicata_entre_particoes(corpus):
     df, _ = amostragem.amostrar(corpus, tamanho=30)
     df.loc[1, "review_text"] = df.loc[0, "review_text"].upper()
@@ -128,6 +136,7 @@ def test_avaliacao_rejeita_duplicata_entre_particoes(corpus):
         ler_amostra(saida)
 
 
+@pytest.mark.unit
 def test_avaliacao_baseline_sem_modelo_real(corpus, monkeypatch):
     from types import SimpleNamespace
     from scripts.experimentos import validar_bpsad
@@ -148,6 +157,7 @@ def test_avaliacao_baseline_sem_modelo_real(corpus, monkeypatch):
     json.dumps(resultado)
 
 
+@pytest.mark.unit
 def test_metricas_por_classe_com_ordem_padronizada():
     from src.processamento.classificacao.avaliacao import avaliar
 

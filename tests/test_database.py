@@ -33,6 +33,7 @@ def sem_configuracao_externa(monkeypatch):
     return fabrica
 
 
+@pytest.mark.unit
 def test_import_nao_cria_cliente_nem_le_dotenv():
     with patch("pymongo.MongoClient") as fabrica, patch("dotenv.load_dotenv") as dotenv:
         runpy.run_path(database.__file__)
@@ -40,6 +41,7 @@ def test_import_nao_cria_cliente_nem_le_dotenv():
     dotenv.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("uri", [None, "", "   ", 123])
 def test_uri_ausente_ou_vazia_falha_antes_do_cliente(uri, sem_configuracao_externa):
     with pytest.raises(database.ErroConfiguracaoMongoDB, match="MONGODB_URI"):
@@ -47,6 +49,7 @@ def test_uri_ausente_ou_vazia_falha_antes_do_cliente(uri, sem_configuracao_exter
     sem_configuracao_externa.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "uri", [URI_TESTE, "mongodb+srv://cluster.exemplo.invalid/sentia"]
 )
@@ -63,12 +66,14 @@ def test_uri_local_ou_atlas_e_timeout_chegam_a_fabrica_sem_rede(uri):
     cliente.close.assert_called_once()
 
 
+@pytest.mark.unit
 def test_uri_do_ambiente(monkeypatch, sem_configuracao_externa):
     monkeypatch.setenv("MONGODB_URI", URI_TESTE)
     database.connect_to_mongodb()
     assert sem_configuracao_externa.call_args.args == (URI_TESTE,)
 
 
+@pytest.mark.unit
 def test_dotenv_real_sem_sobrescrever_variavel_do_ambiente(
     tmp_path, monkeypatch, sem_configuracao_externa
 ):
@@ -86,6 +91,7 @@ def test_dotenv_real_sem_sobrescrever_variavel_do_ambiente(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("timeout", [0, -1, True, "5", 0.5, float("inf"), float("nan")])
 def test_timeout_invalido_nao_cria_cliente(timeout, sem_configuracao_externa):
     with pytest.raises(database.ErroConfiguracaoMongoDB, match="timeout"):
@@ -93,6 +99,7 @@ def test_timeout_invalido_nao_cria_cliente(timeout, sem_configuracao_externa):
     sem_configuracao_externa.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("erro", [ConfigurationError, ValueError, RuntimeError])
 def test_falha_no_construtor_e_sanitizada(erro, sem_configuracao_externa, capsys):
     sem_configuracao_externa.side_effect = erro(URI_SIGILOSA)
@@ -107,6 +114,7 @@ def test_falha_no_construtor_e_sanitizada(erro, sem_configuracao_externa, capsys
     assert capsys.readouterr() == ("", "")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "erro",
     [ConnectionFailure, ServerSelectionTimeoutError, OperationFailure, RuntimeError],
@@ -121,6 +129,7 @@ def test_ping_falha_fecha_cliente_e_nao_expoe_segredo(erro, sem_configuracao_ext
     assert URI_SIGILOSA not in str(capturada.value)
 
 
+@pytest.mark.unit
 def test_falha_no_close_nao_mascara_erro_do_ping(sem_configuracao_externa):
     cliente = sem_configuracao_externa.return_value
     cliente.admin.command.side_effect = ConnectionFailure(SEGREDO_SINTETICO)
@@ -130,6 +139,7 @@ def test_falha_no_close_nao_mascara_erro_do_ping(sem_configuracao_externa):
     cliente.close.assert_called_once()
 
 
+@pytest.mark.unit
 def test_chamadas_independentes_nao_reutilizam_cliente_fechado(
     sem_configuracao_externa,
 ):
@@ -141,6 +151,7 @@ def test_chamadas_independentes_nao_reutilizam_cliente_fechado(
     segundo.admin.command.assert_called_once_with("ping")
 
 
+@pytest.mark.unit
 def test_script_sucesso_retorna_zero_e_fecha(
     monkeypatch, sem_configuracao_externa, capsys
 ):
@@ -152,6 +163,7 @@ def test_script_sucesso_retorna_zero_e_fecha(
     assert saida.err == ""
 
 
+@pytest.mark.unit
 def test_script_sem_uri_retorna_erro_sem_criar_cliente(
     sem_configuracao_externa, capsys
 ):
@@ -160,6 +172,7 @@ def test_script_sem_uri_retorna_erro_sem_criar_cliente(
     assert "MONGODB_URI" in capsys.readouterr().err
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "erro",
     [
@@ -183,6 +196,7 @@ def test_script_falha_no_ping_retorna_erro_e_fecha(
     assert "Sucesso" not in saida.out
 
 
+@pytest.mark.unit
 def test_script_falha_no_close_retorna_erro_seguro(
     monkeypatch, sem_configuracao_externa, capsys
 ):
@@ -197,6 +211,7 @@ def test_script_falha_no_close_retorna_erro_seguro(
     assert "Sucesso" not in saida.out
 
 
+@pytest.mark.unit
 def test_script_excecao_inesperada_tem_exit_code_e_mensagem_segura(monkeypatch, capsys):
     monkeypatch.setattr(
         script, "connect_to_mongodb", Mock(side_effect=RuntimeError(SEGREDO_SINTETICO))
@@ -205,6 +220,7 @@ def test_script_excecao_inesperada_tem_exit_code_e_mensagem_segura(monkeypatch, 
     assert SEGREDO_SINTETICO not in capsys.readouterr().err
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("falha", [False, True])
 def test_entrypoint_real_em_subprocesso_tem_codigo_correto_e_fecha(falha):
     codigo = """

@@ -28,6 +28,7 @@ class AnalisadorSimples:
         return [_resultado() for _ in textos]
 
 
+@pytest.mark.unit
 def test_dispositivo_cpu_e_padrao_de_execucao(monkeypatch):
     monkeypatch.setenv("SENTIA_DISPOSITIVO", "cpu")
     chamadas = []
@@ -43,6 +44,7 @@ def test_dispositivo_cpu_e_padrao_de_execucao(monkeypatch):
     assert clf.prever("texto") == ["positivo"]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("valor", ["gpu", "unknown", ""])
 def test_rejeita_dispositivo_invalido(monkeypatch, valor):
     monkeypatch.setenv("SENTIA_DISPOSITIVO", valor)
@@ -54,6 +56,7 @@ def test_rejeita_dispositivo_invalido(monkeypatch, valor):
         ClassificadorBertweet()
 
 
+@pytest.mark.unit
 def test_auto_usa_cpu_quando_gpu_indisponivel(monkeypatch):
     import sys
 
@@ -72,6 +75,7 @@ def test_auto_usa_cpu_quando_gpu_indisponivel(monkeypatch):
     assert clf.dispositivo_ativo == "cpu"
 
 
+@pytest.mark.unit
 def test_cuda_aplica_indice_fisico_antes_de_inicializar_runtime(monkeypatch):
     import os
     import sys
@@ -94,6 +98,7 @@ def test_cuda_aplica_indice_fisico_antes_de_inicializar_runtime(monkeypatch):
     assert os.environ["HIP_VISIBLE_DEVICES"] == "1"
 
 
+@pytest.mark.unit
 def test_cuda_explicita_falha_se_gpu_indisponivel(monkeypatch):
     import sys
 
@@ -112,6 +117,7 @@ def test_cuda_explicita_falha_se_gpu_indisponivel(monkeypatch):
         ClassificadorBertweet()
 
 
+@pytest.mark.unit
 def test_oom_na_gpu_recria_analisador_na_cpu_e_repete_lote(monkeypatch, caplog):
     import sys
 
@@ -156,6 +162,7 @@ def test_oom_na_gpu_recria_analisador_na_cpu_e_repete_lote(monkeypatch, caplog):
     assert "Memória insuficiente na GPU" in caplog.text
 
 
+@pytest.mark.unit
 def test_nao_faz_fallback_para_erros_que_nao_sao_oom(monkeypatch):
     import sys
 
@@ -178,6 +185,7 @@ def test_nao_faz_fallback_para_erros_que_nao_sao_oom(monkeypatch):
         clf.prever("texto")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("dispositivo", "espera_fp16"),
     [
@@ -218,6 +226,7 @@ def test_criar_analisador_configura_precisao(
     assert modelo.dispositivo == dispositivo
     assert modelo.fp16 is espera_fp16
 
+@pytest.mark.unit
 def test_auto_usa_cpu_quando_pytorch_nao_esta_instalado(
     monkeypatch, caplog
 ):
@@ -245,6 +254,7 @@ def test_auto_usa_cpu_quando_pytorch_nao_esta_instalado(
     assert "PyTorch indisponível" in caplog.text
 
 
+@pytest.mark.unit
 def test_cuda_falha_quando_pytorch_nao_esta_instalado(monkeypatch):
     import builtins
 
@@ -267,6 +277,7 @@ def test_cuda_falha_quando_pytorch_nao_esta_instalado(monkeypatch):
         ClassificadorBertweet()
 
 
+@pytest.mark.unit
 def test_registra_dispositivo_selecionado_no_log(monkeypatch, caplog):
     monkeypatch.setenv("SENTIA_DISPOSITIVO", "cpu")
     monkeypatch.setattr(
@@ -281,6 +292,7 @@ def test_registra_dispositivo_selecionado_no_log(monkeypatch, caplog):
     assert clf.dispositivo_ativo == "cpu"
     assert "Dispositivo selecionado para inferência BERTweet: cpu." in caplog.text
 
+@pytest.mark.unit
 def test_cuda_falha_se_runtime_ja_inicializado_e_indice_nao_zero(monkeypatch):
     import sys
 
@@ -306,6 +318,7 @@ def test_cuda_falha_se_runtime_ja_inicializado_e_indice_nao_zero(monkeypatch):
     assert factory_chamada == []
 
 
+@pytest.mark.unit
 def test_auto_usa_cpu_se_runtime_ja_inicializado_e_indice_nao_zero(
     monkeypatch, caplog
 ):
@@ -332,6 +345,7 @@ def test_auto_usa_cpu_se_runtime_ja_inicializado_e_indice_nao_zero(
     assert "Usando CPU" in caplog.text
 
 
+@pytest.mark.unit
 def test_analisador_com_slots_usa_predict_sem_type_error():
     class AnalisadorComSlots:
         __slots__ = ()
@@ -345,6 +359,7 @@ def test_analisador_com_slots_usa_predict_sem_type_error():
     assert clf._prever_lote(["texto"])[0].output == "POS"
 
 
+@pytest.mark.unit
 def test_oom_na_inferencia_direta_recria_modelo_na_cpu(monkeypatch):
     torch = pytest.importorskip("torch")
 
@@ -420,6 +435,7 @@ def test_oom_na_inferencia_direta_recria_modelo_na_cpu(monkeypatch):
 
 
 
+@pytest.mark.unit
 def test_preserva_mascaras_existentes_e_rejeita_indice_nao_zero(monkeypatch):
     import sys
 
@@ -449,6 +465,7 @@ def test_preserva_mascaras_existentes_e_rejeita_indice_nao_zero(monkeypatch):
     assert chamadas_factory == []
 
 
+@pytest.mark.unit
 def test_preserva_mascaras_existentes_com_indice_zero(monkeypatch):
     import sys
 
@@ -475,6 +492,7 @@ def test_preserva_mascaras_existentes_com_indice_zero(monkeypatch):
     assert os.environ["HIP_VISIBLE_DEVICES"] == "1"
 
 
+@pytest.mark.unit
 def test_analisador_injetado_com_atributos_de_modelo_usa_predict():
     from unittest.mock import Mock
 
@@ -494,6 +512,7 @@ def test_analisador_injetado_com_atributos_de_modelo_usa_predict():
     analisador.model.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("modo", "indice", "esperado"),
     [
@@ -532,6 +551,7 @@ def test_seleciona_backend_adicional(
     assert clf._selecionar_dispositivo() == esperado
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("modo", ["xpu", "mps"])
 def test_backend_adicional_indisponivel(monkeypatch, modo):
     import sys
@@ -550,6 +570,7 @@ def test_backend_adicional_indisponivel(monkeypatch, modo):
         clf._selecionar_dispositivo()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("modo", "indice"),
     [("xpu", 2), ("mps", 1)],
@@ -584,6 +605,7 @@ def test_backend_adicional_indice_invalido(
     with pytest.raises(RuntimeError, match=modo):
         clf._selecionar_dispositivo()
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("dispositivo", "mensagem"),
     [
@@ -648,6 +670,7 @@ def test_fallback_backends_adicionais(
     assert chamadas_cache == [True]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "dispositivo", ["xpu:0", "mps"]
 )

@@ -45,6 +45,7 @@ def _extrair_identificador(registro: dict[str, Any]) -> Any:
     return None
 
 
+@pytest.mark.unit
 def test_aquisicao_leitura_fonte_inicial_sucesso(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -73,6 +74,7 @@ def test_aquisicao_leitura_fonte_inicial_sucesso(
         )
 
 
+@pytest.mark.unit
 def test_aquisicao_preservacao_textos_e_metadados(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -118,6 +120,7 @@ def test_aquisicao_preservacao_textos_e_metadados(
             )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "caminho_inexistente",
     [
@@ -148,6 +151,7 @@ def test_aquisicao_fonte_ou_arquivo_inexistente(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_fonte_indisponivel_diretorio_no_lugar_de_arquivo(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -164,6 +168,7 @@ def test_aquisicao_fonte_indisponivel_diretorio_no_lugar_de_arquivo(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_fonte_indisponivel_erro_permissao_leitura(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -190,6 +195,7 @@ def test_aquisicao_fonte_indisponivel_erro_permissao_leitura(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "tipo_entrada_vazia",
     [
@@ -221,6 +227,7 @@ def test_aquisicao_entrada_sem_registros_validos(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "origem_invalida,excecoes_esperadas",
     [
@@ -248,6 +255,7 @@ def test_aquisicao_tratamento_erros_previsiveis_parametros_invalidos(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_tratamento_erros_previsiveis_esquema_incompativel(
     arquivo_csv_invalido: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -261,6 +269,7 @@ def test_aquisicao_tratamento_erros_previsiveis_esquema_incompativel(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_caminho_padrao_independente_do_diretorio_atual(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -311,6 +320,7 @@ def test_aquisicao_caminho_padrao_independente_do_diretorio_atual(
     assert amostra_relativa_canonica == amostra_relativa_minuscula
 
 
+@pytest.mark.unit
 def test_aquisicao_processamento_iterativo_e_limite(
     arquivo_csv_valido: Path,
 ) -> None:
@@ -330,6 +340,7 @@ def test_aquisicao_processamento_iterativo_e_limite(
     assert len(completo) == 5
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "limite_invalido,excecao_esperada",
     [
@@ -349,6 +360,7 @@ def test_aquisicao_rejeita_limite_invalido(
         carregar_tweetsentbr(arquivo_csv_valido, limite=limite_invalido)
 
 
+@pytest.mark.unit
 def test_aquisicao_rejeita_tipo_caminho_invalido(
     adquirir_dados: Callable[..., list[dict[str, Any]]],
 ) -> None:
@@ -357,6 +369,7 @@ def test_aquisicao_rejeita_tipo_caminho_invalido(
         adquirir_dados(12345)
 
 
+@pytest.mark.unit
 def test_aquisicao_rejeita_diretorio_relativo_a_raiz(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -367,6 +380,7 @@ def test_aquisicao_rejeita_diretorio_relativo_a_raiz(
         resolver_caminho_tweetsentbr("Datasets")
 
 
+@pytest.mark.unit
 def test_aquisicao_preserva_acentuacao_emojis_estabilidade_id_e_rotulos(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -401,6 +415,7 @@ def test_aquisicao_preserva_acentuacao_emojis_estabilidade_id_e_rotulos(
         assert "sentimento" not in registro
 
 
+@pytest.mark.unit
 def test_aquisicao_erro_encoding_invalido(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -416,6 +431,7 @@ def test_aquisicao_erro_encoding_invalido(
         adquirir_dados(arquivo_latin1)
 
 
+@pytest.mark.unit
 def test_aquisicao_amostra_sintetica_bpsad(
     arquivo_bpsad_sample: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],

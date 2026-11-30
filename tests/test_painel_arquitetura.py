@@ -19,13 +19,15 @@ def _modulos_importados(arquivo: Path) -> set[str]:
     return modulos
 
 
-@pytest.mark.parametrize(
-    "arquivo", sorted(PASTA_PAINEL.rglob("*.py")), ids=lambda a: a.name
-)
-def test_painel_nao_acessa_banco_nem_processamento(arquivo):
-    proibidos = [
-        modulo
-        for modulo in _modulos_importados(arquivo)
-        if any(modulo == p or modulo.startswith(f"{p}.") for p in PROIBIDOS)
-    ]
-    assert proibidos == []
+@pytest.mark.unit
+def test_painel_nao_acessa_banco_nem_processamento():
+    violacoes = {}
+    for arquivo in sorted(PASTA_PAINEL.rglob("*.py")):
+        proibidos = [
+            modulo
+            for modulo in _modulos_importados(arquivo)
+            if any(modulo == p or modulo.startswith(f"{p}.") for p in PROIBIDOS)
+        ]
+        if proibidos:
+            violacoes[arquivo.name] = proibidos
+    assert violacoes == {}

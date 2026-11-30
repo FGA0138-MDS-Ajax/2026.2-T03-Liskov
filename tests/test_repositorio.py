@@ -82,10 +82,12 @@ def colecao():
 
 
 
+@pytest.mark.unit
 def test_documento_valido_passa_na_validacao():
     validar_analise(criar_documento())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("campo", ["id_origem", "fonte", "texto_original"])
 @pytest.mark.parametrize("valor", [None, "", "   ", 123])
 def test_campo_de_texto_obrigatorio_ausente_ou_vazio_e_recusado(campo, valor):
@@ -93,17 +95,20 @@ def test_campo_de_texto_obrigatorio_ausente_ou_vazio_e_recusado(campo, valor):
         validar_analise(criar_documento(**{campo: valor}))
 
 
+@pytest.mark.unit
 def test_sentimento_fora_da_lista_e_recusado():
     with pytest.raises(ErroAnaliseInvalida):
         validar_analise(criar_documento(sentimento="feliz"))
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("modelo", [None, {}, {"nome": ""}, "bertweet"])
 def test_modelo_sem_nome_e_recusado(modelo):
     with pytest.raises(ErroAnaliseInvalida, match="modelo"):
         validar_analise(criar_documento(modelo=modelo))
 
 
+@pytest.mark.unit
 def test_sem_data_processamento_e_recusado():
     documento = criar_documento()
     del documento["data_processamento"]
@@ -111,6 +116,7 @@ def test_sem_data_processamento_e_recusado():
         validar_analise(documento)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("campo", ["data_processamento", "data_publicacao"])
 @pytest.mark.parametrize("valor", ["2026-11-10", datetime(2026, 11, 10), None])
 def test_data_como_texto_sem_fuso_ou_nula_e_recusada(campo, valor):
@@ -118,6 +124,7 @@ def test_data_como_texto_sem_fuso_ou_nula_e_recusada(campo, valor):
         validar_analise(criar_documento(**{campo: valor}))
 
 
+@pytest.mark.unit
 def test_documento_invalido_nao_chega_ao_banco():
     colecao_falsa = Mock()
     with pytest.raises(ErroAnaliseInvalida):
@@ -125,6 +132,7 @@ def test_documento_invalido_nao_chega_ao_banco():
     colecao_falsa.insert_one.assert_not_called()
 
 
+@pytest.mark.unit
 def test_lote_vazio_nao_chama_o_banco():
     colecao_falsa = Mock()
     assert salvar_analises(colecao_falsa, []) == {"inseridos": 0, "duplicados": 0}
@@ -132,6 +140,7 @@ def test_lote_vazio_nao_chama_o_banco():
 
 
 
+@pytest.mark.integration
 def test_cria_os_quatro_indices_do_esquema(colecao):
     indices = {indice["name"]: indice for indice in colecao.list_indexes()}
     assert set(indices) == {
@@ -144,10 +153,12 @@ def test_cria_os_quatro_indices_do_esquema(colecao):
     assert indices["uq_fonte_id_origem"]["unique"] is True
 
 
+@pytest.mark.integration
 def test_criar_indices_de_novo_nao_da_erro(colecao):
     criar_indices(colecao)
 
 
+@pytest.mark.integration
 def test_salvar_analise_grava_e_nao_duplica(colecao):
     documento = criar_documento()
     assert salvar_analise(colecao, documento) is True
@@ -155,18 +166,21 @@ def test_salvar_analise_grava_e_nao_duplica(colecao):
     assert colecao.count_documents({}) == 1
 
 
+@pytest.mark.integration
 def test_mesmo_id_em_fontes_diferentes_nao_e_duplicata(colecao):
     assert salvar_analise(colecao, criar_documento(fonte="bpsad")) is True
     assert salvar_analise(colecao, criar_documento(fonte="X")) is True
     assert colecao.count_documents({}) == 2
 
 
+@pytest.mark.integration
 def test_salvar_analise_nao_altera_o_dicionario_original(colecao):
     documento = criar_documento()
     salvar_analise(colecao, documento)
     assert "_id" not in documento
 
 
+@pytest.mark.integration
 def test_datas_sao_gravadas_como_data_e_publicacao_ausente_e_omitida(colecao):
     salvar_analise(colecao, criar_documento())
     gravado = colecao.find_one({"id_origem": "teste_001"})
@@ -174,6 +188,7 @@ def test_datas_sao_gravadas_como_data_e_publicacao_ausente_e_omitida(colecao):
     assert "data_publicacao" not in gravado
 
 
+@pytest.mark.integration
 def test_salvar_analises_conta_inseridos_e_duplicados(colecao):
     assert salvar_analises(colecao, [criar_documento("a"), criar_documento("b")]) == {
         "inseridos": 2,
@@ -184,6 +199,7 @@ def test_salvar_analises_conta_inseridos_e_duplicados(colecao):
     assert colecao.count_documents({}) == 4
 
 
+@pytest.mark.integration
 def test_lote_com_um_invalido_nao_grava_nada(colecao):
     lote = [criar_documento("a"), criar_documento("b", sentimento="feliz")]
     with pytest.raises(ErroAnaliseInvalida):
@@ -191,6 +207,7 @@ def test_lote_com_um_invalido_nao_grava_nada(colecao):
     assert colecao.count_documents({}) == 0
 
 
+@pytest.mark.unit
 def test_indices_enviados_ao_driver_sem_banco_real():
     colecao_falsa = Mock()
     criar_indices(colecao_falsa)
@@ -208,6 +225,7 @@ def test_indices_enviados_ao_driver_sem_banco_real():
     assert indices["uq_fonte_id_origem"]["unique"] is True
 
 
+@pytest.mark.unit
 def test_insercao_unitaria_nao_modifica_original_e_trata_duplicata():
     colecao_falsa = Mock()
     documento = criar_documento()
@@ -218,6 +236,7 @@ def test_insercao_unitaria_nao_modifica_original_e_trata_duplicata():
     assert salvar_analise(colecao_falsa, documento) is False
 
 
+@pytest.mark.unit
 def test_lote_conta_duplicatas_sem_banco_real():
     colecao_falsa = Mock()
     colecao_falsa.insert_many.side_effect = BulkWriteError({
@@ -229,6 +248,7 @@ def test_lote_conta_duplicatas_sem_banco_real():
     assert colecao_falsa.insert_many.call_args.kwargs == {"ordered": False}
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("detalhes", [
     {"nInserted": 0, "writeErrors": [{"code": 121}]},
     {"nInserted": 0, "writeErrors": [{"code": 11000}],
@@ -241,6 +261,7 @@ def test_lote_nao_oculta_falhas_que_nao_sao_duplicatas(detalhes):
         salvar_analises(colecao_falsa, [criar_documento()])
 
 
+@pytest.mark.unit
 def test_lote_invalido_nao_chama_driver_sem_banco_real():
     colecao_falsa = Mock()
     with pytest.raises(ErroAnaliseInvalida):
@@ -248,6 +269,7 @@ def test_lote_invalido_nao_chama_driver_sem_banco_real():
     colecao_falsa.insert_many.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("como_texto", [True, False])
 def test_buscar_por_id_preserva_documento_bson(como_texto):
     identificador = ObjectId()
@@ -262,6 +284,7 @@ def test_buscar_por_id_preserva_documento_bson(como_texto):
     assert "data_publicacao" not in documento
 
 
+@pytest.mark.unit
 def test_busca_por_chave_natural_distingue_fontes_e_preserva_chaves():
     documentos = {fonte: criar_documento(" id-1 ", fonte=fonte) for fonte in ("b2w", "olist")}
     colecao_falsa = Mock()
@@ -271,6 +294,7 @@ def test_busca_por_chave_natural_distingue_fontes_e_preserva_chaves():
         colecao_falsa.find_one.assert_called_with({"fonte": fonte, "id_origem": " id-1 "})
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("busca", ["id", "chave_natural"])
 def test_busca_inexistente_retorna_none(busca):
     colecao_falsa = Mock()
@@ -282,6 +306,7 @@ def test_busca_inexistente_retorna_none(busca):
     colecao_falsa.find_one.assert_called_once()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("identificador", [
     None, "", " ", "id-malformado", "g" * 24, "0" * 23, "0" * 25,
     123, True, b"123456789012", {"$ne": None}, [],
@@ -292,6 +317,7 @@ def test_id_invalido_nao_consulta_banco(identificador):
     colecao_falsa.find_one.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("campo", ["fonte", "id_origem"])
 @pytest.mark.parametrize("valor", [None, "", "  ", 123, {"$ne": None}])
 def test_chave_natural_invalida_nao_consulta_banco(campo, valor):
@@ -302,6 +328,7 @@ def test_chave_natural_invalida_nao_consulta_banco(campo, valor):
     colecao_falsa.find_one.assert_not_called()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("busca", ["id", "chave_natural"])
 @pytest.mark.parametrize("erro_driver", [OperationFailure, ServerSelectionTimeoutError])
 def test_falha_de_busca_sanitiza_mensagem_e_traceback(busca, erro_driver):
@@ -319,6 +346,7 @@ def test_falha_de_busca_sanitiza_mensagem_e_traceback(busca, erro_driver):
     colecao_falsa.find_one.assert_called_once()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "chamada",
     [
@@ -343,6 +371,7 @@ def test_consulta_invalida_nao_consulta_banco(chamada):
     colecao_falsa.aggregate.assert_not_called()
 
 
+@pytest.mark.unit
 def test_falha_em_listagem_resumo_e_base_sanitiza_erro():
     segredo = "mongodb://admin:SENHA_NAO_EXPOR@servidor/sentia"
     colecao_falsa = Mock()
@@ -363,6 +392,7 @@ def test_falha_em_listagem_resumo_e_base_sanitiza_erro():
         assert erro.value.__suppress_context__ is True
 
 
+@pytest.mark.unit
 def test_listar_registros_base_filtra_documentos_incompletos():
     colecao_falsa = Mock()
     colecao_falsa.find.return_value = [
@@ -386,6 +416,7 @@ def test_listar_registros_base_filtra_documentos_incompletos():
     ]
 
 
+@pytest.mark.integration
 def test_repositorio_analises_integra_escrita_consulta_e_resumo(colecao):
     repo = RepositorioAnalises(colecao)
     pub = datetime(2026, 11, 9, 10, 0, tzinfo=UTC)
@@ -405,6 +436,7 @@ def test_repositorio_analises_integra_escrita_consulta_e_resumo(colecao):
     }
 
 
+@pytest.mark.unit
 def test_garantir_id_origem_e_normalizacao_de_cache_sem_colisao_parcial():
     reg_sem_id = {"fonte": "X", "texto_original": "Texto qualquer", "data_publicacao": "2026-11-10"}
     reg_mesmo = {
@@ -432,6 +464,7 @@ def test_garantir_id_origem_e_normalizacao_de_cache_sem_colisao_parcial():
     assert chave_vacina["chave_cache"] == chave_eq["chave_cache"]
 
 
+@pytest.mark.unit
 def test_criar_indices_complementares_envia_indices_sem_banco_real():
     colecoes = {"registros": Mock(), "datasets": Mock(), "pesquisas": Mock()}
     colecao_falsa = Mock()
@@ -443,6 +476,7 @@ def test_criar_indices_complementares_envia_indices_sem_banco_real():
         colecoes[nome].create_indexes.assert_called_once()
 
 
+@pytest.mark.unit
 def test_garantir_id_origem_trata_invalidos_e_estabiliza_iso_e_fonte():
     # Sentinelas comuns em CSVs e valores não escalares devem cair para fallback determinístico.
     for invalido in (None, "", "   ", "nan", "NaN", "null", "None", "<NA>", "N/A", "undefined", True, float("nan"), float("inf"), {"x": 1}):
@@ -473,6 +507,7 @@ def test_garantir_id_origem_trata_invalidos_e_estabiliza_iso_e_fonte():
     assert normalizar_fonte("  Tweet   SentBR  ") == "Tweet SentBR"
 
 
+@pytest.mark.unit
 def test_salvar_dataset_compensa_registros_orfaos_em_falha_intermediaria_e_possui_valida_integridade():
     col_registros = Mock()
     col_registros.find.return_value = [{"fonte": "X", "id_origem": "existente_1"}]
