@@ -21,7 +21,6 @@ from typing import Any, Callable
 import pytest
 
 from src.processamento.aquisicao import (
-    CAMINHO_PADRAO_TWEETSENTBR,
     RelatorioImportacao,
     carregar_tweetsentbr,
     converter_rotulo_para_sentia,
@@ -265,16 +264,36 @@ def test_aquisicao_tratamento_erros_previsiveis_esquema_incompativel(
 def test_aquisicao_caminho_padrao_independente_do_diretorio_atual(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    adquirir_dados: Callable[..., list[dict[str, Any]]],
+    arquivo_csv_valido: Path,
 ) -> None:
-    """Verifica que o carregamento padrão do TweetSentBR funciona fora da raiz do projeto."""
-    monkeypatch.chdir(tmp_path)
+    """Verifica a resolução do corpus padrão sem depender do CSV real versionado."""
+    import src.processamento.aquisicao.tweetsentbr as modulo_tweetsentbr
+
+    raiz_projeto = tmp_path / "projeto"
+    caminho_corpus = raiz_projeto / "Datasets" / "tweetsent.csv"
+    caminho_corpus.parent.mkdir(parents=True)
+    caminho_corpus.write_bytes(arquivo_csv_valido.read_bytes())
+
+    diretorio_execucao = tmp_path / "outro_diretorio"
+    diretorio_execucao.mkdir()
+    monkeypatch.chdir(diretorio_execucao)
+
+    monkeypatch.setattr(
+        modulo_tweetsentbr,
+        "DIRETORIO_RAIZ_PROJETO",
+        raiz_projeto,
+    )
+    monkeypatch.setattr(
+        modulo_tweetsentbr,
+        "CAMINHO_PADRAO_TWEETSENTBR",
+        caminho_corpus,
+    )
 
     caminho_resolvido = resolver_caminho_tweetsentbr()
-    assert caminho_resolvido == CAMINHO_PADRAO_TWEETSENTBR.resolve()
+    assert caminho_resolvido == caminho_corpus.resolve()
     assert caminho_resolvido.is_file()
 
-    amostra_padrao = adquirir_dados(limite=5)
+    amostra_padrao = carregar_tweetsentbr(limite=5)
     assert len(amostra_padrao) == 5
     for registro in amostra_padrao:
         assert registro["fonte"] == "TweetSentBR"

@@ -14,6 +14,7 @@ coverage.xml
 htmlcov/
 data/
 models/*.pkl
+/Datasets/tweetsent.csv
 
 # Ambientes virtuais e modelos treinados locais
 .venv312/
