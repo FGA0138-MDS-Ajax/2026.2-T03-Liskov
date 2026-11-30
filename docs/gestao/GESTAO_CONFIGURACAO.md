@@ -72,12 +72,12 @@ Mapeamento dos commits de encerramento em `origin/developer` com base nas datas 
 | `sprint-4` | `229c159` | 14/11/2026 | PR `#89` (`feat/issue-85-avaliacao-bertweet`) — fechamento das issues da Sprint 4 |
 | `sprint-5` | `0ce9b71` | 15/11/2026 | PR `#99` (`reorganizacao-documentacao`) — fechamento da Sprint 5 no prazo |
 | `sprint-6` | `624946a` | 24/11/2026 | PR `#109` (`feat/issue-103-refinar-bertweet`) — fechamento da Sprint 6 |
-| `sprint-7` | *(a definir no fechamento)* | 30/11/2026 | Criar após merge final dos PRs de fechamento da Sprint 7 em `developer` |
+| `sprint-7` | `8df115c` | 30/11/2026 | PR `#145` (`docs-issue-112-matriz-rastreabilidade`) — último merge antes do fechamento do marco da Sprint 7 |
 | `v1.0.0` | *(a definir na release)* | 30/11/2026 | Criar na `main` após promoção `developer → main` e aceite formal da PO |
 
-As tags anotadas `sprint-1` a `sprint-6` estão **publicadas no repositório remoto (`origin`)** e verificadas via `git ls-remote --tags origin` (apontando exatamente para os commits acima). **Não** devem ser recriadas ou movidas.
+As tags anotadas `sprint-1` a `sprint-7` estão **publicadas no repositório remoto (`origin`)** e verificadas via `git ls-remote --tags origin` (apontando exatamente para os commits acima). **Não** devem ser recriadas ou movidas.
 
-Procedimento futuro para o fechamento final (`sprint-7` e `v1.0.0`, somente após comprovação de encerramento e autorização da PO):
+Procedimento usado no fechamento final (`sprint-7`, criada em 30/11/2026 com autorização da PO) e reservado para a `v1.0.0`:
 
 ```bash
 # Após merge final da Sprint 7 na developer:
@@ -181,7 +181,7 @@ Auditoria consolidada em `origin/developer` @ `70c6aeb` (**30/11/2026**), comple
 1. **R-01 — Proteção de branches (`developer`, `main` e `docs`):** **aplicada integralmente em 30/11/2026** via GitHub API (`contexts: ["test"]`, 1 aprovação obrigatória, `enforce_admins: true`, `allow_force_pushes: false` e `allow_deletions: false` em `developer` e `main`; 1 aprovação, `enforce_admins: true`, `allow_force_pushes: false` e `allow_deletions: false` em `docs`). *Pendência humana restante:* anexar captura de tela de PR bloqueado sem aprovação na issue `#110`.
 2. **R-02 — Remoção de `Datasets/tweetsent.csv`:** **concluída** (PR `#131`, `git ls-files Datasets/` não lista CSV).
 3. **R-03 — Política unificada de commits e branches:** **implementada em `developer`** (Seção 2.2 + `README.md`). *Pendência:* apontar o guia na branch `docs` para esta seção via PR na branch `docs` e obter aprovação da equipe.
-4. **R-04 — Tags por Sprint:** **`sprint-1` a `sprint-6` publicadas no remoto (`origin`) e verificadas** (Seção 2.3); `sprint-7` e `v1.0.0` reservadas para o encerramento autorizado.
+4. **R-04 — Tags por Sprint:** **`sprint-1` a `sprint-7` publicadas no remoto (`origin`) e verificadas** (Seção 2.3); `v1.0.0` reservada para a release na `main`, após aceite da PO.
 5. **R-05 — Catálogo de ICs:** **atualizado** (Seção 1), removendo a referência inexistente a `src/persistencia/`.
 6. **R-06 — Registro de exceções:** **concluído** (Seção 3.5).
 7. **R-08 — Revisão fixa do modelo BERTweet:** **concluída** (PR `#115`).
