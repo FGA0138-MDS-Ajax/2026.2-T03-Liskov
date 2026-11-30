@@ -14,8 +14,12 @@ Dois passos:
   ``docs/metricas/qualidade_por_sprint.csv`` e os gráficos em ``docs/metricas/graficos/``.
   Usa só a biblioteca padrão.
 
+Uma Sprint fica "encerrada" quando o marco (milestone) dela está fechado no GitHub ou quando
+o retrato é posterior ao prazo; antes disso, aparece como parcial.
+
 M-02: um **defeito** é um PR de correção integrado (título com ``fix`` ou "corrige") ou um
-item do registro ``docs/qa/inspecao/DEFEITOS_E_CORRECOES.md``. Ele é "corrigido na revisão"
+item do registro ``docs/qa/inspecao/DEFEITOS_E_CORRECOES.md``. PR do tipo ``docs`` que
+"corrige" texto não é defeito do produto e fica fora da conta. Ele é "corrigido na revisão"
 quando o PR de correção mira a branch de outra funcionalidade (o defeito não chegou à
 ``developer``) e "corrigido após a integração" quando mira a ``developer`` ou a ``main``. A
 **cobertura** é a da última CI verde da ``developer`` até o fim do prazo da Sprint.
@@ -108,16 +112,37 @@ def _coletar_cobertura(milestones: list[dict]) -> list[dict]:
         if not anteriores:
             continue
         execucao = anteriores[-1]
-        log = subprocess.run(
+        processo = subprocess.run(
             ["gh", "run", "view", str(execucao["databaseId"]), "--repo", REPOSITORIO, "--log"],
-            check=True, capture_output=True, text=True,
-        ).stdout  # fmt: skip
+            check=False, capture_output=True, text=True,
+        )  # fmt: skip
+        if processo.returncode != 0:
+            # O GitHub apaga os logs antigos da CI; vale o valor já gravado num retrato.
+            anterior = cobertura_de_retrato_anterior(execucao["databaseId"])
+            if anterior is None:
+                raise subprocess.CalledProcessError(
+                    processo.returncode, processo.args, processo.stdout, processo.stderr
+                )
+            resultado.append({**anterior, "sprint": m["title"]})
+            continue
         resultado.append(
             {"sprint": m["title"], "execucao": execucao["databaseId"],
              "sha": execucao["headSha"], "quando": execucao["createdAt"],
-             **ler_log_ci(log)}
+             **ler_log_ci(processo.stdout)}
         )  # fmt: skip
     return resultado
+
+
+def cobertura_de_retrato_anterior(
+    execucao: int, pasta: Path | None = None
+) -> dict | None:
+    """Cobertura de uma execução da CI já gravada no retrato mais recente que a tenha."""
+    pasta = DIR_METRICAS / "dados" if pasta is None else pasta
+    for arquivo in sorted(pasta.glob("github-*.json"), reverse=True):
+        for item in json.loads(arquivo.read_text("utf-8")).get("cobertura", []):
+            if item.get("execucao") == execucao:
+                return item
+    return None
 
 
 def ler_log_ci(log: str) -> dict:
@@ -184,7 +209,12 @@ def coletar(destino: Path | None = None) -> Path:
         ],
         "eventos": eventos,
         "milestones": [
-            {"titulo": m["title"], "prazo": m["due_on"], "criado_em": m["created_at"]}
+            {
+                "titulo": m["title"],
+                "prazo": m["due_on"],
+                "criado_em": m["created_at"],
+                "fechado_em": m.get("closed_at"),
+            }
             for m in milestones
         ],
         "prs_integrados": [
@@ -221,6 +251,7 @@ def _dia_brasilia(texto: str) -> date:
 class Sprint:
     nome: str
     prazo: date
+    marco_fechado: bool = False
     comprometidas: set[int] = field(default_factory=set)
     antecipadas: set[int] = field(default_factory=set)
     carry_over_saida: set[int] = field(default_factory=set)
@@ -234,6 +265,10 @@ class Sprint:
     def base(self) -> int:
         """Comprometidas, menos as entregues antes e realocadas para uma Sprint anterior."""
         return len(self.comprometidas - self.antecipadas)
+
+    def encerrada(self, data_retrato: date) -> bool:
+        """Marco fechado no GitHub ou retrato posterior ao prazo."""
+        return self.marco_fechado or data_retrato > self.prazo
 
     @property
     def cumprimento(self) -> float | None:
@@ -265,7 +300,12 @@ def calcular(retrato: dict) -> list[Sprint]:
         for m in retrato["milestones"]
         if m["prazo"]
     }
-    sprints = {nome: Sprint(nome, prazos[nome]) for nome in SPRINTS if nome in prazos}
+    fechados = {m["titulo"] for m in retrato["milestones"] if m.get("fechado_em")}
+    sprints = {
+        nome: Sprint(nome, prazos[nome], marco_fechado=nome in fechados)
+        for nome in SPRINTS
+        if nome in prazos
+    }
     ordem = {nome: indice for indice, nome in enumerate(SPRINTS)}
 
     for issue in retrato["issues"]:
@@ -360,7 +400,7 @@ def _formatar(valor: float | None) -> str:
 def linhas_csv(sprints: list[Sprint], data_retrato: date) -> list[dict[str, str]]:
     linhas = []
     for indice, s in enumerate(sprints):
-        encerrada = data_retrato > s.prazo
+        encerrada = s.encerrada(data_retrato)
         linhas.append(
             {
                 "sprint": s.nome,
@@ -454,7 +494,7 @@ def grafico_issues(sprints: list[Sprint], data_retrato: date) -> str:
         corpo.append(
             f'<text x="{x0 + 1.5 * barra:.1f}" y="{base_y + 18}" text-anchor="middle">'
             f"{s.nome.replace('Sprint ', 'S')}"
-            f"{' (parcial)' if data_retrato <= s.prazo else ''}</text>"
+            f"{'' if s.encerrada(data_retrato) else ' (parcial)'}</text>"
         )
     legenda = [
         ("comprometidas", "Comprometidas"),
@@ -536,7 +576,7 @@ def grafico_burndown(nome: str, pontos: list[tuple[date, int, int]], hoje: date)
 
 REGISTRO_DEFEITOS = RAIZ / "docs" / "qa" / "inspecao" / "DEFEITOS_E_CORRECOES.md"
 PADRAO_CORRECAO = re.compile(
-    r"^(fix\b|hotfix\b)|^\w+(\([^)]*\))?: corrig", re.IGNORECASE
+    r"^(fix\b|hotfix\b)|^(?!docs\b)\w+(\([^)]*\))?: corrig", re.IGNORECASE
 )
 BRANCHES_INTEGRACAO = {"developer", "main"}
 COLUNAS_QUALIDADE = [
