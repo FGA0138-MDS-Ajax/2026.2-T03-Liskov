@@ -12,7 +12,7 @@ foi alterado. Não há merge, deploy ou homologação nesta entrega.
 |---|---|---|---|
 | Local E2, 14/11/2026 19:00:37−03:00 (início no JUnit) | Linux Fedora, kernel 7.3.3-300.fc45.x86_64, x86_64; Python 3.11.17; uv 0.13.5; pytest 9.2.0; pytest-cov 7.1.0; coverage 7.17.2; Ruff 0.17.4; dependências de uv.lock | **814 coletados; 789 PASS, 0 FAIL, 0 ERROR, 25 SKIP, 10 warnings; 39,10 s; cobertura src 92%** (2699 statements, 212 missing) | Banco real indisponível localmente; mocks de ML/HTTP externo; sem pesos BERTweet nem XFetch real. Código de saída 0 da suíte não transforma SKIP em aprovação. |
 | CI E1, execução em 13/11/2026, consultada em 14/11 | SHA B, ubuntu-latest, CPython 3.11.18, uv.lock, serviço mongo:7 | **814 PASS, 0 FAIL, 0 ERROR, 0 SKIP, 10 warnings; 21,40 s; cobertura src 93%** (2699 statements, 176 missing) | Integração real com banco nos testes que usam fixture de coleção; ML e XFetch simulados. Evidência remota consultada, não execução local. |
-| Primeira tentativa local restrita | Mesmo código e ambiente de dependências; sandbox | 814 coletados, cinco casos iniciais concluídos; interrupção por timeout de 120 s, saída **124**, parada observada em test_api.py; **sem resultado final nem JUnit** | Causa exata não diagnosticada; repetição fora da restrição concluiu. Não classificar tentativa como falha funcional, PASS ou suíte completa. |
+| Primeira tentativa local restrita | Mesmo código e ambiente de dependências; sandbox | 814 coletados, cinco casos iniciais concluídos; interrupção por timeout de 120 s, saída **124**, parada observada em `test_api.py`; **sem resultado final nem JUnit** | Causa exata não diagnosticada; repetição fora da restrição concluiu. Não classificar tentativa como falha funcional, PASS ou suíte completa. |
 
 Fontes: [log local](evidencias/pytest-local.txt), [resumo estruturado derivado do
 JUnit](evidencias/resumo-local.json), [tentativa restrita](evidencias/pytest-tentativa-restrita.txt),
@@ -91,11 +91,7 @@ em corpus sintético pequeno, que não mede qualidade no corpus real. A inferên
 de três exemplos em `docs/qa/pr44-pr45/` é evidência histórica, sem reexecução
 atual e sem comprovar generalização.
 
-**XFetch real: NÃO EXECUTADO**. Os testes usam requisições/respostas simuladas;
-não houve consumo de crédito nem chamada à API paga. **Navegador + API + MongoDB
-+ pesos reais em conjunto: NÃO EXECUTADO**. AppTest e TestClient exercitam
-integrações em processo com substitutos. Avaliação BPSAD completa: **NÃO
-EXECUTADA**, PR #89 segue em revisão; ver limites no registro de métricas.
+**XFetch real na inspeção original de 14/11: NÃO EXECUTADO.** Naquela inspeção, os testes utilizaram requisições e respostas simuladas, sem consumo de créditos ou chamada à API paga. Posteriormente, em 29/11/2026, foi realizada uma execução complementar com uma chamada real ao XFetch, cujo resultado e limitações estão documentados na seção "Execução complementar — T-04 / T01 com XFetch real".
 
 ## Inspeção das fontes e governança
 
@@ -209,3 +205,116 @@ do mesmo módulo somadas). Cobertura detalhada por módulo de produção no log 
 | `test_xfetch.py` | 58 | 58 | 0 | 0 |
 | `test_xfetch_pipeline.py` | 3 | 3 | 0 | 0 |
 | **Total (29 arquivos)** | **814** | **789** | **25** | **0** |
+
+## Execução complementar — T-04 / T01 com XFetch real
+
+**Data:** 29/11/2026
+**Responsável:** Breno
+**Issue:** [#112 — Execução e registro dos testes para a documentação final](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/112)
+**Tarefa:** T-04 — executar T01 usando o XFetch real.
+
+Esta execução é posterior à inspeção original de 14/11/2026. Seus resultados
+são apresentados separadamente e não substituem nem alteram as evidências
+históricas daquela inspeção.
+
+### 1. Chamada real à API XFetch
+
+Foi executada uma chamada à função `buscar_tweets_xfetch`, utilizando a API
+real do XFetch, com solicitação de um único tweet, limite de uma página e uma
+página máxima.
+
+**Comando executado:**
+
+```powershell
+uv run python -c "from src.processamento.aquisicao.xfetch import buscar_tweets_xfetch; r = buscar_tweets_xfetch('termo de teste lang:pt', quantidade=1, limite_por_pagina=1, max_paginas=1); print({'quantidade': len(r), 'fonte': sorted({x['fonte'] for x in r}), 'campos': sorted(r[0].keys()) if r else []})"
+```
+
+**Resultado observado: chamada real concluída com retorno de um registro.**
+
+- Quantidade solicitada: 1.
+- Quantidade retornada: 1.
+- Fonte identificada: `X`.
+- Campos presentes: `data_publicacao`, `fonte`, `id_origem`, `metadados`, `rotulo_original`, `rotulo_padronizado` e `texto_original`.
+- Chave de API: não exposta.
+
+A execução comprova que a integração conseguiu realizar uma consulta à API
+real e normalizar o registro retornado. O resultado não comprova, isoladamente,
+a persistência no MongoDB nem a execução completa da classificação pelo BERTweet.
+O registro da execução e os demais arquivos de evidência estão em
+[`evidencias/t01-xfetch-real-2026-11-29/`](evidencias/t01-xfetch-real-2026-11-29/).
+
+### 2. Testes automatizados do XFetch
+
+**Comando:**
+
+```powershell
+uv run pytest tests/test_xfetch.py -v
+```
+
+**Resultado: 58 passed em 0,26 s.**
+
+Foram aprovados os testes de normalização, validação de parâmetros, paginação,
+remoção de duplicatas, tratamento de erros HTTP, timeout, validação do envelope
+da resposta e proteção da chave de API.
+
+### 3. Suíte completa de testes
+
+**Comando:**
+
+```powershell
+uv run pytest -ra --cov=src --cov-report=term-missing
+```
+
+**Resultado observado:**
+
+- Testes coletados: 837.
+- PASS: 808.
+- SKIP: 29.
+- FAIL: 0.
+- ERROR: 0.
+- Warnings: 9.
+- Tempo: 68,11 segundos.
+- Cobertura total de `src`: 91% (3.176 statements, 271 missing).
+
+Os 29 testes ignorados dependiam de uma instância MongoDB indisponível no
+ambiente local: 20 em `test_persistencia_leitura.py` e 9 em `test_repositorio.py`.
+
+Os nove avisos foram relacionados a depreciações de Starlette/httpx no uso do
+`TestClient`; não representaram falhas nos testes.
+
+A suíte incluiu, entre outros, os módulos `test_xfetch.py`,
+`test_xfetch_pipeline.py`, `test_pesquisa_hibrida.py` e
+`test_api_administracao.py`.
+
+### 4. Verificações estáticas e dependências
+
+| Comando | Resultado |
+|---|---|
+| `uv run ruff check src/apresentacao tests/test_painel_*.py` | PASS |
+| `uv run ruff check --isolated --select F,E9 .` | PASS |
+| `uv lock --check` | PASS — 139 pacotes resolvidos |
+
+O primeiro comando de execução agrupada de testes não foi concluído porque o
+arquivo `tests/test_pesquisa_usuario_api.py` não existia na worktree. O pytest
+encerrou a coleta com zero testes. A suíte completa foi executada posteriormente
+e terminou com saída 0.
+
+### 5. Limitações e alcance da evidência
+
+Esta execução acrescenta evidência de comunicação com a API real do XFetch e
+de funcionamento dos testes automatizados da integração.
+
+Não foram comprovados nesta execução:
+
+- Persistência real dos tweets adquiridos no MongoDB.
+- Deduplicação de registros entre consultas reais e persistidas.
+- Fluxo completo de navegador, API, MongoDB e pesos reais do BERTweet.
+- Comportamento dos limites diários e do cache em operação real com múltiplos usuários.
+
+**Conclusão:** a aquisição real pelo adaptador XFetch foi executada com sucesso,
+e os testes automatizados e a suíte completa passaram. A validação de ponta a
+ponta permanece parcial devido à indisponibilidade do MongoDB local e à ausência
+de execução conjunta com os pesos reais do modelo.
+
+Esta execução complementar não representa homologação integral do sistema nem
+conclusão automática das demais tarefas da Issue #112.
