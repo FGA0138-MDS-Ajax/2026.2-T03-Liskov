@@ -18,7 +18,7 @@ Este documento não substitui o aceite formal da Product Owner.
 
 ### Estimativa de esforço (T-06 — estimativa retrospectiva de planejamento, elaborada em 30/11/2026)
 
-Esta estimativa de **19–26 horas** por ciclo completo foi elaborada em **30/11/2026** (último dia do projeto, durante o fechamento documental) como **estimativa retrospectiva de planejamento** para execução e manutenção do plano de testes. Ela **não** representa horas efetivamente trabalhadas, cronometradas nem aprovadas previamente no início das Sprints:
+Esta estimativa de **19–26 horas** por ciclo completo foi elaborada em **30/11/2026** (último dia do projeto, durante o fechamento documental) como **estimativa retrospectiva de planejamento**, servindo exclusivamente como **referência para os próximos ciclos** de execução e manutenção do plano de testes. Ela **não** representa o planejamento efetivamente utilizado nas Sprints 1 a 7, nem horas efetivamente trabalhadas, cronometradas ou aprovadas previamente:
 
 | Atividade do Plano de Testes | Responsável principal | Esforço estimado | Periodicidade |
 |---|---|---:|---|
