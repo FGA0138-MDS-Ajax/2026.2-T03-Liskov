@@ -146,7 +146,7 @@ O **PR `#81`** (`feat/pesquisa-hibrida-admin → developer`, autoria `Cliciah`, 
 
 ### 3.5 Registro Formal de Exceções às Políticas de GC (R-06 — DEF-026 a DEF-029)
 
-Auditoria consolidada em `origin/developer` @ `70c6aeb` (**30/11/2026**), complementada pela revisão independente da Clicia no PR `#141`, distinguindo **exceções justificadas**, **desvios documentados** e **violações históricas** *(as proteções técnicas aplicadas em 30/11/2026 têm efeito exclusivamente prospectivo e não regularizam retroativamente merges anteriores)*:
+Auditoria consolidada em `origin/developer` @ `70c6aeb` (**30/11/2026**), complementada pela revisão da PO no PR `#141`, distinguindo **exceções justificadas**, **desvios documentados** e **violações históricas** *(as proteções técnicas aplicadas em 30/11/2026 têm efeito exclusivamente prospectivo e não regularizam retroativamente merges anteriores)*:
 
 | ID | Data | Artefato afetado | Regra excepcionada | Justificativa comprovada | Impacto | Situação | Ação corretiva / recomendação |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -154,7 +154,25 @@ Auditoria consolidada em `origin/developer` @ `70c6aeb` (**30/11/2026**), comple
 | **EX-02** | 07/09 a 29/11/2026 | 11 commits não-merge em `origin/developer`: 2 iniciais (`87ad596`, `e72a609`), 1 composto (`ab2ddbe`) e 8 sem prefixo (`e056f42`, `3af20a4`, `844265c`, `63f3ce5`, `0edfbe9`, `85d9981`, `9b40df2`, `7614a9b`) | Padrão Conventional Commits (Seção 2.2) | 2 commits iniciais do repositório são exceção padrão; os demais ocorreram antes da unificação formal da política (R-03), sem quebra de CI. | Baixo (padronização de leitura do histórico). | **Desvio histórico documentado** (sem reescrita destrutiva). | Política unificada na Seção 2.2 e exigida na revisão obrigatória de PRs (R-01). |
 | **EX-03** | 02/11 a 13/11/2026 | Corte histórico de 14/11: 24 de 28 PRs mesclados em `developer` sem aprovação `APPROVED` ativa, incluindo PR `#81` (com aviso "Não mesclar ainda") | Revisão obrigatória por par diferente do autor / `enforce_admins` | `enforce_admins` estava desabilitado (`false`) durante a semana do PC1 e pós-PC1, permitindo merges administrativos sem aprovação formal na UI do GitHub. | Médio/Alto (enfraqueceu a barreira de dupla revisão e permitiu merge prematuro do `#81`). | **Violação histórica registrada** *(não regularizável retroativamente; proteções corrigidas apenas prospectivamente em 30/11/2026)*. | Proteções `enforce_admins: true`, `reviews: 1`, check `test` e `allow_force_pushes: false` ativadas em 30/11/2026 para PRs futuros (R-01); adotar *Draft PR* quando houver restrição de merge. |
 | **EX-04** | 02/11 a 29/11/2026 | Branches remotas não mescladas em `developer` (`chore/dockerfile-deploy-api`, `feat/issue-113-filtro-assunto`, `feat/issue-21-api-analises`, `feat/pages`, `feat/sentia-modelo`) + 19 branches já mescladas + nomes legados (`Datasets`, `xfetch`, `Pr_110`, `Pr_112`) | Limpeza pós-merge e nomenclatura oficial de branches | Replanejamentos e incorporação de alterações por branches substitutas; manutenção temporária para preservar rastreabilidade durante a Sprint 7. | Baixo (poluição visual de refs remotas). | **Desvio operacional em regularização**. | Limpar branches abandonadas/mescladas após fechamento da Sprint 7 com ciência dos autores. |
-| **EX-05** | 24/11 a 30/11/2026 *(anterior à ativação de R-01 em 30/11/2026)* | PRs pós-inspeção mesclados sem aprovação prévia em `developer`: `#109` (24/11), `#114` (25/11), `#115` e `#116` (26/11), `#126` (28/11) — todos verificados via API com `reviewDecision: REVIEW_REQUIRED` e `reviews: []` — e `#127`, `#128`, `#129`, `#133`, `#135`, `#137`, `#138` e `#139` *(`#127` e `#128` são entregas de Renato; `#139` integrado ~2 minutos após sua abertura, conforme relato da revisora)* | Revisão obrigatória por par diferente do autor / `enforce_admins` | **Origem:** revisão independente da Clicia no PR `#141`, complementada por consulta via `gh pr view` para `#109`, `#114`, `#115`, `#116` e `#126`. Todas as ocorrências aconteceram antes da ativação de `enforce_admins: true` em 30/11/2026 *(para `#127`–`#139`, horários exatos e estados individuais de aprovação não foram reauditados via API nesta edição; limitação registrada sem invenção de dados)*. | Médio/Alto (reincidência de integrações sem barreira técnica de aprovação prévia nas Sprints 6 e 7, incluindo intervalo reduzido no `#139`). | **Violação histórica registrada** *(não regularizável retroativamente; proteções aplicadas apenas prospectivamente em 30/11/2026)*. | Barreira técnica ativa prospectivamente a partir de 30/11/2026 (`enforce_admins: true`, `reviews: 1`, check `test`, `allow_force_pushes: false`), impedindo novos merges sem aprovação de par. |
+| **EX-05** | 23/11 a 30/11/2026 *(anterior à ativação de R-01 em 30/11/2026)* | 13 PRs pós-inspeção mesclados em `developer` sem aprovação (`APPROVED`), detalhados na tabela abaixo: `#109`, `#114`, `#115`, `#116`, `#126`, `#127`, `#128`, `#129`, `#133`, `#135`, `#137`, `#138` e `#139` | Revisão obrigatória por par diferente do autor / `enforce_admins` | **Origem:** revisão da PO no PR `#141`, conferida com `gh pr view` em 30/11/2026: nenhum dos 13 PRs teve aprovação (o `#135` teve só um comentário) e todos foram mesclados por `Figueirin`; 4 deles pelo próprio autor (`#133`, `#135`, `#137` e `#139`), e 2 cerca de 2 minutos após a abertura (`#129` e `#139`). Todas as ocorrências aconteceram antes da ativação de `enforce_admins: true` em 30/11/2026. | Médio/Alto (reincidência de integrações sem barreira técnica de aprovação prévia nas Sprints 6 e 7). | **Violação histórica registrada** *(não regularizável retroativamente; proteções aplicadas apenas prospectivamente em 30/11/2026)*. | Barreira técnica ativa prospectivamente a partir de 30/11/2026 (`enforce_admins: true`, `reviews: 1`, check `test`, `allow_force_pushes: false`), impedindo novos merges sem aprovação de par. |
+
+**Detalhamento do EX-05** (conferido com `gh pr view` em 30/11/2026; horários em UTC):
+
+| PR | Autor | Aberto | Mesclado (por `Figueirin`) | Revisões |
+| --- | --- | --- | --- | --- |
+| `#109` | `Ricardo-909-Leal` | 23/11 04:34 | 24/11 16:25 | nenhuma |
+| `#114` | `Cliciah` | 25/11 22:06 | 25/11 22:54 | nenhuma |
+| `#115` | `Gabriel-Ma7os` | 26/11 00:35 | 26/11 01:39 | nenhuma |
+| `#116` | `Ricardo-909-Leal` | 26/11 01:54 | 26/11 12:41 | nenhuma |
+| `#126` | `Cliciah` | 28/11 23:03 | 28/11 23:24 | nenhuma |
+| `#127` | `Cliciah` | 29/11 02:52 | 29/11 21:24 | nenhuma |
+| `#128` | `Cliciah` | 29/11 10:28 | 29/11 21:06 | nenhuma |
+| `#129` | `Gabriel-Ma7os` | 29/11 21:28 | 29/11 21:30 | nenhuma |
+| `#133` | `Figueirin` | 30/11 02:15 | 30/11 02:19 | nenhuma |
+| `#135` | `Figueirin` | 30/11 02:33 | 30/11 02:44 | 1 comentário, sem aprovação |
+| `#137` | `Figueirin` | 30/11 03:20 | 30/11 03:44 | nenhuma |
+| `#138` | `MariaEduarda-jg` | 30/11 03:22 | 30/11 03:54 | nenhuma |
+| `#139` | `Figueirin` | 30/11 03:42 | 30/11 03:44 | nenhuma |
 
 ---
 
