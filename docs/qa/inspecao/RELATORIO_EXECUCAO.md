@@ -380,3 +380,66 @@ Esta execução comprova a inferência funcional do checkpoint real fixado e
 reproduz formalmente as métricas por classe no conjunto da D-03. Não comprova
 independência do conjunto em relação ao pré-treinamento público do checkpoint
 nem substitui testes integrados de navegador/API/MongoDB.
+
+## Execução complementar — T-08 / meta de 2 s nas consultas
+
+**Data:** 29/11/2026
+**Responsáveis:** Julia e Maria Eduarda
+**Issue:** [#112 — Execução e registro dos testes para a documentação final](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/112)
+**Tarefa:** T-08 — medir se 95% das consultas respondem em até 2 s.
+**Commit medido:** `375bdae` (`developer`).
+
+### 1. Protocolo
+
+| Item | Definição |
+|---|---|
+| Volume de dados | 10.000 análises sintéticas numa base separada (`sentia_desempenho`), geradas com semente 42. O volume fica acima da base real conferida em 28/11 (9.292 análises). 10% dos textos não têm data de publicação (D-04). |
+| Carga | 10 usuários simultâneos. Cada um faz 10 visitas ao painel, e cada visita chama as 4 rotas usadas pelo painel (`/analises`, `/analises/resumo`, `/analises/termos` e `/analises/evolucao`) em 5 combinações de filtro (sem filtro, período, sentimento, assunto e tudo junto), em ordem aleatória. Total: 2.000 requisições. Uma visita de aquecimento não entra na conta. |
+| Ferramenta | [`scripts/medir_desempenho_consultas.py`](../../../scripts/medir_desempenho_consultas.py): sobe a API real com o Uvicorn e mede cada requisição HTTP com `time.perf_counter`. |
+| Critério | Pelo menos 95% das requisições com HTTP 200 em até 2 s. Uma resposta com erro conta como fora da meta. |
+| Ambiente | Notebook Windows 11, Intel de 16 núcleos, Python 3.11.15, MongoDB 8.3.13 em Docker, API e banco na mesma máquina, 1 processo do Uvicorn. |
+
+**Comando:**
+
+```powershell
+uv run python scripts/medir_desempenho_consultas.py --saida docs/qa/evidencias/t08-desempenho-2026-11-29
+```
+
+Antes da medição, conferimos que cada filtro devolve textos na base de 10.000 (de 265, no
+filtro combinado, a 10.000, sem filtro), para que uma resposta vazia não pareça rápida.
+
+### 2. Resultado: PASS
+
+**99,75% das 2.000 requisições responderam em até 2 s**, com 0 erros. Mediana de 0,714 s,
+p95 de 1,350 s e máximo de 2,118 s.
+
+| Rota | Requisições | Erros | Mediana (s) | p95 (s) | Máximo (s) | Até 2 s |
+|---|---:|---:|---:|---:|---:|---:|
+| /analises | 500 | 0 | 0,635 | 1,178 | 1,815 | 100,00% |
+| /analises/resumo | 500 | 0 | 0,601 | 1,200 | 1,449 | 100,00% |
+| /analises/termos | 500 | 0 | 0,951 | 1,638 | 2,118 | 99,00% |
+| /analises/evolucao | 500 | 0 | 0,652 | 1,191 | 1,695 | 100,00% |
+
+| Filtro | Requisições | Erros | Mediana (s) | p95 (s) | Máximo (s) | Até 2 s |
+|---|---:|---:|---:|---:|---:|---:|
+| sem filtro | 400 | 0 | 0,742 | 1,596 | 2,084 | 99,50% |
+| período | 400 | 0 | 0,675 | 1,231 | 1,612 | 100,00% |
+| sentimento | 400 | 0 | 0,724 | 1,384 | 2,058 | 99,50% |
+| assunto | 400 | 0 | 0,749 | 1,338 | 2,118 | 99,75% |
+| combinado | 400 | 0 | 0,680 | 1,218 | 1,392 | 100,00% |
+
+Evidência: [`evidencias/t08-desempenho-2026-11-29/`](../evidencias/t08-desempenho-2026-11-29/)
+(`resultados.json` e `resumo.md`).
+
+### 3. Observações e limitações
+
+- A rota mais lenta é a de termos frequentes, que lê até 5.000 textos para contar as palavras.
+- Com 1 usuário só, na mesma base de 10.000 e com 100 requisições, o p95 foi de 0,304 s e o
+  máximo de 0,401 s. Com 10 simultâneos, a mediana sobe para cerca de 0,7 s. Uma causa provável,
+  que não foi medida à parte, é que cada requisição abre uma conexão nova com o MongoDB e
+  confere os índices (`obter_colecao_analises`). Reaproveitar a conexão é uma melhoria
+  possível, mas não foi necessária para atingir a meta.
+- A medição foi feita com API e banco na mesma máquina. Não mede a rede nem o ambiente
+  publicado na web (#62), e os textos são sintéticos, não coletados.
+- O teste mede só as consultas do Usuário. A importação e a coleta, que passam pelo BERTweet,
+  não estão nesta meta.
