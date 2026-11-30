@@ -125,6 +125,23 @@ def test_sprint_em_andamento_fica_parcial(sprints):
 
 
 @pytest.mark.unit
+def test_marco_fechado_encerra_a_sprint_no_dia_do_prazo():
+    retrato = {
+        **RETRATO,
+        "milestones": [
+            {**m, "fechado_em": "2026-11-30T16:18:54Z"}
+            if m["titulo"] == "Sprint 7"
+            else m
+            for m in RETRATO["milestones"]
+        ],
+    }
+    linhas = linhas_csv(calcular(retrato), date(2026, 11, 30))
+
+    assert linhas[-1]["situacao"] == "encerrada"
+    assert linhas[-1]["faixa_cumprimento"] != "parcial"
+
+
+@pytest.mark.unit
 def test_burndown_conta_a_entrada_no_escopo_e_os_fechamentos():
     pontos = {
         dia: (escopo, abertas) for dia, escopo, abertas in burndown(RETRATO, "Sprint 7")
@@ -183,6 +200,7 @@ def test_le_cobertura_e_contagens_do_log_da_ci():
         ("test: corrige expectativas T10", True),
         ("feat(painel): filtrar por assunto", False),
         ("docs: prefixo fixo no título", False),
+        ("docs(gc): corrigir autoria do EX-05", False),
     ],
 )
 def test_reconhece_pr_de_correcao_pelo_titulo(titulo, e_correcao):
@@ -229,3 +247,16 @@ def test_defeitos_por_janela_separam_revisao_e_integracao():
     assert s6["defeitos_por_issue"] == "4.00"  # 4 defeitos, 1 issue concluída
     assert (s6["cobertura_src_pct"], s6["sha_ci"]) == ("93", "f3e5715")
     assert linhas["Sprint 5"]["cobertura_src_pct"] == "N/D"
+
+
+@pytest.mark.unit
+def test_cobertura_de_log_expirado_vem_do_retrato_anterior(tmp_path):
+    import json
+
+    from scripts.metricas_sprints import cobertura_de_retrato_anterior
+
+    item = {"sprint": "Sprint 6", "execucao": 41, "cobertura_pct": 92, "linhas": 4096}
+    (tmp_path / "github-2026-11-29.json").write_text(json.dumps({"cobertura": [item]}))
+
+    assert cobertura_de_retrato_anterior(41, tmp_path) == item
+    assert cobertura_de_retrato_anterior(99, tmp_path) is None
