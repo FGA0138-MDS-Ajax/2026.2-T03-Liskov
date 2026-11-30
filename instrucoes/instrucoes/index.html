@@ -1626,7 +1626,11 @@
 
 
 <h1 id="guia-de-versionamento-metodos-de-desenvolvimento-de-software-mds">Guia de Versionamento - Métodos de Desenvolvimento de Software (MDS)<a class="headerlink" href="#guia-de-versionamento-metodos-de-desenvolvimento-de-software-mds" title="Permanent link">&para;</a></h1>
-<p>Este documento estabelece as diretrizes e comandos essenciais de Git e GitHub que utilizaremos ao longo da disciplina. O objetivo é padronizar nosso fluxo de trabalho, garantindo rastreabilidade, organização e minimizando conflitos durante o desenvolvimento em equipe.</p>
+<p>Este documento reúne os comandos práticos de Git e GitHub adotados pelo grupo.</p>
+<div class="admonition info">
+<p class="admonition-title">Fonte oficial de verdade (Política de Gestão de Configuração — R-03)</p>
+<p>A <strong>política oficial e unificada</strong> de branches, commits, Pull Requests, revisões, proteções e exceções está formalizada em <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md"><code>docs/gestao/GESTAO_CONFIGURACAO.md</code></a> na branch <code>developer</code>. Em caso de dúvida ou atualização de regras, prevalece sempre o disposto no plano oficial de Gestão de Configuração.</p>
+</div>
 <hr />
 <h2 id="1-configuracao-inicial-e-clonagem">1. Configuração Inicial e Clonagem<a class="headerlink" href="#1-configuracao-inicial-e-clonagem" title="Permanent link">&para;</a></h2>
 <p>Antes de iniciar qualquer trabalho, configure seu ambiente local e baixe o repositório do projeto.</p>
@@ -1643,27 +1647,27 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 <h2 id="2-padronizacao-de-commits-conventional-commits">2. Padronização de Commits (Conventional Commits)<a class="headerlink" href="#2-padronizacao-de-commits-conventional-commits" title="Permanent link">&para;</a></h2>
 <p>Utilizaremos o padrão <strong>Conventional Commits</strong> para manter o histórico de alterações legível e semântico. Cada commit deve ter um propósito claro e focado em uma única responsabilidade.</p>
 <h3 id="estrutura-do-commit">Estrutura do Commit<a class="headerlink" href="#estrutura-do-commit" title="Permanent link">&para;</a></h3>
-<p>A mensagem do commit deve seguir a estrutura abaixo:</p>
-<div class="highlight"><pre><span></span><code>&lt;tipo&gt;: &lt;descrição breve no imperativo&gt;
+<p>Conforme a política unificada em <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md"><code>GESTAO_CONFIGURACAO.md</code></a>, a mensagem do commit deve seguir a estrutura abaixo:</p>
+<div class="highlight"><pre><span></span><code>&lt;tipo&gt;(&lt;escopo-opcional&gt;): &lt;descrição breve no imperativo&gt; (#&lt;issue&gt;)
 
 [corpo opcional explicando o 'por que' e o 'como']
 </code></pre></div>
 <h3 id="tipos-permitidos-e-quando-utilizar">Tipos Permitidos e Quando Utilizar<a class="headerlink" href="#tipos-permitidos-e-quando-utilizar" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>feat:</code></strong> (Feature) Adição de uma nova funcionalidade ao sistema.</li>
-<li><em>Exemplo:</em> <code>feat: adiciona sistema de login com JWT</code></li>
+<li><em>Exemplo:</em> <code>feat(api): adiciona rota de resumo de analises (#23)</code></li>
 <li><strong><code>fix:</code></strong> (Bugfix) Correção de um erro ou comportamento inesperado.</li>
-<li><em>Exemplo:</em> <code>fix: resolve falha na validação de email vazio no cadastro</code></li>
+<li><em>Exemplo:</em> <code>fix(api): corrige validacao de data sem fuso horario (#22)</code></li>
 <li><strong><code>refactor:</code></strong> (Refatoração) Alteração no código que não corrige um bug nem adiciona uma nova funcionalidade, mas melhora a estrutura ou legibilidade.</li>
-<li><em>Exemplo:</em> <code>refactor: extrai lógica de autenticação para serviço dedicado</code></li>
-<li><strong><code>docs:</code></strong> (Documentação) Alterações exclusivas em arquivos de documentação (como o README.md).</li>
-<li><em>Exemplo:</em> <code>docs: atualiza instruções de instalação no README</code></li>
-<li><strong><code>style:</code></strong> (Estilo) Mudanças que não afetam o significado do código (espaçamento, formatação, remoção de ponto e vírgula, etc).</li>
-<li><em>Exemplo:</em> <code>style: aplica padronização do prettier nos arquivos de rotas</code></li>
+<li><em>Exemplo:</em> <code>refactor(dados): unifica persistencia de analises no repositorio</code></li>
+<li><strong><code>docs:</code></strong> (Documentação) Alterações exclusivas em arquivos de documentação (como o README.md e guias em <code>docs/</code>).</li>
+<li><em>Exemplo:</em> <code>docs(gc): atualiza politica unificada de branches e commits (#110)</code></li>
 <li><strong><code>test:</code></strong> (Testes) Adição ou correção de testes automatizados.</li>
-<li><em>Exemplo:</em> <code>test: adiciona testes unitários para a classe de usuário</code></li>
-<li><strong><code>chore:</code></strong> (Tarefas de manutenção) Atualizações de ferramentas, dependências ou configurações de build que não afetam o código em produção.</li>
-<li><em>Exemplo:</em> <code>chore: atualiza versão do framework para 14.2</code></li>
+<li><em>Exemplo:</em> <code>test(qa): classifica testes automatizados por nivel (#112)</code></li>
+<li><strong><code>chore:</code></strong> (Tarefas de manutenção) Atualizações de ferramentas, dependências, deploy ou portal MkDocs que não alteram o código de negócio.</li>
+<li><em>Exemplo:</em> <code>chore(deploy): adiciona Dockerfile para hospedagem da API (#62)</code></li>
+<li><strong><code>ci:</code></strong> (Integração contínua) Alterações em workflows e automações de CI/CD em <code>.github/workflows/</code>.</li>
+<li><em>Exemplo:</em> <code>ci: adiciona verificacao de lockfile no workflow de testes</code></li>
 </ul>
 <h3 id="boas-praticas-para-commits">Boas Práticas para Commits<a class="headerlink" href="#boas-praticas-para-commits" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1673,16 +1677,20 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 </ol>
 <hr />
 <h2 id="3-manipulacao-de-branches">3. Manipulação de Branches<a class="headerlink" href="#3-manipulacao-de-branches" title="Permanent link">&para;</a></h2>
-<p>O trabalho nunca deve ser feito diretamente na branch principal (<code>main</code>) ou na branch de integração contínua (<code>developer</code> ou <code>develop</code>). Cada nova tarefa deve ser desenvolvida em uma branch separada.</p>
+<p>O trabalho nunca deve ser feito diretamente nas branches protegidas (<code>main</code>, <code>developer</code> ou <code>docs</code>). Cada nova tarefa deve ser desenvolvida em uma branch separada e integrada via Pull Request (com CI verde e aprovação de pelo menos 1 revisor, conforme <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md"><code>GESTAO_CONFIGURACAO.md</code></a>).</p>
 <h3 id="como-nomear-sua-branch">Como Nomear sua Branch<a class="headerlink" href="#como-nomear-sua-branch" title="Permanent link">&para;</a></h3>
-<p>O nome da branch deve ser curto, descritivo e contextualizado com o tipo de alteração.</p>
-<p><strong>Formato recomendado:</strong> <code>&lt;tipo&gt;/&lt;descrição-curta&gt;</code> ou <code>&lt;tipo&gt;/&lt;numero-da-issue&gt;-&lt;descrição-curta&gt;</code></p>
+<p>O nome da branch deve ser curto, descritivo e seguir os prefixos oficiais:</p>
 <ul>
-<li><em>Exemplos:</em></li>
-<li><code>feat/login-usuario</code></li>
-<li><code>fix/issue-42-validacao-senha</code></li>
-<li><code>docs/atualiza-arquitetura</code></li>
+<li><strong><code>feat/&lt;escopo-ou-issue&gt;</code></strong> — nova funcionalidade (ex.: <code>feat/issue-113-filtro-assunto</code>)</li>
+<li><strong><code>fix/&lt;escopo-ou-issue&gt;</code></strong> — correção de defeito (ex.: <code>fix/compatibilidade-gpu-pytorch</code>)</li>
+<li><strong><code>test/&lt;escopo-ou-issue&gt;</code></strong> — testes e validações QA (ex.: <code>test/issue-112-t05-marcadores</code>)</li>
+<li><strong><code>chore/&lt;escopo-ou-issue&gt;</code></strong> — infraestrutura, manutenção, deploy e atualizações do portal MkDocs (ex.: <code>chore/docs-r03-politica-gc</code>)</li>
+<li><strong><code>docs-&lt;escopo-ou-issue&gt;</code></strong> — documentação na branch <code>developer</code> (ex.: <code>docs-issue-62-walkthrough-deploy</code>)</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Restrição técnica do Git: nunca use o prefixo <code>docs/...</code></p>
+<p>Como existe uma branch permanente chamada <code>docs</code> (<code>refs/heads/docs</code>), o Git impede a criação de branches com barra após <code>docs</code> (como <code>docs/algo</code>). Para branches documentais na <code>developer</code>, use hífen (<code>docs-...</code>) ou <code>chore/...</code>.</p>
+</div>
 <h3 id="comandos-essenciais-para-branches">Comandos Essenciais para Branches<a class="headerlink" href="#comandos-essenciais-para-branches" title="Permanent link">&para;</a></h3>
 <p><strong>1. Listar branches existentes (locais e remotas):</strong>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>branch<span class="w"> </span>-a
@@ -1736,13 +1744,13 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <h3 id="passo-5-criando-o-pull-request-pr">Passo 5: Criando o Pull Request (PR)<a class="headerlink" href="#passo-5-criando-o-pull-request-pr" title="Permanent link">&para;</a></h3>
 <p>Após o <code>push</code>, acesse o repositório no GitHub. Você verá um botão sugerindo a criação de um <strong>Pull Request</strong>.</p>
 <ol>
-<li>Ao criar o PR, <strong>certifique-se</strong> de que a branch base (destino) seja a <code>developer</code>, e não a <code>main</code>.</li>
+<li>Ao criar o PR, <strong>certifique-se</strong> de que a branch base (destino) seja a <code>developer</code> (para código e documentação técnica) ou <code>docs</code> (para o portal MkDocs), e não a <code>main</code>.</li>
 <li>A interface mostrará algo como: <code>base: developer</code> &lt;- <code>compare: feat/minha-nova-funcionalidade</code>.</li>
-<li>Adicione revisores e preencha a descrição do PR adequadamente.</li>
+<li>Preencha integralmente o <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/.github/PULL_REQUEST_TEMPLATE.md">template de Pull Request</a> (incluindo a seção <strong>Evidência de Falha</strong> em PRs corretivos <code>fix</code>) e adicione revisores.</li>
 </ol>
-<p>Apenas após a aprovação (Code Review) da equipe, o código será mesclado (merged) na branch <code>developer</code>.</p>
+<p>Apenas após a aprovação da CI (job <code>test</code>, quando aplicável) e aprovação de pelo menos um integrante diferente do autor (Code Review), o código será mesclado (merged).</p>
 <hr />
-<p><strong>Resumo de Ouro:</strong> Nunca faça commits diretos nas branches <code>main</code> ou <code>developer</code>. Sempre crie uma branch a partir da <code>developer</code> atualizada, faça seus commits semânticos, envie para o remoto e abra um Pull Request.</p>
+<p><strong>Resumo de Ouro:</strong> Nunca faça commits diretos nas branches <code>main</code>, <code>developer</code> ou <code>docs</code>. Consulte sempre <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md"><code>docs/gestao/GESTAO_CONFIGURACAO.md</code></a> como referência oficial de Gestão de Configuração.</p>
 
 
 
