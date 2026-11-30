@@ -1,0 +1,106 @@
+{
+  "executado_em": "2026-11-30T02:33:56+00:00",
+  "commit": "375bdae1c7282acd77147d3e759fc5f2238b759e",
+  "ambiente": {
+    "sistema": "Windows-10-10.0.26200-SP0",
+    "processador": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "nucleos": 16,
+    "python": "3.11.15",
+    "mongodb": "8.3.13",
+    "api": "uvicorn local, 1 processo"
+  },
+  "protocolo": {
+    "volume_analises": 10000,
+    "usuarios_simultaneos": 10,
+    "rodadas_por_usuario": 10,
+    "consultas_por_rodada": 20,
+    "meta": "95% das requisições com HTTP 200 em até 2 s",
+    "semente": 42
+  },
+  "duracao_carga_s": 152.12,
+  "geral": {
+    "requisicoes": 2000,
+    "erros": 0,
+    "mediana_s": 0.7145,
+    "p95_s": 1.3499,
+    "maximo_s": 2.1175,
+    "percentual_ate_2s": 99.75
+  },
+  "por_rota": {
+    "/analises": {
+      "requisicoes": 500,
+      "erros": 0,
+      "mediana_s": 0.6353,
+      "p95_s": 1.178,
+      "maximo_s": 1.8146,
+      "percentual_ate_2s": 100.0
+    },
+    "/analises/resumo": {
+      "requisicoes": 500,
+      "erros": 0,
+      "mediana_s": 0.601,
+      "p95_s": 1.1997,
+      "maximo_s": 1.4491,
+      "percentual_ate_2s": 100.0
+    },
+    "/analises/termos": {
+      "requisicoes": 500,
+      "erros": 0,
+      "mediana_s": 0.9511,
+      "p95_s": 1.6384,
+      "maximo_s": 2.1175,
+      "percentual_ate_2s": 99.0
+    },
+    "/analises/evolucao": {
+      "requisicoes": 500,
+      "erros": 0,
+      "mediana_s": 0.6521,
+      "p95_s": 1.191,
+      "maximo_s": 1.6947,
+      "percentual_ate_2s": 100.0
+    }
+  },
+  "por_filtro": {
+    "sem filtro": {
+      "requisicoes": 400,
+      "erros": 0,
+      "mediana_s": 0.7415,
+      "p95_s": 1.5956,
+      "maximo_s": 2.084,
+      "percentual_ate_2s": 99.5
+    },
+    "período": {
+      "requisicoes": 400,
+      "erros": 0,
+      "mediana_s": 0.6747,
+      "p95_s": 1.2306,
+      "maximo_s": 1.612,
+      "percentual_ate_2s": 100.0
+    },
+    "sentimento": {
+      "requisicoes": 400,
+      "erros": 0,
+      "mediana_s": 0.7237,
+      "p95_s": 1.3838,
+      "maximo_s": 2.058,
+      "percentual_ate_2s": 99.5
+    },
+    "assunto": {
+      "requisicoes": 400,
+      "erros": 0,
+      "mediana_s": 0.7491,
+      "p95_s": 1.3381,
+      "maximo_s": 2.1175,
+      "percentual_ate_2s": 99.75
+    },
+    "combinado": {
+      "requisicoes": 400,
+      "erros": 0,
+      "mediana_s": 0.6805,
+      "p95_s": 1.2181,
+      "maximo_s": 1.3918,
+      "percentual_ate_2s": 100.0
+    }
+  },
+  "meta_atingida": true
+}

@@ -32,10 +32,12 @@ def _registros(total):
     )
 
 
+@pytest.mark.unit
 def test_lotes_agrupa_sem_perder_o_resto():
     assert [len(lote) for lote in lotes(range(250), 100)] == [100, 100, 50]
 
 
+@pytest.mark.integration
 def test_analisa_de_100_em_100_e_grava_cada_lote(tmp_path):
     classificador = ClassificadorFalso()
     pipeline = PipelineClassificacao(classificador=classificador, tamanho_lote=100)
@@ -59,6 +61,7 @@ def test_analisa_de_100_em_100_e_grava_cada_lote(tmp_path):
     assert linhas[0]["prob_positivo"] == "0.8000"
 
 
+@pytest.mark.integration
 def test_limite_para_de_ler_o_arquivo(tmp_path):
     lidos = []
 
@@ -76,6 +79,7 @@ def test_limite_para_de_ler_o_arquivo(tmp_path):
     assert len(lidos) <= 200
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("argumentos", [{"tamanho_lote": 0}, {"limite": 0}])
 def test_rejeita_valores_invalidos(tmp_path, argumentos):
     pipeline = PipelineClassificacao(classificador=ClassificadorFalso())

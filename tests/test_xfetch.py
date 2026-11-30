@@ -40,6 +40,7 @@ def criar_resposta(data, next_token=None):
 
 class TestNormalizacaoXFetch:
 
+    @pytest.mark.unit
     def test_normaliza_tweet_corretamente(self):
         tweet = criar_tweet("123", "Olá, Brasil!")
 
@@ -59,6 +60,7 @@ class TestNormalizacaoXFetch:
             },
         }
 
+    @pytest.mark.unit
     @pytest.mark.parametrize(
         "tweet",
         [
@@ -74,28 +76,33 @@ class TestNormalizacaoXFetch:
 
 class TestValidacaoParametros:
 
+    @pytest.mark.unit
     def test_rejeita_consulta_vazia(self):
         with pytest.raises(ValueError):
             xfetch.buscar_tweets_xfetch("", api_key="chave-teste")
 
+    @pytest.mark.unit
     def test_rejeita_quantidade_acima_de_100(self):
         with pytest.raises(ValueError):
             xfetch.buscar_tweets_xfetch(
                 "Brasil", quantidade=101, api_key="chave-teste"
             )
 
+    @pytest.mark.unit
     def test_rejeita_quantidade_igual_a_zero(self):
         with pytest.raises(ValueError):
             xfetch.buscar_tweets_xfetch(
                 "Brasil", quantidade=0, api_key="chave-teste"
             )
 
+    @pytest.mark.unit
     def test_rejeita_quantidade_nao_inteira(self):
         with pytest.raises(TypeError):
             xfetch.buscar_tweets_xfetch(
                 "Brasil", quantidade=2.5, api_key="chave-teste"
             )
 
+    @pytest.mark.unit
     def test_rejeita_limite_por_pagina_acima_de_20(self):
         with pytest.raises(ValueError):
             xfetch.buscar_tweets_xfetch(
@@ -104,6 +111,7 @@ class TestValidacaoParametros:
                 limite_por_pagina=21,
             )
 
+    @pytest.mark.unit
     def test_rejeita_maximo_de_paginas_igual_a_zero(self):
         with pytest.raises(ValueError):
             xfetch.buscar_tweets_xfetch(
@@ -115,6 +123,7 @@ class TestValidacaoParametros:
 
 class TestBuscaXFetch:
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_busca_tweets_com_sucesso(self, mock_get, mock_dotenv):
@@ -140,6 +149,7 @@ class TestBuscaXFetch:
         assert argumentos["params"]["query"] == "Brasil"
         assert argumentos["params"]["limit"] == 2
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_paginacao_automatica_para_45_tweets(
@@ -197,6 +207,7 @@ class TestBuscaXFetch:
             == "token-pagina-3"
         )
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_paginacao_com_limite_personalizado(
@@ -233,6 +244,7 @@ class TestBuscaXFetch:
 
         assert limites == [2, 2, 2]
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_para_quando_atinge_quantidade_solicitada(
@@ -255,6 +267,7 @@ class TestBuscaXFetch:
         assert len(resultado) == 2
         assert mock_get.call_count == 1
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_remove_tweets_duplicados(self, mock_get, mock_dotenv):
@@ -282,6 +295,7 @@ class TestBuscaXFetch:
         assert len(ids) == len(set(ids))
         assert mock_get.call_count == 2
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_retorna_menos_tweets_quando_api_nao_tem_mais_resultados(
@@ -301,6 +315,7 @@ class TestBuscaXFetch:
         assert len(resultado) == 2
         assert mock_get.call_count == 1
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_retorna_lista_vazia_sem_resultados(
@@ -316,6 +331,7 @@ class TestBuscaXFetch:
         assert resultado == []
         assert mock_get.call_count == 1
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_respeita_limite_manual_de_paginas(
@@ -342,6 +358,7 @@ class TestBuscaXFetch:
         assert len(resultado) == 2
         assert mock_get.call_count == 2
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_interrompe_ao_repetir_token(
@@ -367,6 +384,7 @@ class TestBuscaXFetch:
         assert len(resultado) == 2
         assert mock_get.call_count == 2
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_trata_erro_http(self, mock_get, mock_dotenv):
@@ -382,6 +400,7 @@ class TestBuscaXFetch:
                 api_key="chave-teste",
             )
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_trata_json_invalido(self, mock_get, mock_dotenv):
@@ -396,6 +415,7 @@ class TestBuscaXFetch:
                 api_key="chave-teste",
             )
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.requests, "get")
     def test_trata_campo_data_invalido(self, mock_get, mock_dotenv):
@@ -409,6 +429,7 @@ class TestBuscaXFetch:
                 api_key="chave-teste",
             )
 
+    @pytest.mark.unit
     @patch.object(xfetch, "load_dotenv")
     @patch.object(xfetch.os, "getenv", return_value=None)
     def test_rejeita_ausencia_de_chave(
@@ -419,6 +440,7 @@ class TestBuscaXFetch:
                 xfetch.buscar_tweets_xfetch("Brasil")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("max_paginas", [None, 1, 4, 1000])
 def test_teto_absoluto_com_tokens_sempre_novos(monkeypatch, max_paginas):
     respostas = iter(criar_resposta([], next_token=f"pagina-{i}") for i in range(50))
@@ -428,6 +450,7 @@ def test_teto_absoluto_com_tokens_sempre_novos(monkeypatch, max_paginas):
     assert get.call_count == min(max_paginas or 10, 10)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("status", [401, 402, 403, 429, 500, 503])
 def test_status_http_sem_retry_nem_vazamento(monkeypatch, status):
     resposta = Mock(status_code=status)
@@ -442,6 +465,7 @@ def test_status_http_sem_retry_nem_vazamento(monkeypatch, status):
     assert get.call_count == 1
 
 
+@pytest.mark.unit
 def test_timeout_sem_retry(monkeypatch):
     get = Mock(side_effect=requests.Timeout("SEGREDO"))
     monkeypatch.setattr(xfetch.requests, "get", get)
@@ -450,6 +474,7 @@ def test_timeout_sem_retry(monkeypatch):
     assert "SEGREDO" not in str(erro.value) and get.call_count == 1
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("corpo", [None, [], {}, {"data": None}, {"error": "falhou"},
                                   {"data": [], "meta": []},
                                   {"data": [], "meta": {"pagination": []}},
@@ -463,17 +488,20 @@ def test_envelope_invalido(monkeypatch, corpo):
         xfetch.buscar_tweets_xfetch("sintética", api_key="fake")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("identificador", [True, {}, [], "", "  ", 1.1])
 def test_identificador_invalido(identificador):
     assert xfetch._normalizar_tweet({"id": identificador, "text": "Texto"}) is None
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("data", ["2026-11-09T10:00:00", "inválida", 42, "2026-11-09"])
 def test_data_sem_fuso_ou_invalida(data):
     with pytest.raises(xfetch.ErroXFetch):
         xfetch._normalizar_tweet({"id": "syn-1", "text": "Texto", "created_at": data})
 
 
+@pytest.mark.unit
 def test_preserva_texto_e_filtra_metadados():
     texto = "  @exemplo Não gostei!!! 😊 https://example.invalid  "
     tweet = {"id": "synthetic-1", "text": texto, "created_at": "2026-11-09T07:00:00-03:00",
@@ -489,6 +517,7 @@ def test_preserva_texto_e_filtra_metadados():
     assert sem_data["data_publicacao"] is None
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("chave", ["", "  ", 42])
 def test_chave_invalida_nao_faz_requisicao(monkeypatch, chave):
     get = Mock()

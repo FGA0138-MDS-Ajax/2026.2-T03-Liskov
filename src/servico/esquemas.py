@@ -4,6 +4,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from src.dados.repositorio import TAMANHO_MAXIMO_ASSUNTO
+
 
 class RegistroEntrada(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -35,6 +37,22 @@ class FiltrosConsulta(BaseModel):
     inicio: date | None = None
     fim: date | None = None
     sentimento: Literal["positivo", "negativo", "neutro"] | None = None
+    # Filtro por assunto (#113): palavras procuradas no texto, com a regra da pesquisa.
+    assunto: str | None = None
+
+    @field_validator("assunto", mode="before")
+    @classmethod
+    def validar_assunto(cls, valor):
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise TypeError("Informe o assunto como texto.")
+        valor = " ".join(valor.split())
+        if len(valor) > TAMANHO_MAXIMO_ASSUNTO:
+            raise ValueError(
+                f"O assunto deve ter no máximo {TAMANHO_MAXIMO_ASSUNTO} caracteres."
+            )
+        return valor or None
 
     @field_validator("inicio", "fim", mode="before")
     @classmethod
@@ -62,6 +80,41 @@ class ConsultaAnalises(FiltrosConsulta):
         if isinstance(valor, str) and re.fullmatch(r"[0-9]+", valor) is None:
             raise ValueError("Informe um inteiro positivo.")
         return valor
+
+
+class ConsultaTermos(FiltrosConsulta):
+    """Termos frequentes (#30): mesmos filtros da consulta e quantos termos devolver."""
+
+    limite: int = Field(default=10, ge=1, le=30)
+
+
+class ConsultaEvolucao(FiltrosConsulta):
+    """Evolução no período (#121): mesmos filtros e o tamanho do período."""
+
+    granularidade: Literal["dia", "semana", "mes"] = "semana"
+
+
+class TermoSaida(BaseModel):
+    termo: str
+    quantidade: int
+
+
+class TermosSaida(BaseModel):
+    termos: list[TermoSaida]
+    textos_lidos: int
+    total: int
+
+
+class PontoEvolucaoSaida(BaseModel):
+    periodo: date
+    por_sentimento: dict[Literal["positivo", "negativo", "neutro"], int]
+    total: int
+
+
+class EvolucaoSaida(BaseModel):
+    granularidade: Literal["dia", "semana", "mes"]
+    pontos: list[PontoEvolucaoSaida]
+    sem_data_publicacao: int
 
 
 class AnaliseSaida(BaseModel):

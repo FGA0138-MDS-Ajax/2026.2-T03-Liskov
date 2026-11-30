@@ -1,22 +1,28 @@
 """Cliente HTTP da API do SentIA.
 
-Hoje o backend só oferece GET /health. As rotas /analises e /analises/resumo
-seguem a PROPOSTA de docs/frontend/CONTRATO-API.md e ainda não existem: até a
-conclusão das issues #19, #21 e #23, este modo mostra uma mensagem de erro.
+Consome GET /health, GET /analises e GET /analises/resumo, conforme
+docs/frontend/CONTRATO-API.md. Qualquer resposta fora do contrato vira
+ErroFonteDados, exibido na tela sem derrubá-la.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 import requests
 
 from src.apresentacao.contrato import (
+    LIMITE_TERMOS_PADRAO,
     SENTIMENTOS,
     Analise,
     ErroFonteDados,
+    EvolucaoAnalises,
     FiltrosAnalises,
+    Granularidade,
     PaginaAnalises,
+    PontoEvolucao,
     ResumoAnalises,
+    TermoFrequente,
+    TermosAnalises,
 )
 
 
@@ -28,6 +34,8 @@ def _para_parametros(filtros: FiltrosAnalises) -> dict[str, str]:
         parametros["fim"] = filtros.fim.isoformat()
     if filtros.sentimento is not None:
         parametros["sentimento"] = filtros.sentimento
+    if filtros.assunto:
+        parametros["assunto"] = filtros.assunto
     return parametros
 
 
@@ -98,6 +106,9 @@ class FonteApi:
             raise ErroFonteDados("A API recusou os filtros informados.")
         if resposta.status_code == 404:
             raise ErroFonteDados(f"A API não oferece a rota {rota}.")
+        if resposta.status_code == 503:
+            # A API responde 503 quando não alcança o MongoDB (ainda não configurado ou fora do ar).
+            raise ErroFonteDados("A API está no ar, mas o banco de dados está indisponível.")
         if resposta.status_code != 200:
             raise ErroFonteDados(
                 f"A API retornou um erro inesperado (HTTP {resposta.status_code})."
@@ -167,6 +178,56 @@ class FonteApi:
                 total=total,
                 por_sentimento=por_sentimento,
                 sem_data_publicacao=sem_data,
+            )
+        except (KeyError, TypeError, ValueError) as erro:
+            raise ErroFonteDados("A resposta da API não segue o contrato.") from erro
+
+    def termos(
+        self, filtros: FiltrosAnalises, limite: int = LIMITE_TERMOS_PADRAO
+    ) -> TermosAnalises:
+        dados = self._obter("/analises/termos", {**_para_parametros(filtros), "limite": limite})
+        try:
+            dados = _objeto(dados)
+            termos = [
+                TermoFrequente(
+                    termo=_texto(_objeto(t)["termo"], nao_vazio=True),
+                    quantidade=_inteiro(t["quantidade"], minimo=1),
+                )
+                for t in dados["termos"]
+            ]
+            lidos = _inteiro(dados["textos_lidos"])
+            total = _inteiro(dados["total"])
+            if len(termos) > limite or lidos > total:
+                raise ValueError("Termos fora do contrato.")
+            return TermosAnalises(termos=termos, textos_lidos=lidos, total=total)
+        except (KeyError, TypeError, ValueError) as erro:
+            raise ErroFonteDados("A resposta da API não segue o contrato.") from erro
+
+    def evolucao(
+        self, filtros: FiltrosAnalises, granularidade: Granularidade = "semana"
+    ) -> EvolucaoAnalises:
+        dados = self._obter(
+            "/analises/evolucao", {**_para_parametros(filtros), "granularidade": granularidade}
+        )
+        try:
+            dados = _objeto(dados)
+            if dados["granularidade"] != granularidade:
+                raise ValueError("Granularidade diferente da pedida.")
+            pontos = []
+            for ponto in dados["pontos"]:
+                contagens = _objeto(_objeto(ponto)["por_sentimento"])
+                if set(contagens) != set(SENTIMENTOS):
+                    raise ValueError("Classes incompatíveis com o contrato.")
+                pontos.append(
+                    PontoEvolucao(
+                        periodo=date.fromisoformat(_texto(ponto["periodo"])),
+                        por_sentimento={s: _inteiro(contagens[s]) for s in SENTIMENTOS},
+                    )
+                )
+            return EvolucaoAnalises(
+                granularidade=granularidade,
+                pontos=pontos,
+                sem_data_publicacao=_inteiro(dados["sem_data_publicacao"]),
             )
         except (KeyError, TypeError, ValueError) as erro:
             raise ErroFonteDados("A resposta da API não segue o contrato.") from erro

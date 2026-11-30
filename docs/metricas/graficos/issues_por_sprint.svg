@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-label="Issues comprometidas, concluídas e carry-over por Sprint" font-family="sans-serif" font-size="12">
+<title>Issues comprometidas, concluídas e carry-over por Sprint</title>
+<rect width="760" height="360" fill="#ffffff"/>
+<text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="bold">Issues por Sprint (sem pontos, D-14)</text>
+<line x1="50" y1="290" x2="710" y2="290" stroke="#333"/>
+<rect x="61.3" y="216.2" width="21.6" height="73.8" fill="#9AA5B1"/>
+<text x="72.1" y="212.2" text-anchor="middle">4</text>
+<rect x="84.9" y="216.2" width="21.6" height="73.8" fill="#2F6FB2"/>
+<text x="95.7" y="212.2" text-anchor="middle">4</text>
+<rect x="108.5" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
+<text x="119.2" y="286.0" text-anchor="middle">0</text>
+<text x="96.7" y="308" text-anchor="middle">S1</text>
+<rect x="155.6" y="105.4" width="21.6" height="184.6" fill="#9AA5B1"/>
+<text x="166.4" y="101.4" text-anchor="middle">10</text>
+<rect x="179.2" y="105.4" width="21.6" height="184.6" fill="#2F6FB2"/>
+<text x="190.0" y="101.4" text-anchor="middle">10</text>
+<rect x="202.7" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
+<text x="213.5" y="286.0" text-anchor="middle">0</text>
+<text x="191.0" y="308" text-anchor="middle">S2</text>
+<rect x="249.9" y="253.1" width="21.6" height="36.9" fill="#9AA5B1"/>
+<text x="260.7" y="249.1" text-anchor="middle">2</text>
+<rect x="273.5" y="253.1" width="21.6" height="36.9" fill="#2F6FB2"/>
+<text x="284.2" y="249.1" text-anchor="middle">2</text>
+<rect x="297.0" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
+<text x="307.8" y="286.0" text-anchor="middle">0</text>
+<text x="285.2" y="308" text-anchor="middle">S3</text>
+<rect x="344.2" y="197.7" width="21.6" height="92.3" fill="#9AA5B1"/>
+<text x="355.0" y="193.7" text-anchor="middle">5</text>
+<rect x="367.7" y="197.7" width="21.6" height="92.3" fill="#2F6FB2"/>
+<text x="378.5" y="193.7" text-anchor="middle">5</text>
+<rect x="391.3" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
+<text x="402.1" y="286.0" text-anchor="middle">0</text>
+<text x="379.5" y="308" text-anchor="middle">S4</text>
+<rect x="438.5" y="160.8" width="21.6" height="129.2" fill="#9AA5B1"/>
+<text x="449.2" y="156.8" text-anchor="middle">7</text>
+<rect x="462.0" y="179.2" width="21.6" height="110.8" fill="#2F6FB2"/>
+<text x="472.8" y="175.2" text-anchor="middle">6</text>
+<rect x="485.6" y="271.5" width="21.6" height="18.5" fill="#D97706"/>
+<text x="496.4" y="267.5" text-anchor="middle">1</text>
+<text x="473.8" y="308" text-anchor="middle">S5</text>
+<rect x="532.7" y="68.5" width="21.6" height="221.5" fill="#9AA5B1"/>
+<text x="543.5" y="64.5" text-anchor="middle">12</text>
+<rect x="556.3" y="160.8" width="21.6" height="129.2" fill="#2F6FB2"/>
+<text x="567.1" y="156.8" text-anchor="middle">7</text>
+<rect x="579.9" y="216.2" width="21.6" height="73.8" fill="#D97706"/>
+<text x="590.7" y="212.2" text-anchor="middle">4</text>
+<text x="568.1" y="308" text-anchor="middle">S6</text>
+<rect x="627.0" y="50.0" width="21.6" height="240.0" fill="#9AA5B1"/>
+<text x="637.8" y="46.0" text-anchor="middle">13</text>
+<rect x="650.6" y="50.0" width="21.6" height="240.0" fill="#2F6FB2"/>
+<text x="661.4" y="46.0" text-anchor="middle">13</text>
+<rect x="674.2" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
+<text x="685.0" y="286.0" text-anchor="middle">0</text>
+<text x="662.4" y="308" text-anchor="middle">S7</text>
+<rect x="50" y="326" width="12" height="12" fill="#9AA5B1"/>
+<text x="68" y="336">Comprometidas</text>
+<rect x="250" y="326" width="12" height="12" fill="#2F6FB2"/>
+<text x="268" y="336">Concluídas</text>
+<rect x="450" y="326" width="12" height="12" fill="#D97706"/>
+<text x="468" y="336">Carry-over para Sprint seguinte</text>
+</svg>

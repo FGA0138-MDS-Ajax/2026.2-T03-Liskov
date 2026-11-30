@@ -39,15 +39,18 @@ def sessao_valida() -> SessaoAdministrador:
 # --- Modo de exemplo ----------------------------------------------------------
 
 
+@pytest.mark.unit
 def test_mock_recusa_credencial_errada():
     with pytest.raises(ErroAutenticacao, match="Usuário ou senha inválidos"):
         AdministracaoMock().entrar(USUARIO_EXEMPLO, "errada")
 
 
+@pytest.mark.unit
 def test_token_nao_aparece_na_representacao_da_sessao():
     assert "token-de-exemplo" not in repr(sessao_valida())
 
 
+@pytest.mark.unit
 def test_mock_recusa_sessao_expirada():
     expirada = SessaoAdministrador(
         token=sessao_valida().token,
@@ -58,6 +61,7 @@ def test_mock_recusa_sessao_expirada():
         AdministracaoMock().listar_fontes_coleta(expirada)
 
 
+@pytest.mark.unit
 def test_mock_importa_csv_valido_dos_fixtures():
     conteudo = (FIXTURES / "dataset_valido.csv").read_bytes()
     linhas = len(conteudo.decode("utf-8-sig").strip().splitlines()) - 1
@@ -68,6 +72,7 @@ def test_mock_importa_csv_valido_dos_fixtures():
     assert resultado.registros_importados + resultado.registros_descartados == linhas
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("conteudo", "mensagem"),
     [
@@ -82,6 +87,7 @@ def test_mock_recusa_csv_invalido_com_mensagem_clara(conteudo, mensagem):
         AdministracaoMock().importar_dataset(sessao_valida(), "arquivo.csv", conteudo)
 
 
+@pytest.mark.unit
 def test_mock_conta_descartes_por_motivo():
     resultado = AdministracaoMock().importar_dataset(
         sessao_valida(), "a.csv", b"texto,fonte\nbom,x\n,x\nruim,\n"
@@ -90,6 +96,7 @@ def test_mock_conta_descartes_por_motivo():
     assert resultado.descartes_por_motivo == {"texto_vazio": 1, "fonte_vazia": 1}
 
 
+@pytest.mark.unit
 def test_mock_recusa_fonte_desconhecida():
     with pytest.raises(ErroFonteDados, match="desconhecida"):
         AdministracaoMock().iniciar_coleta(sessao_valida(), "rede_inexistente")
@@ -139,6 +146,7 @@ SESSAO_API = SessaoAdministrador(
 COLETA_JSON = {"id": "c1", "fonte": "tweetsentbr", "situacao": "em_andamento"}
 
 
+@pytest.mark.unit
 def test_login_envia_credenciais_e_le_a_sessao():
     api, http = cliente(
         corpo={"token": "abc", "usuario": "admin", "expira_em": "2030-01-01T00:00:00Z"}
@@ -150,12 +158,14 @@ def test_login_envia_credenciais_e_le_a_sessao():
     assert sessao.expira_em == datetime(2030, 1, 1, tzinfo=UTC)
 
 
+@pytest.mark.unit
 def test_login_com_401_informa_credencial_invalida():
     api, _ = cliente(status=401)
     with pytest.raises(ErroAutenticacao, match="Usuário ou senha inválidos"):
         api.entrar("admin", "errada")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "corpo",
     [
@@ -170,6 +180,7 @@ def test_login_fora_do_contrato_vira_erro_claro(corpo):
         api.entrar("admin", "s3nha")
 
 
+@pytest.mark.unit
 def test_rotas_protegidas_enviam_o_token_e_401_expira_a_sessao():
     api, http = cliente(status=401)
     with pytest.raises(ErroAutenticacao, match="sessão expirou"):
@@ -177,12 +188,14 @@ def test_rotas_protegidas_enviam_o_token_e_401_expira_a_sessao():
     assert http.chamadas[0]["headers"] == {"Authorization": "Bearer abc"}
 
 
+@pytest.mark.unit
 def test_403_informa_falta_de_permissao():
     api, _ = cliente(status=403)
     with pytest.raises(ErroAutenticacao, match="permissão"):
         api.listar_fontes_coleta(SESSAO_API)
 
 
+@pytest.mark.unit
 def test_importacao_envia_o_arquivo_e_le_o_relatorio():
     api, http = cliente(
         status=201,
@@ -201,6 +214,7 @@ def test_importacao_envia_o_arquivo_e_le_o_relatorio():
     assert resultado.descartes_por_motivo == {"texto_vazio": 1}
 
 
+@pytest.mark.unit
 def test_importacao_com_contagens_incoerentes_vira_erro():
     api, _ = cliente(
         status=201,
@@ -216,6 +230,7 @@ def test_importacao_com_contagens_incoerentes_vira_erro():
         api.importar_dataset(SESSAO_API, "a.csv", b"")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("status", "corpo", "mensagem"),
     [
@@ -232,6 +247,7 @@ def test_erros_da_importacao_viram_mensagens_para_o_usuario(status, corpo, mensa
         api.importar_dataset(SESSAO_API, "a.csv", b"")
 
 
+@pytest.mark.unit
 def test_coleta_e_iniciada_com_202_e_consultada_pelo_id():
     api, http = cliente(status=202, corpo=COLETA_JSON)
     assert api.iniciar_coleta(SESSAO_API, "tweetsentbr").situacao == "em_andamento"
@@ -242,6 +258,7 @@ def test_coleta_e_iniciada_com_202_e_consultada_pelo_id():
     assert http.chamadas[0]["url"] == "http://api/coletas/a%2Fb"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "corpo",
     [
@@ -257,12 +274,14 @@ def test_coleta_fora_do_contrato_vira_erro(corpo):
         api.consultar_coleta(SESSAO_API, "c1")
 
 
+@pytest.mark.unit
 def test_logout_aceita_204_sem_corpo():
     api, http = cliente(status=204)
     assert api.sair(SESSAO_API) is None
     assert http.chamadas[0]["url"] == "http://api/auth/logout"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("excecao", "mensagem"),
     [
@@ -279,6 +298,7 @@ def test_falhas_de_rede_viram_mensagens_claras(excecao, mensagem):
 # --- Busca por palavra-chave ---------------------------------------------------
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("termo", "quantidade", "mensagem"),
     [
@@ -293,10 +313,12 @@ def test_busca_invalida_e_recusada_antes_de_chamar_a_api(termo, quantidade, mens
         validar_busca(termo, quantidade)
 
 
+@pytest.mark.unit
 def test_busca_junta_espacos_repetidos():
     assert validar_busca("  copa   do mundo ", 5) == ("copa do mundo", 5)
 
 
+@pytest.mark.unit
 def test_mock_pesquisa_usa_a_base_e_so_completa_com_o_x_se_pedido():
     admin, sessao = AdministracaoMock(), sessao_valida()
     coleta = admin.pesquisar(sessao, "custo de vida", 10, complementar_com_x=True)
@@ -316,11 +338,13 @@ def test_mock_pesquisa_usa_a_base_e_so_completa_com_o_x_se_pedido():
     assert "Marque a opção" in resultado.mensagem
 
 
+@pytest.mark.unit
 def test_mock_pesquisa_invalida_vira_erro_para_a_tela():
     with pytest.raises(ErroFonteDados, match="Informe uma palavra"):
         AdministracaoMock().pesquisar(sessao_valida(), " ", 10, complementar_com_x=False)
 
 
+@pytest.mark.unit
 def test_pesquisa_envia_assunto_meta_e_opcao_do_x_para_a_api():
     corpo = {
         **COLETA_JSON,
@@ -344,6 +368,7 @@ def test_pesquisa_envia_assunto_meta_e_opcao_do_x_para_a_api():
     assert coleta.exemplos[0].origem == "x"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("status", "corpo", "mensagem"),
     [
@@ -389,12 +414,14 @@ def entrar(app: AppTest, usuario=USUARIO_EXEMPLO, senha=SENHA_EXEMPLO) -> AppTes
     return app.button(key="entrar").click().run()
 
 
+@pytest.mark.component
 def test_sem_login_so_aparece_o_formulario_de_entrada(ambiente):
     app = ambiente().run()
     assert app.subheader[0].value == "Entrar como administrador"
     assert not [b for b in app.button if b.key in ("iniciar_coleta", "importar")]
 
 
+@pytest.mark.component
 def test_login_valido_libera_as_ferramentas_do_administrador(ambiente):
     app = entrar(ambiente())
     assert not app.exception
@@ -403,6 +430,7 @@ def test_login_valido_libera_as_ferramentas_do_administrador(ambiente):
     assert app.session_state["sessao_admin"].usuario == USUARIO_EXEMPLO
 
 
+@pytest.mark.component
 @pytest.mark.parametrize(
     ("usuario", "senha", "mensagem"),
     [
@@ -416,16 +444,19 @@ def test_login_recusado_mostra_mensagem_e_nao_libera_acesso(ambiente, usuario, s
     assert "sessao_admin" not in app.session_state
 
 
+@pytest.mark.component
 def test_login_com_api_indisponivel_mostra_erro(ambiente):
     app = entrar(ambiente(fonte="api"))
     assert "Não foi possível conectar" in app.error[0].value
 
 
+@pytest.mark.component
 def test_login_no_cenario_de_erro_mostra_a_falha_simulada(ambiente):
     app = entrar(ambiente(cenario="erro"))
     assert app.error[0].value == AdministracaoMockComErro.MENSAGEM
 
 
+@pytest.mark.component
 def test_coleta_iniciada_e_acompanhada_ate_concluir(ambiente):
     app = entrar(ambiente())
     app.button(key="iniciar_coleta").click().run()
@@ -434,12 +465,14 @@ def test_coleta_iniciada_e_acompanhada_ate_concluir(ambiente):
     assert f"{len(ANALISES_DE_EXEMPLO)} texto(s) analisado(s)" in app.success[0].value
 
 
+@pytest.mark.component
 def test_importar_sem_arquivo_pede_um_csv(ambiente):
     app = entrar(ambiente())
     app.button(key="importar").click().run()
     assert app.error[0].value == "Escolha um arquivo CSV."
 
 
+@pytest.mark.component
 def test_sair_encerra_a_sessao_e_volta_ao_login(ambiente):
     app = entrar(ambiente())
     app.button(key="sair").click().run()
@@ -448,6 +481,7 @@ def test_sair_encerra_a_sessao_e_volta_ao_login(ambiente):
     assert app.warning[0].value == "Você saiu da administração."
 
 
+@pytest.mark.component
 def test_sessao_expirada_volta_ao_login_com_aviso(ambiente):
     app = ambiente()
     app.session_state["sessao_admin"] = SessaoAdministrador(
@@ -460,6 +494,7 @@ def test_sessao_expirada_volta_ao_login_com_aviso(ambiente):
     assert "sessão expirou" in app.warning[0].value
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "conteudo",
     [
@@ -480,11 +515,13 @@ def test_mock_trata_erros_do_leitor_csv_com_mensagem_para_interface(conteudo):
         csv.field_size_limit(limite_anterior)
 
 
+@pytest.mark.component
 def test_importacao_e_pesquisa_ficam_em_abas_lado_a_lado(ambiente):
     app = entrar(ambiente())
     assert [aba.label for aba in app.tabs] == ["Importar dataset", "Pesquisar assunto"]
 
 
+@pytest.mark.component
 def test_pesquisa_mostra_origem_dos_textos_ate_concluir(ambiente):
     app = entrar(ambiente())
     app.text_input(key="busca_termo").input("vacinação")
@@ -499,13 +536,16 @@ def test_pesquisa_mostra_origem_dos_textos_ate_concluir(ambiente):
     assert app.success[0].value == (
         "Coleta de textos sobre “vacinação” concluída: 10 texto(s) analisado(s)."
     )
-    origem = " ".join(m.value for m in app.markdown)
-    assert "**3** da base do SentIA" in origem
-    assert "**7** novo(s) do X" in origem
-    assert "1 repetido(s) descartado(s)" in origem
-    assert "Origem" in app.table[0].value.columns
+    # Quatro contadores de origem (protótipo #121).
+    origem = {m.label: m.value for m in app.metric}
+    assert origem["Analisados"] == "10"
+    assert origem["Da base do SentIA"] == "3"
+    assert origem["Novos do X"] == "7"
+    assert origem["Repetidos descartados"] == "1"
+    assert any("Origem" in t.value.columns for t in app.table)
 
 
+@pytest.mark.component
 def test_pesquisa_sem_o_x_avisa_que_a_base_nao_bastou(ambiente):
     app = entrar(ambiente())
     app.text_input(key="busca_termo").input("vacinação")
@@ -514,6 +554,7 @@ def test_pesquisa_sem_o_x_avisa_que_a_base_nao_bastou(ambiente):
     assert any("Marque a opção" in i.value for i in app.info)
 
 
+@pytest.mark.component
 def test_busca_sem_termo_pede_uma_palavra(ambiente):
     app = entrar(ambiente())
     app.button(key="buscar").click().run()
@@ -521,6 +562,7 @@ def test_busca_sem_termo_pede_uma_palavra(ambiente):
     assert "coleta_atual" not in app.session_state
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("texto", "esperado"),
     [
@@ -534,6 +576,7 @@ def test_mencoes_sao_mascaradas(texto, esperado):
     assert mascarar_mencoes(texto) == esperado
 
 
+@pytest.mark.unit
 def test_cliente_le_contagem_e_exemplos_da_coleta():
     corpo = {
         **COLETA_JSON,
@@ -549,6 +592,7 @@ def test_cliente_le_contagem_e_exemplos_da_coleta():
     assert coleta.exemplos[0].sentimento == "positivo"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "extra",
     [
@@ -564,6 +608,7 @@ def test_resultado_fora_do_contrato_vira_erro(extra):
         api.consultar_coleta(SESSAO_API, "c1")
 
 
+@pytest.mark.component
 def test_coleta_concluida_mostra_indicadores_e_exemplos(ambiente):
     app = entrar(ambiente())
     app.button(key="iniciar_coleta").click().run()
@@ -576,6 +621,7 @@ def test_coleta_concluida_mostra_indicadores_e_exemplos(ambiente):
 # --- Importar e já analisar ------------------------------------------------------
 
 
+@pytest.mark.unit
 def test_importar_ja_inicia_a_analise_do_dataset():
     from src.apresentacao.paginas.administracao import importar_e_analisar
 
@@ -588,6 +634,7 @@ def test_importar_ja_inicia_a_analise_do_dataset():
     assert "A análise começou" in passo
 
 
+@pytest.mark.unit
 def test_importar_sem_analisar_nao_inicia_coleta():
     from src.apresentacao.paginas.administracao import importar_e_analisar
 
@@ -599,6 +646,7 @@ def test_importar_sem_analisar_nao_inicia_coleta():
     assert "escolha o dataset" in passo
 
 
+@pytest.mark.unit
 def test_falha_ao_iniciar_a_analise_mantem_a_importacao():
     from src.apresentacao.paginas.administracao import importar_e_analisar
 
@@ -615,6 +663,7 @@ def test_falha_ao_iniciar_a_analise_mantem_a_importacao():
     assert "Fonte de coleta desconhecida" in passo
 
 
+@pytest.mark.component
 def test_formulario_de_importacao_vem_com_a_analise_marcada(ambiente):
     app = entrar(ambiente())
     assert app.checkbox(key="analisar_ao_importar").value is True

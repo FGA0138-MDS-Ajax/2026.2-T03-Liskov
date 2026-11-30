@@ -179,6 +179,7 @@ def validar_documento_esquema_mongodb(documento: dict[str, Any]) -> None:
 # --- T09: Esquema BSON, Exemplos do Banco, Pipeline e Conexão ----------------
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("nome_arquivo", EXEMPLOS_VALIDOS)
 def test_t09_exemplos_validos_do_banco_seguem_contrato_e_serializam_em_bson(nome_arquivo):
     bruto = json.loads((DIR_EXEMPLOS_BANCO / nome_arquivo).read_text(encoding="utf-8"))
@@ -194,6 +195,7 @@ def test_t09_exemplos_validos_do_banco_seguem_contrato_e_serializam_em_bson(nome
     assert decodificado["modelo"]["nome"] == documento["modelo"]["nome"]
 
 
+@pytest.mark.unit
 def test_t09_todos_os_exemplos_invalidos_do_banco_sao_rejeitados():
     invalidos = json.loads(
         (DIR_EXEMPLOS_BANCO / "analises-invalidas.json").read_text(encoding="utf-8")
@@ -210,6 +212,7 @@ def test_t09_todos_os_exemplos_invalidos_do_banco_sao_rejeitados():
     assert ids_rejeitados == [f"inv_{i:03d}" for i in range(1, 9)]
 
 
+@pytest.mark.integration
 def test_t09_pipeline_gera_bson_compativel_com_leitura_da_fonte_api():
     pipeline = PipelineClassificacao(
         classificador=ClassificadorDeterministicoQA(),
@@ -275,6 +278,7 @@ def test_t09_pipeline_gera_bson_compativel_com_leitura_da_fonte_api():
     assert pagina.itens[1].data_publicacao is None
 
 
+@pytest.mark.integration
 def test_t09_xfetch_pipeline_nao_persiste_autor_id_nem_conversa_id_no_bson(monkeypatch):
     resposta_falsa = Mock(
         status_code=200,
@@ -316,6 +320,7 @@ def test_t09_xfetch_pipeline_nao_persiste_autor_id_nem_conversa_id_no_bson(monke
     }
 
 
+@pytest.mark.unit
 def test_t09_chave_composta_fonte_id_origem_distingue_fontes_e_detecta_duplicata(tmp_path):
     csv_a = tmp_path / "a.csv"
     csv_b = tmp_path / "b.csv"
@@ -336,6 +341,7 @@ def test_t09_chave_composta_fonte_id_origem_distingue_fontes_e_detecta_duplicata
     assert chave_a1 != chave_b1
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("erro_driver", [ConnectionFailure, OperationFailure])
 def test_t09_disconnect_sanitiza_excecoes_do_driver_ao_fechar(erro_driver):
     segredo = "SENHA_SUPER_SECRETA_ATLAS"
@@ -374,6 +380,7 @@ class AdaptadorTestClientRequests:
         )
 
 
+@pytest.mark.integration
 def test_t10_health_contrato_http_cabecalhos_e_esquema_openapi():
     cliente = TestClient(app)
     resposta = cliente.get("/health")
@@ -399,6 +406,7 @@ def test_t10_health_contrato_http_cabecalhos_e_esquema_openapi():
     } <= set(esquema["paths"])
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("metodo", ["post", "put", "delete", "patch"])
 def test_t10_health_rejeita_metodos_http_nao_permitidos_com_405(metodo):
     cliente = TestClient(app)
@@ -406,6 +414,7 @@ def test_t10_health_rejeita_metodos_http_nao_permitidos_com_405(metodo):
     assert resposta.status_code == 405
 
 
+@pytest.mark.integration
 def test_t10_fonte_api_contra_fastapi_real_valida_health_e_consultas_vazias(monkeypatch):
     colecao = Mock()
     colecao.count_documents.return_value = 0
@@ -426,6 +435,7 @@ def test_t10_fonte_api_contra_fastapi_real_valida_health_e_consultas_vazias(monk
     assert resumo.por_sentimento == {"positivo": 0, "negativo": 0, "neutro": 0}
 
 
+@pytest.mark.integration
 def test_t10_administracao_api_contra_fastapi_real_sinaliza_503_e_sessao_invalida(
     monkeypatch,
 ):
@@ -459,6 +469,7 @@ def test_t10_administracao_api_contra_fastapi_real_sinaliza_503_e_sessao_invalid
         admin.consultar_coleta(sessao_admin, "c1")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("status_code", "corpo", "trecho_esperado"),
     [

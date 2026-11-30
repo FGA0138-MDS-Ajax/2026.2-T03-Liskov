@@ -164,6 +164,7 @@ def repositorio(colecao) -> RepositorioAnalises:
 # ---------- testes do repositório canônico com MongoDB real ----------
 
 
+@pytest.mark.integration
 def test_insere_e_le_por_chave_natural_e_object_id(repositorio):
     repositorio.salvar_analises(
         [criar_documento("a1", rotulo_original="5", metadados={"category": "x"})]
@@ -184,6 +185,7 @@ def test_insere_e_le_por_chave_natural_e_object_id(repositorio):
     assert repositorio.buscar_por_id("id-malformado") is None
 
 
+@pytest.mark.integration
 def test_mesmo_id_em_fontes_diferentes_nao_conflita(repositorio):
     resultado = repositorio.salvar_analises(
         [criar_documento("x", fonte="b2w"), criar_documento("x", fonte="olist")]
@@ -192,6 +194,7 @@ def test_mesmo_id_em_fontes_diferentes_nao_conflita(repositorio):
     assert repositorio.buscar_por_id_origem("olist", "x")["fonte"] == "olist"
 
 
+@pytest.mark.integration
 def test_colecao_vazia_retorna_pagina_e_resumo_vazios(repositorio):
     assert repositorio.listar_analises() == {
         "itens": [],
@@ -206,6 +209,7 @@ def test_colecao_vazia_retorna_pagina_e_resumo_vazios(repositorio):
     }
 
 
+@pytest.mark.integration
 def test_listar_analises_filtra_ordena_pagina_e_omite_id(repositorio):
     repositorio.salvar_analises([
         criar_documento("1", "positivo", proc=utc(2026, 11, 1), pub=utc(2026, 10, 1)),
@@ -238,6 +242,7 @@ def test_listar_analises_filtra_ordena_pagina_e_omite_id(repositorio):
     assert all("_id" not in d for d in pagina1["itens"] + pagina2["itens"])
 
 
+@pytest.mark.integration
 def test_resumir_analises_agrega_sentimentos_e_conta_sem_data(repositorio):
     repositorio.salvar_analises([
         criar_documento("1", "positivo", pub=utc(2026, 10, 10)),
@@ -259,6 +264,7 @@ def test_resumir_analises_agrega_sentimentos_e_conta_sem_data(repositorio):
     }
 
 
+@pytest.mark.integration
 def test_documentos_invalidos_no_banco_nao_quebram_resumo_nem_base(colecao, repositorio):
     colecao.insert_many([
         criar_documento("valido", sentimento="positivo"),
@@ -286,6 +292,7 @@ def test_documentos_invalidos_no_banco_nao_quebram_resumo_nem_base(colecao, repo
     assert [r["id_origem"] for r in registros] == ["valido"]
 
 
+@pytest.mark.integration
 def test_conexao_porta_invalida_e_consulta_invalida_falham_com_seguranca(repositorio):
     with pytest.raises(ErroConexaoMongoDB) as erro:
         connect_to_mongodb("mongodb://usuario:senha@127.0.0.1:1", timeout_ms=300)
@@ -315,32 +322,57 @@ def test_conexao_porta_invalida_e_consulta_invalida_falham_com_seguranca(reposit
 # ---------- testes end-to-end API + Administração + MongoDB real ----------
 
 
+@pytest.mark.integration
 def test_api_persiste_analises_e_mantem_dados_em_nova_conexao(
     monkeypatch, uri_mongodb_teste, nome_banco_teste
 ):
     uri_teste = uri_com_banco(uri_mongodb_teste, nome_banco_teste)
     monkeypatch.setenv("MONGODB_URI", uri_teste)
+    contexto = administracao.ContextoAdministracao(
+        autenticador=Autenticador(
+            ConfiguracaoAdmin(
+                usuario="admin_teste_persistencia",
+                hash_senha=gerar_hash_senha("senha_teste_persistencia"),
+                sessao_minutos=30,
+            )
+        )
+    )
+    app.dependency_overrides[administracao.obter_contexto] = lambda: contexto
     app.dependency_overrides[obter_pipeline] = lambda: PipelineFalso()
     try:
         cliente = TestClient(app)
-        resposta_post = cliente.post(
-            "/analises",
+        lote = {
+            "registros": [
+                {
+                    "id_origem": "api_1",
+                    "fonte": "app",
+                    "texto_original": "Atendimento excelente!",
+                    "data_publicacao": "2026-11-01T12:00:00Z",
+                },
+                {
+                    "id_origem": "api_2",
+                    "fonte": "app",
+                    "texto_original": "Entrega muito ruim.",
+                },
+            ]
+        }
+
+        # R14: requisição não autenticada é bloqueada (401) e não persiste nada no MongoDB real.
+        nao_autorizado = cliente.post("/analises", json=lote)
+        assert nao_autorizado.status_code == 401
+        assert cliente.get("/analises").json()["total"] == 0
+
+        login = cliente.post(
+            "/auth/login",
             json={
-                "registros": [
-                    {
-                        "id_origem": "api_1",
-                        "fonte": "app",
-                        "texto_original": "Atendimento excelente!",
-                        "data_publicacao": "2026-11-01T12:00:00Z",
-                    },
-                    {
-                        "id_origem": "api_2",
-                        "fonte": "app",
-                        "texto_original": "Entrega muito ruim.",
-                    },
-                ]
+                "usuario": "admin_teste_persistencia",
+                "senha": "senha_teste_persistencia",
             },
         )
+        assert login.status_code == 200
+        cabecalhos = {"Authorization": f"Bearer {login.json()['token']}"}
+
+        resposta_post = cliente.post("/analises", json=lote, headers=cabecalhos)
         assert resposta_post.status_code == 201
         assert resposta_post.json() == {"recebidos": 2, "inseridos": 2, "duplicados": 0}
 
@@ -370,6 +402,7 @@ def test_api_persiste_analises_e_mantem_dados_em_nova_conexao(
         disconnect_from_mongodb(novo_cliente)
 
 
+@pytest.mark.integration
 def test_administracao_coleta_e_pesquisa_persistem_para_dashboard_apos_recriar_contexto(
     monkeypatch, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -486,6 +519,7 @@ def _login_admin(cliente: TestClient, senha_admin: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {login.json()['token']}"}
 
 
+@pytest.mark.integration
 def test_integracao_cenario_1_dataset_csv_persiste_e_reimportacao_nao_duplica(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -558,6 +592,7 @@ def test_integracao_cenario_1_dataset_csv_persiste_e_reimportacao_nao_duplica(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_2_tweetsentbr_persiste_e_sobrevive_sem_arquivo_local(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -598,6 +633,7 @@ def test_integracao_cenario_2_tweetsentbr_persiste_e_sobrevive_sem_arquivo_local
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_3_aquisicao_xfetch_persiste_em_registros_datasets_e_analises(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -655,6 +691,7 @@ def test_integracao_cenario_3_aquisicao_xfetch_persiste_em_registros_datasets_e_
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_4_cache_pesquisa_hibrida_e_forcar_atualizacao(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -774,6 +811,7 @@ def test_integracao_cenario_4_cache_pesquisa_hibrida_e_forcar_atualizacao(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_5_deduplicacao_e_fallback_id_origem(client, nome_banco_teste):
     col = obter_colecao(client, nome_banco_teste)
     repo = RepositorioAnalises(col)
@@ -807,6 +845,7 @@ def test_integracao_cenario_5_deduplicacao_e_fallback_id_origem(client, nome_ban
     assert len(base) == 3
 
 
+@pytest.mark.integration
 def test_integracao_cenario_6_recuperacao_completa_apos_reinicio(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -883,6 +922,7 @@ def test_integracao_cenario_6_recuperacao_completa_apos_reinicio(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_7_pula_reclassificacao_para_analises_existentes(
     monkeypatch, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -939,6 +979,7 @@ def test_integracao_cenario_7_pula_reclassificacao_para_analises_existentes(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_8_dashboard_com_proveniencia_e_texto_tratado(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -1013,6 +1054,7 @@ def test_integracao_cenario_8_dashboard_com_proveniencia_e_texto_tratado(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_9_falha_xfetch_nao_grava_cache_indevido(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -1062,6 +1104,7 @@ def test_integracao_cenario_9_falha_xfetch_nao_grava_cache_indevido(
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_10_consistencia_compensacao_dataset_e_cache_apos_falha_pipeline(
     monkeypatch, client, tmp_path: Path, uri_mongodb_teste, nome_banco_teste
 ):
@@ -1169,6 +1212,7 @@ def test_integracao_cenario_10_consistencia_compensacao_dataset_e_cache_apos_fal
         administracao.obter_contexto.cache_clear()
 
 
+@pytest.mark.integration
 def test_integracao_cenario_11_deduplicacao_fonte_case_insensitive_e_ids_invalidos(
     client, nome_banco_teste
 ):

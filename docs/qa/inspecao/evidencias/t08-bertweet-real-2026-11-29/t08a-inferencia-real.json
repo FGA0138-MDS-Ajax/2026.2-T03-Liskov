@@ -1,0 +1,94 @@
+{
+  "caso_teste": "T08a",
+  "executado_em_utc": "2026-11-30T02:22:29.707081+00:00",
+  "modelo": "pysentimiento/bertweet-pt-sentiment",
+  "revisao_modelo": "726612815d49447cbfe3f55bbfc2993c1f5fad10",
+  "dispositivo_ativo": "cpu",
+  "tamanho_lote": 32,
+  "tempo_carregamento_segundos": 2.6801,
+  "tempo_inferencia_lote_segundos": 0.0423,
+  "ambiente": {
+    "python": "3.12.10",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "pysentimiento": "0.7.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "validacoes_contrato": {
+    "rotulos_padronizados": true,
+    "probabilidades_em_0_1": true,
+    "soma_probabilidades_1": true,
+    "sentimento_igual_argmax": true,
+    "quantidade_preservada": true
+  },
+  "resultado": "PASS",
+  "amostras": [
+    {
+      "caso": "positivo_simples",
+      "texto": "Adorei o atendimento!",
+      "sentimento": "positivo",
+      "probabilidades": {
+        "positivo": 0.992056,
+        "negativo": 0.002064,
+        "neutro": 0.00588
+      },
+      "soma_probabilidades": 1.0
+    },
+    {
+      "caso": "negativo_simples",
+      "texto": "A entrega atrasou muito.",
+      "sentimento": "negativo",
+      "probabilidades": {
+        "positivo": 0.006135,
+        "negativo": 0.932464,
+        "neutro": 0.061401
+      },
+      "soma_probabilidades": 1.0
+    },
+    {
+      "caso": "neutro_simples",
+      "texto": "O produto chegou hoje.",
+      "sentimento": "neutro",
+      "probabilidades": {
+        "positivo": 0.084577,
+        "negativo": 0.036446,
+        "neutro": 0.878978
+      },
+      "soma_probabilidades": 1.0
+    },
+    {
+      "caso": "negacao",
+      "texto": "Não gostei do serviço, foi péssimo.",
+      "sentimento": "negativo",
+      "probabilidades": {
+        "positivo": 0.003906,
+        "negativo": 0.992126,
+        "neutro": 0.003968
+      },
+      "soma_probabilidades": 1.0
+    },
+    {
+      "caso": "tweet_com_mencao_url_emoji",
+      "texto": "@sentia adorei o resultado! 😊 https://exemplo.com/teste",
+      "sentimento": "positivo",
+      "probabilidades": {
+        "positivo": 0.992774,
+        "negativo": 0.001646,
+        "neutro": 0.005579
+      },
+      "soma_probabilidades": 1.0
+    },
+    {
+      "caso": "misto_neutro",
+      "texto": "O pedido foi entregue na quinta-feira às 14h.",
+      "sentimento": "neutro",
+      "probabilidades": {
+        "positivo": 0.030602,
+        "negativo": 0.017466,
+        "neutro": 0.951932
+      },
+      "soma_probabilidades": 1.0
+    }
+  ]
+}

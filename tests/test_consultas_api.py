@@ -81,6 +81,24 @@ def colecao(monkeypatch, documentos):
         return cursor
 
     def agregar(etapas):
+        grupo = etapas[1]["$group"]["_id"]
+        if isinstance(grupo, dict) and "periodo" in grupo:
+            # Evolução no período (#121): imita o $dateTrunc em UTC do MongoDB.
+            truncar = grupo["periodo"]["$dateTrunc"]
+            contagens = Counter()
+            for d in selecionar(etapas[0]["$match"]):
+                dia = d["data_publicacao"].astimezone(UTC).replace(
+                    hour=0, minute=0, second=0, microsecond=0, tzinfo=None
+                )
+                if truncar["unit"] == "week":
+                    dia -= timedelta(days=dia.weekday())
+                elif truncar["unit"] == "month":
+                    dia = dia.replace(day=1)
+                contagens[(dia, d["sentimento"])] += 1
+            return [
+                {"_id": {"periodo": dia, "sentimento": s}, "n": n}
+                for (dia, s), n in contagens.items()
+            ]
         contagens = Counter(d["sentimento"] for d in selecionar(etapas[0]["$match"]))
         return [{"_id": classe, "total": n} for classe, n in contagens.items()]
 
@@ -97,6 +115,7 @@ def cliente(colecao):
     return TestClient(app)
 
 
+@pytest.mark.integration
 def test_colecao_vazia(cliente, documentos):
     documentos.clear()
     assert cliente.get("/analises").json() == {
@@ -110,6 +129,7 @@ def test_colecao_vazia(cliente, documentos):
     }
 
 
+@pytest.mark.integration
 def test_paginacao_estavel_serializacao_e_desempate(cliente, documentos):
     ids = []
     for pagina in (1, 2, 3, 4):
@@ -132,6 +152,7 @@ def test_paginacao_estavel_serializacao_e_desempate(cliente, documentos):
     assert [d["id_origem"] for d in cliente.get("/analises").json()["itens"][:2]] == esperados
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("parametros,ids,sem_data", [
     ({}, ["0", "1", "2", "3", "4", "5"], 0),
     ({"sentimento": "positivo"}, ["0", "3", "5"], 0),
@@ -160,28 +181,44 @@ def test_filtros_e_resumo_coerentes(cliente, parametros, ids, sem_data):
     assert len(paginada.json()["itens"]) == min(1, max(0, len(ids) - 1))
 
 
-@pytest.mark.parametrize("parametros", [
-    {"inicio": "2026-11-01", "fim": "2026-10-01"}, {"inicio": "2026-02-30"},
-    {"fim": "2026-13-01"}, {"inicio": "2026-1-01"}, {"inicio": "1790812800"},
-    {"fim": "2026-10-31T00:00:00Z"}, {"sentimento": "POS"},
-    {"sentimento": ""}, {"inicio": ""},
-])
-@pytest.mark.parametrize("rota", ["/analises", "/analises/resumo"])
-def test_filtros_invalidos_retorna_422(cliente, rota, parametros, colecao):
-    assert cliente.get(rota, params=parametros).status_code == 422
+@pytest.mark.integration
+def test_filtros_invalidos_retorna_422(cliente, colecao):
+    casos = [
+        {"inicio": "2026-11-01", "fim": "2026-10-01"},
+        {"inicio": "2026-02-30"},
+        {"fim": "2026-13-01"},
+        {"inicio": "2026-1-01"},
+        {"inicio": "1790812800"},
+        {"fim": "2026-10-31T00:00:00Z"},
+        {"sentimento": "POS"},
+        {"sentimento": ""},
+        {"inicio": ""},
+    ]
+    for rota in ("/analises", "/analises/resumo"):
+        for parametros in casos:
+            assert cliente.get(rota, params=parametros).status_code == 422
     colecao.find.assert_not_called()
     colecao.aggregate.assert_not_called()
 
 
-@pytest.mark.parametrize("parametros", [
-    {"pagina": 0}, {"pagina": -1}, {"pagina": "true"}, {"pagina": "1.5"},
-    {"tamanho": 0}, {"tamanho": 101}, {"tamanho": "2.5"},
-    {"pagina": "1.0"}, {"tamanho": "2e1"},
-])
-def test_paginacao_invalida(cliente, parametros):
-    assert cliente.get("/analises", params=parametros).status_code == 422
+@pytest.mark.integration
+def test_paginacao_invalida(cliente):
+    casos = [
+        {"pagina": 0},
+        {"pagina": -1},
+        {"pagina": "true"},
+        {"pagina": "1.5"},
+        {"tamanho": 0},
+        {"tamanho": 101},
+        {"tamanho": "2.5"},
+        {"pagina": "1.0"},
+        {"tamanho": "2e1"},
+    ]
+    for parametros in casos:
+        assert cliente.get("/analises", params=parametros).status_code == 422
 
 
+@pytest.mark.integration
 def test_datas_mongodb_em_utc_e_offset_normalizado(cliente, documentos):
     documentos[0]["data_publicacao"] = datetime(2026, 10, 1, 3, tzinfo=timezone(timedelta(hours=3)))
     resposta = cliente.get("/analises").json()
@@ -193,6 +230,7 @@ def test_datas_mongodb_em_utc_e_offset_normalizado(cliente, documentos):
     assert doc["data_publicacao"] == "2026-10-01T00:00:00Z"
 
 
+@pytest.mark.integration
 def test_respostas_aceitas_pelo_cliente_fonte_api(cliente):
     fonte = FonteApi("http://testserver", sessao=cliente)
     filtros = FiltrosAnalises(inicio=date(2026, 10, 1), fim=date(2026, 10, 31))
@@ -203,6 +241,7 @@ def test_respostas_aceitas_pelo_cliente_fonte_api(cliente):
     assert resumo.sem_data_publicacao == 2
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("rota,operacao", [
     ("/analises", "find"), ("/analises", "count_documents"),
     ("/analises/resumo", "aggregate"), ("/analises/resumo?inicio=2026-10-01", "count_documents"),
@@ -214,6 +253,7 @@ def test_falha_de_consulta_sanitizada(cliente, colecao, rota, operacao):
     assert resposta.json() == {"detail": "Banco de dados indisponível."}
 
 
+@pytest.mark.integration
 def test_falha_na_iteracao_do_cursor_e_sanitizada(cliente, colecao):
     cursor = MagicMock()
     cursor.sort.return_value = cursor
@@ -227,6 +267,7 @@ def test_falha_na_iteracao_do_cursor_e_sanitizada(cliente, colecao):
     assert resposta.json() == {"detail": "Banco de dados indisponível."}
 
 
+@pytest.mark.unit
 def test_repositorio_envia_filtros_paginacao_e_agregacao_ao_banco():
     banco = MagicMock()
     banco.count_documents.return_value = 3
@@ -250,3 +291,44 @@ def test_repositorio_envia_filtros_paginacao_e_agregacao_ao_banco():
     banco.count_documents.assert_called_with({"data_publicacao": None, "sentimento": "positivo"})
     assert resumo == {"total": 2, "por_sentimento": {"positivo": 2, "negativo": 0, "neutro": 0},
                       "sem_data_publicacao": 3}
+
+
+@pytest.mark.component
+@pytest.mark.integration
+def test_painel_completo_consome_a_api_real_sem_mock(cliente, monkeypatch):
+    """Teste de fumaça da #27: o painel (AppTest) lê indicadores e lista da API FastAPI.
+
+    Só a coleção do MongoDB é simulada; rotas, validação e serialização são as reais.
+    """
+    from tests.test_painel_ui import avisos, executar_app
+
+    from src.apresentacao.componentes import MENSAGEM_DADOS_DE_EXEMPLO
+    from src.apresentacao.secoes import listagem
+
+    def via_testclient(self, url, params=None, timeout=None):
+        return cliente.get(url.removeprefix("http://localhost:8000"), params=params)
+
+    monkeypatch.setattr("requests.Session.get", via_testclient)
+    monkeypatch.setattr(listagem, "TAMANHO_PAGINA", 4)
+    app = executar_app(monkeypatch, fonte="api")
+
+    assert not app.exception and not app.error
+    assert MENSAGEM_DADOS_DE_EXEMPLO not in avisos(app)
+    assert app.metric[0].value == "6"
+    assert len(app.get("vega_lite_chart")) == 4  # rosca, evolução, resumo e termos (#121)
+    assert [int(q) for q in app.table[0].value["Quantidade"]] == [3, 1, 2]
+    resumo_textual = [m.value for m in app.markdown if m.value.startswith("Total de")]
+    assert len(resumo_textual) == 1
+    assert "Total de 6 análises" in resumo_textual[0]
+    assert "Positivo 3 (50%), Neutro 1 (17%), Negativo 2 (33%)" in resumo_textual[0]
+    tabela = app.dataframe[0].value
+    assert len(tabela) == 4
+    assert set(tabela["Fonte"]) == {"teste"}
+    assert "Página 1 de 2" in app.caption[-1].value
+
+    app.button(key="listagem_proxima").click().run()
+    assert not app.exception and not app.error
+    assert len(app.dataframe[0].value) == 2
+    assert "Página 2 de 2" in app.caption[-1].value
+    # Registros sem data de publicação chegam como "Sem data", nunca com data inventada.
+    assert set(app.dataframe[0].value["Publicado em (UTC)"]) == {"Sem data", "30/09/2026"}

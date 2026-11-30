@@ -21,7 +21,6 @@ from typing import Any, Callable
 import pytest
 
 from src.processamento.aquisicao import (
-    CAMINHO_PADRAO_TWEETSENTBR,
     RelatorioImportacao,
     carregar_tweetsentbr,
     converter_rotulo_para_sentia,
@@ -46,6 +45,7 @@ def _extrair_identificador(registro: dict[str, Any]) -> Any:
     return None
 
 
+@pytest.mark.unit
 def test_aquisicao_leitura_fonte_inicial_sucesso(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -74,6 +74,7 @@ def test_aquisicao_leitura_fonte_inicial_sucesso(
         )
 
 
+@pytest.mark.unit
 def test_aquisicao_preservacao_textos_e_metadados(
     arquivo_csv_valido: Path,
     registros_esperados_valido: list[dict[str, Any]],
@@ -119,6 +120,7 @@ def test_aquisicao_preservacao_textos_e_metadados(
             )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "caminho_inexistente",
     [
@@ -149,6 +151,7 @@ def test_aquisicao_fonte_ou_arquivo_inexistente(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_fonte_indisponivel_diretorio_no_lugar_de_arquivo(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -165,6 +168,7 @@ def test_aquisicao_fonte_indisponivel_diretorio_no_lugar_de_arquivo(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_fonte_indisponivel_erro_permissao_leitura(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -191,6 +195,7 @@ def test_aquisicao_fonte_indisponivel_erro_permissao_leitura(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "tipo_entrada_vazia",
     [
@@ -222,6 +227,7 @@ def test_aquisicao_entrada_sem_registros_validos(
     )
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "origem_invalida,excecoes_esperadas",
     [
@@ -249,6 +255,7 @@ def test_aquisicao_tratamento_erros_previsiveis_parametros_invalidos(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_tratamento_erros_previsiveis_esquema_incompativel(
     arquivo_csv_invalido: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -262,19 +269,40 @@ def test_aquisicao_tratamento_erros_previsiveis_esquema_incompativel(
     )
 
 
+@pytest.mark.unit
 def test_aquisicao_caminho_padrao_independente_do_diretorio_atual(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    adquirir_dados: Callable[..., list[dict[str, Any]]],
+    arquivo_csv_valido: Path,
 ) -> None:
-    """Verifica que o carregamento padrão do TweetSentBR funciona fora da raiz do projeto."""
-    monkeypatch.chdir(tmp_path)
+    """Verifica a resolução do corpus padrão sem depender do CSV real versionado."""
+    import src.processamento.aquisicao.tweetsentbr as modulo_tweetsentbr
+
+    raiz_projeto = tmp_path / "projeto"
+    caminho_corpus = raiz_projeto / "Datasets" / "tweetsent.csv"
+    caminho_corpus.parent.mkdir(parents=True)
+    caminho_corpus.write_bytes(arquivo_csv_valido.read_bytes())
+
+    diretorio_execucao = tmp_path / "outro_diretorio"
+    diretorio_execucao.mkdir()
+    monkeypatch.chdir(diretorio_execucao)
+
+    monkeypatch.setattr(
+        modulo_tweetsentbr,
+        "DIRETORIO_RAIZ_PROJETO",
+        raiz_projeto,
+    )
+    monkeypatch.setattr(
+        modulo_tweetsentbr,
+        "CAMINHO_PADRAO_TWEETSENTBR",
+        caminho_corpus,
+    )
 
     caminho_resolvido = resolver_caminho_tweetsentbr()
-    assert caminho_resolvido == CAMINHO_PADRAO_TWEETSENTBR.resolve()
+    assert caminho_resolvido == caminho_corpus.resolve()
     assert caminho_resolvido.is_file()
 
-    amostra_padrao = adquirir_dados(limite=5)
+    amostra_padrao = carregar_tweetsentbr(limite=5)
     assert len(amostra_padrao) == 5
     for registro in amostra_padrao:
         assert registro["fonte"] == "TweetSentBR"
@@ -292,6 +320,7 @@ def test_aquisicao_caminho_padrao_independente_do_diretorio_atual(
     assert amostra_relativa_canonica == amostra_relativa_minuscula
 
 
+@pytest.mark.unit
 def test_aquisicao_processamento_iterativo_e_limite(
     arquivo_csv_valido: Path,
 ) -> None:
@@ -311,6 +340,7 @@ def test_aquisicao_processamento_iterativo_e_limite(
     assert len(completo) == 5
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "limite_invalido,excecao_esperada",
     [
@@ -330,6 +360,7 @@ def test_aquisicao_rejeita_limite_invalido(
         carregar_tweetsentbr(arquivo_csv_valido, limite=limite_invalido)
 
 
+@pytest.mark.unit
 def test_aquisicao_rejeita_tipo_caminho_invalido(
     adquirir_dados: Callable[..., list[dict[str, Any]]],
 ) -> None:
@@ -338,6 +369,7 @@ def test_aquisicao_rejeita_tipo_caminho_invalido(
         adquirir_dados(12345)
 
 
+@pytest.mark.unit
 def test_aquisicao_rejeita_diretorio_relativo_a_raiz(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -348,6 +380,7 @@ def test_aquisicao_rejeita_diretorio_relativo_a_raiz(
         resolver_caminho_tweetsentbr("Datasets")
 
 
+@pytest.mark.unit
 def test_aquisicao_preserva_acentuacao_emojis_estabilidade_id_e_rotulos(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -382,6 +415,7 @@ def test_aquisicao_preserva_acentuacao_emojis_estabilidade_id_e_rotulos(
         assert "sentimento" not in registro
 
 
+@pytest.mark.unit
 def test_aquisicao_erro_encoding_invalido(
     tmp_path: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],
@@ -397,6 +431,7 @@ def test_aquisicao_erro_encoding_invalido(
         adquirir_dados(arquivo_latin1)
 
 
+@pytest.mark.unit
 def test_aquisicao_amostra_sintetica_bpsad(
     arquivo_bpsad_sample: Path,
     adquirir_dados: Callable[..., list[dict[str, Any]]],

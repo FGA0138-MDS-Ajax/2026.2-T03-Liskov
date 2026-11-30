@@ -1,152 +1,128 @@
-# TweetSentBR — Corpus Inicial de Aquisição e Auditoria Técnica (Issues #1 e #3)
+# TweetSentBR — origem, uso e obtenção local
 
-## 1. Descrição e Papel no SentIA
+**Projeto:** SentIA — Análise de Sentimentos em Português  
+**Referências:** Issues [#1](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/1), [#3](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/3) e [#110](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/110)
 
-O **TweetSentBR** (Brum & Volpe Nunes, LREC 2018) é utilizado pelo SentIA como **fonte inicial para o módulo de aquisição automatizada de textos em português brasileiro (RF02 / US02 — Issue #1)**.
+## 1. O que é o TweetSentBR
 
-> [!IMPORTANT]
-> **Escopo de uso autorizado (Aquisição vs. Avaliação de ML):**
-> - **Uso autorizado (Issue #1 — RF02/US02):** Carregamento automatizado de textos na camada de aquisição (`adquirir_dados` / `carregar_tweetsentbr`) e validação do pipeline de ingestão.
-> - **Restrição para avaliação de ML (Issue #3 / Issue #17):** O arquivo `Datasets/tweetsent.csv` **não deve ser utilizado integralmente como dataset independente de avaliação** do modelo `pysentimiento/bertweet-pt-sentiment`, pois esse checkpoint foi ajustado (*fine-tuned*) sobre o próprio TweetSentBR e o arquivo local não contém a coluna de partição oficial (`split: train/test`) nem os IDs originais dos tweets para isolar o conjunto de teste, o que causaria vazamento de dados (*data leakage*).
+O **TweetSentBR** é um corpus de tweets em português brasileiro criado por Brum e Nunes (2018). As mensagens foram anotadas por múltiplos avaliadores em três classes:
 
----
+- **Positivo:** manifestação de reação ou avaliação positiva sobre o assunto principal.
+- **Negativo:** manifestação de reação ou avaliação negativa sobre o assunto principal.
+- **Neutro:** texto que não se enquadra nas classes positiva ou negativa, por exemplo, publicação objetiva, fora do assunto, irrelevante ou sem posicionamento claro.
 
-## 2. Localização e Resolução de Caminho
+A definição de neutro é uma característica importante do corpus: não representa uma nota mediana de produto, mas uma categoria de anotação de sentimento em publicações. A descrição e as instruções originais estão no [repositório oficial do TweetSentBR](https://github.com/brasileiras-pln/tweetSentBR) e no artigo [*Building a Sentiment Corpus of Tweets in Brazilian Portuguese* (LREC 2018)](http://www.lrec-conf.org/proceedings/lrec2018/summaries/389.html).
 
-O arquivo está armazenado na raiz do repositório em:
+## 2. Arquivos disponibilizados pela fonte oficial
+
+O repositório oficial não distribui livremente o texto completo das publicações. Ele disponibiliza identificadores de tweets e informações de anotação; a obtenção do texto depende de acesso autorizado à plataforma de origem e das regras aplicáveis aos dados.
+
+O arquivo `get_ttsbr.py` presente atualmente no repositório oficial é um **placeholder**, não um procedimento de download funcional: o próprio código informa que está em atualização. Portanto, não se deve documentar esse script como se ele baixasse o corpus. Consulte o repositório oficial e seus mantenedores para confirmar os meios atualmente suportados de obtenção e as condições de uso.
+
+**Importante:** os identificadores e rótulos públicos não equivalem ao CSV hidratado com o texto das mensagens. O SentIA precisa de um CSV local que contenha o texto para executar sua etapa de aquisição/classificação. Não tente contornar restrições de acesso ou de uso da plataforma.
+
+## 3. Formato esperado pelo SentIA
+
+O adaptador do SentIA lê o corpus em CSV. O formato mínimo aceito para esse uso é:
+
+| Coluna | Obrigatória | Significado |
+|---|---:|---|
+| `texto` | Sim | Texto da publicação obtido por meio autorizado. |
+| `rotulo` | Sim | Rótulo de referência: `positivo`, `negativo` ou `neutro`. |
+| `fonte` | Sim | Identificação da origem, por exemplo `TweetSentBR`. |
+| `id_origem` | Não | Identificador original, quando puder ser mantido de forma permitida. |
+| `data_publicacao` | Não | Data original, quando disponível e validada. |
+
+Exemplo apenas estrutural, com conteúdo fictício:
+
+```csv
+id_origem,texto,rotulo,fonte
+id-exemplo-001,"Texto fictício para demonstrar o formato.",neutro,TweetSentBR
+id-exemplo-002,"Outro texto fictício para demonstrar o formato.",positivo,TweetSentBR
+```
+
+O importador converte os rótulos para `POS`, `NEG` e `NEU`, preserva o texto original e gera um identificador determinístico quando a origem não fornece um ID utilizável. A data de publicação é opcional.
+
+## 4. Onde manter o arquivo no ambiente local
+
+Quando houver uma cópia local obtida de forma autorizada, salve-a no caminho esperado pelo adaptador:
 
 ```text
 Datasets/
 └── tweetsent.csv
 ```
 
-- **Convenção oficial (case-sensitive no Linux):** `Datasets/tweetsent.csv` (com `D` maiúsculo).
-- O módulo [`src/processamento/aquisicao/tweetsentbr.py`](../src/processamento/aquisicao/tweetsentbr.py) resolve `CAMINHO_PADRAO_TWEETSENTBR` em relação à raiz do projeto (`Path(__file__).resolve().parents[3]`), funcionando independentemente do diretório de trabalho atual (`cwd`). Por compatibilidade, `resolver_caminho_tweetsentbr()` também resolve referências relativas em minúsculas (`datasets/tweetsent.csv`).
+Esse arquivo deve permanecer **local e fora do Git**. A regra `Datasets/tweetsent.csv` deve constar no `.gitignore`; não basta ignorar o arquivo se ele já estiver versionado — nesse caso, também é necessário removê-lo do índice do Git, preservando a cópia local do desenvolvedor.
 
----
+Não envie textos hidratados em commits, Pull Requests, issues, capturas de tela ou logs públicos. Use apenas fixtures sintéticas nos testes automatizados e nos exemplos documentais. A distribuição de IDs e rótulos pela fonte original não deve ser interpretada como autorização para republicar os textos das mensagens.
 
-## 3. Como Executar a Aquisição e a Importação
+## 5. Carregamento no SentIA
 
-### 3.1. Preparação do Ambiente
-
-```bash
-uv sync --locked
-source .venv/bin/activate
-```
-
-### 3.2. Aquisição Automatizada do Corpus Inicial (Issue #1 — RF02/US02)
+O caminho padrão é resolvido a partir da raiz do repositório, independentemente do diretório atual do terminal. Com o arquivo local presente, o corpus pode ser carregado assim:
 
 ```python
-from src.processamento.aquisicao import (
-    adquirir_dados,
-    carregar_tweetsentbr,
-    iterar_tweetsentbr,
-    converter_rotulo_para_sentia,
-)
+from src.processamento.aquisicao import carregar_tweetsentbr
 
-# Carregamento completo usando o caminho padrão relativo à raiz do projeto
-registros = adquirir_dados()
+# Carrega somente os primeiros cinco registros válidos.
+registros = carregar_tweetsentbr(limite=5)
 
-# Ou carregamento com limite em modo streaming (sem ler o arquivo inteiro)
-primeiros_10 = carregar_tweetsentbr(limite=10)
-for reg in iterar_tweetsentbr(limite=5):
-    rotulo_sentia = converter_rotulo_para_sentia(reg["rotulo_padronizado"])
-    print(reg["id_origem"], reg["rotulo_padronizado"], "->", rotulo_sentia)
+for registro in registros:
+    print(
+        registro["id_origem"],
+        registro["rotulo_padronizado"],
+        registro["texto_original"],
+    )
 ```
 
-### 3.3. Importação Genérica de Arquivos CSV (Issue #2 — RF01/US01)
+Também é possível informar um caminho explícito:
 
 ```python
-from src.processamento.aquisicao import importar_dataset_csv, RelatorioImportacao
+from src.processamento.aquisicao import carregar_tweetsentbr
 
-relatorio = RelatorioImportacao()
-registros = importar_dataset_csv(
+registros = carregar_tweetsentbr(
     "Datasets/tweetsent.csv",
-    modo_estrito=True,
-    relatorio=relatorio,
+    limite=5,
 )
-print(f"Lidos: {relatorio.total_lidos} | Importados: {relatorio.total_importados}")
 ```
 
----
+Caso o arquivo não exista localmente, o carregamento deve retornar um erro de arquivo ausente. Isso é esperado em um clone limpo do repositório e não deve ser “resolvido” adicionando novamente o corpus hidratado ao Git.
 
-## 4. Auditoria Programática Reproduzível (`Datasets/tweetsent.csv`)
+## 6. Auditoria local
 
-Para reproduzir integralmente os números abaixo a qualquer momento, execute:
+Para verificar integridade, esquema, distribuição de classes e duplicatas da cópia local, execute na raiz do projeto:
 
-```bash
-python scripts/auditar_datasets.py Datasets/tweetsent.csv
+```powershell
+uv run python scripts/auditar_datasets.py Datasets/tweetsent.csv
 ```
 
-### 4.1. Métricas Gerais e Integridade Estrutural
+O relatório registra, entre outros itens, o hash SHA-256, tamanho, codificação, colunas, quantidade de registros importados/descartados, distribuição dos rótulos e grupos de textos duplicados ou conflitantes. O relatório pode conter caminhos locais; revise-o antes de compartilhar e não publique conteúdo textual de tweets.
 
-| Propriedade Auditada | Valor Verificado |
-|---|---|
-| **Caminho canônico** | `Datasets/tweetsent.csv` |
-| **Tamanho do arquivo** | `861.743` bytes |
-| **Hash SHA-256** | `8b7be5d0a6bb982c99bf0613ac71f9f8eed49849586a5019b2db2094a6136060` |
-| **Codificação detectada** | `UTF-8-SIG` (UTF-8 com BOM) |
-| **Colunas presentes** | `texto`, `rotulo`, `fonte` |
-| **Coluna de ID original do tweet** | Ausente (`id_origem` determinístico gerado pelo SentIA) |
-| **Coluna de data de publicação** | Ausente (`data_publicacao = None` nos 8.530 registros) |
-| **Coluna de partição (`split`)** | Ausente (sem separação entre treino e teste) |
-| **Total de registros lidos** | `8.530` |
-| **Total de registros importados** | `8.530` (modo estrito e modo tolerante) |
-| **Total de registros descartados** | `0` (zero textos vazios ou campos nulos em `texto`, `rotulo`, `fonte`) |
+### 6.1. Registro histórico da cópia legada utilizada pelo SentIA
 
-### 4.2. Distribuição por Classe
+A cópia hidratada que esteve anteriormente no repositório continha **8.530 registros** (3.953 positivos, 2.403 negativos e 2.174 neutros), em CSV com colunas `texto`, `rotulo` e `fonte`. Essa contagem descreve aquela cópia histórica específica; não é uma afirmação de que a fonte oficial disponibilize atualmente 8.530 textos nem uma garantia de que a mesma quantidade possa ser recuperada hoje.
 
-| Rótulo Original (`rotulo_original`) | Rótulo de Aquisição (`rotulo_padronizado`) | Rótulo de Fronteira SentIA | Quantidade | Proporção (%) |
-|---|---|---|---:|---:|
-| `positivo` | `POS` | `positivo` | 3.953 | 46,34% |
-| `negativo` | `NEG` | `negativo` | 2.403 | 28,17% |
-| `neutro` | `NEU` | `neutro` | 2.174 | 25,49% |
-| **Total** | — | — | **8.530** | **100,00%** |
+A auditoria histórica também encontrou duplicatas e grupos com rótulos conflitantes. Por esse motivo, a distribuição deve ser revalidada sobre qualquer cópia local que venha a ser obtida; não se deve presumir que os números históricos se aplicam a uma nova recuperação.
 
----
+## 7. Papel no treinamento e na avaliação do modelo
 
-## 5. Análise de Duplicatas e Rótulos Conflitantes
+O TweetSentBR é uma fonte de aquisição e um corpus de referência relevante para o domínio de tweets em português brasileiro. Entretanto, o checkpoint utilizado pelo SentIA, `pysentimiento/bertweet-pt-sentiment`, foi ajustado com dados TweetSentBR. Portanto, uma avaliação feita com a mesma coleção, sem isolar uma partição independente e verificar a ausência de sobreposição, pode sofrer **vazamento de dados** e superestimar o desempenho.
 
-Conforme diretriz de governança de dados, **nenhum registro foi removido silenciosamente do arquivo original**. A auditoria identificou:
+A cópia hidratada anteriormente utilizada pelo projeto não preservava os IDs originais nem a partição oficial, logo não deve ser apresentada como conjunto independente de teste do checkpoint. Para avaliação de generalização, utilizar uma base externa e independente, com rótulos de referência documentados, ou comprovar a separação de exemplos antes de medir acurácia e métricas por classe.
 
-| Critério de Duplicidade | Textos Únicos | Grupos Duplicados | Registros Envolvidos | Ocorrências Excedentes | Grupos com Rótulos Conflitantes |
-|---|---:|---:|---:|---:|---:|
-| **Exata (`texto_original` idêntico)** | 8.495 | 21 | 56 | 35 | **5** (12 registros) |
-| **Normalizada (`lowercase` + espaços colapsados)** | 8.481 | 30 | 79 | 49 | **12** (28 registros) |
+## 8. Testes automatizados
 
-### 5.1. Identificação Estável dos Grupos com Rótulos Conflitantes
+Os testes da aquisição e da auditoria devem usar os arquivos sintéticos de `tests/fixtures/` ou arquivos temporários gerados no próprio teste. A suíte automatizada não deve depender da presença de `Datasets/tweetsent.csv` nem de acesso à API do Twitter/X.
 
-Para preservar a privacidade e evitar redistribuição desnecessária de textos de usuários em relatórios técnicos, cada grupo conflitante é identificado pelo hash SHA-256 curto do texto normalizado e pelos identificadores determinísticos (`id_origem`) gerados pelo importador:
+Exemplos de execução:
 
-| # | Hash do Texto (Normalizado) | Rótulos em Conflito | Posições e `id_origem` dos Registros Afetados | Conflito Exato? |
-|---:|---|---|---|---|
-| 1 | `f68ef1252708` | `NEU`, `POS` | `#263` (`TweetSentBR_000263_813e105164b8`=`POS`), `#5458` (`TweetSentBR_005458_88a1ba17e33a`=`NEU`) | Sim (`84c24db0865a`) |
-| 2 | `60d06b7f6d8d` | `NEU`, `POS` | `#319` (`TweetSentBR_000319_dfb97982cce8`=`POS`), `#5657` (`TweetSentBR_005657_a799546e034b`=`NEU`) | Sim (`c9aadba8b240`) |
-| 3 | `1c2bce9529aa` | `NEU`, `POS` | `#383` (`TweetSentBR_000383_257c2542a497`=`POS`), `#1572` (`TweetSentBR_001572_6c5ed2b05072`=`NEU`), `#4481` (`TweetSentBR_004481_5d9346fa4a0a`=`NEU`), `#6466` (`TweetSentBR_006466_6bd8dd67a8e9`=`NEU`) | Sim (`250b9a768586`) |
-| 4 | `784552008df5` | `NEG`, `NEU`, `POS` | `#423` (`TweetSentBR_000423_2b10d3c2f0a8`=`POS`), `#6163` (`TweetSentBR_006163_e9ea07fc2378`=`NEG`), `#8454` (`TweetSentBR_008454_061c960bcb2a`=`NEU`) | Sim (`4961964ad72d` entre `#423` e `#8454`) |
-| 5 | `fe3363d661c9` | `NEU`, `POS` | `#920` (`TweetSentBR_000920_2169c3f1ff0a`=`NEU`), `#3554` (`TweetSentBR_003554_7d96fd00538d`=`NEU`), `#5099` (`TweetSentBR_005099_19481fbc62f9`=`POS`) | Não (diferença de caixa/espaço) |
-| 6 | `13097b3a2190` | `NEU`, `POS` | `#1233` (`TweetSentBR_001233_3b69cc2497ba`=`POS`), `#5643` (`TweetSentBR_005643_8a3ceb1db75e`=`NEU`) | Não (diferença de caixa/espaço) |
-| 7 | `87db703e4095` | `NEU`, `POS` | `#1242` (`TweetSentBR_001242_43536159b082`=`POS`), `#6605` (`TweetSentBR_006605_a205518b5c16`=`NEU`) | Não (diferença de caixa/espaço) |
-| 8 | `406f5c171d3c` | `NEU`, `POS` | `#1401` (`TweetSentBR_001401_f1f6033767d3`=`POS`), `#6216` (`TweetSentBR_006216_a482e9f2675e`=`NEU`) | Não (diferença de caixa/espaço) |
-| 9 | `a9a8e39b180f` | `NEU`, `POS` | `#1459` (`TweetSentBR_001459_cc8b9ba3c04b`=`POS`), `#7218` (`TweetSentBR_007218_6a0207723ebe`=`NEU`) | Não (diferença de caixa/espaço) |
-| 10 | `13a5643f5127` | `NEG`, `NEU` | `#2206` (`TweetSentBR_002206_ff3d72f61fd4`=`NEG`), `#5234` (`TweetSentBR_005234_73a933a2997a`=`NEU`) | Não (diferença de caixa/espaço) |
-| 11 | `1b68593f0cfa` | `NEU`, `POS` | `#2711` (`TweetSentBR_002711_3584235871ee`=`POS`), `#3623` (`TweetSentBR_003623_e3abe506a8cb`=`NEU`), `#4068` (`TweetSentBR_004068_d093cf6e4bd4`=`NEU`), `#5441` (`TweetSentBR_005441_9e5d8848aa44`=`POS`) | Não (diferença de caixa/espaço) |
-| 12 | `e983a73450ca` | `NEU`, `POS` | `#4294` (`TweetSentBR_004294_8a6ec7f769d6`=`NEU`), `#6060` (`TweetSentBR_006060_a1d8dfdb6663`=`POS`) | Sim (`16fb93e13183`) |
+```powershell
+uv run pytest tests/test_aquisicao.py tests/test_auditoria_datasets.py -v
+```
 
-### 5.2. Política Sugerida de Curadoria (Pendente de Aceite da PO)
+Assim, a CI pode validar parsing, normalização dos rótulos, preservação de texto, caminhos, erros, auditoria e duplicatas sem redistribuir o corpus original ou exigir credenciais externas.
 
-1. **Na camada de Aquisição (Issue #1):** Preservar os `8.530` registros originais para fidelidade ao arquivo de entrada, permitindo auditoria transparente.
-2. **Em Treinamento/Avaliação (Issue #17):**
-   - Desduplicar registros unânimes mantendo apenas a primeira ocorrência (`30` duplicatas exatas unânimes).
-   - Excluir ou submeter a voto majoritário os `12` grupos com rótulos conflitantes, pois textos idênticos com classes contraditórias introduzem ruído irredutível no cálculo de Acurácia e Macro-F1.
+## 9. Referência bibliográfica
 
----
+BRUM, Henrico; NUNES, Maria das Graças Volpe. **Building a Sentiment Corpus of Tweets in Brazilian Portuguese**. In: *Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018)*. Miyazaki, Japão, 2018. Disponível em: [LREC Proceedings](http://www.lrec-conf.org/proceedings/lrec2018/summaries/389.html). Acesso em: 29 nov. 2026.
 
-## 6. Procedência, Licença e Privacidade (Pendência de Governança para a PO)
-
-1. **Publicação original:** Brum, Henrico B.; Volpe Nunes, Maria das Graças. *"Building a Sentiment Corpus of Tweets in Brazilian Portuguese"*, Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018). Repositórios de referência: `HBrum/tweetsentbr` (Bitbucket) e `brasileiras-pln/tweetSentBR` (GitHub).
-2. **Condições de distribuição da fonte:** Em conformidade com a política de desenvolvedores do Twitter/X (*Developer Agreement and Policy*), a distribuição oficial do TweetSentBR disponibiliza apenas os **identificadores numéricos dos tweets (`tweet_id`) e os respectivos rótulos**, exigindo hidratação local via script autorizado (`get_ttsbr.py`).
-3. **Situação do arquivo `Datasets/tweetsent.csv` no repositório:** O arquivo adicionado no PR #40 contém `8.530` textos já hidratados (com `@menções` de usuários) e sem os `tweet_id` originais.
-4. **Recomendação técnica e decisão pendente da PO:**
-   - **Não versionar novas cópias públicas** de textos hidratados do Twitter/X.
-   - Submeter à decisão da Product Owner e da coordenação da disciplina se o arquivo `Datasets/tweetsent.csv` deve ser removido do versionamento Git público em um PR dedicado (mantendo-o apenas localmente em `Datasets/tweetsent.csv` listado no `.gitignore` e mantendo no Git uma fixture sintética/anonimizada para a CI).
+Repositório de dados e instruções originais: [brasileiras-pln/tweetSentBR](https://github.com/brasileiras-pln/tweetSentBR). A disponibilidade do identificador e do rótulo não implica autorização para redistribuir o texto hidratado dos tweets.

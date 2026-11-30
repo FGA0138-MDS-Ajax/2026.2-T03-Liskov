@@ -33,9 +33,9 @@ CAMPOS_OBRIGATORIOS_CONTRATO = {
 # ============================================================================
 
 
-@pytest.mark.parametrize(
-    "entrada, esperado",
-    [
+@pytest.mark.unit
+def test_normalizar_rotulo():
+    casos = [
         ("1", "NEG"),
         ("2", "NEG"),
         ("3", "NEU"),
@@ -59,15 +59,14 @@ CAMPOS_OBRIGATORIOS_CONTRATO = {
         ("NEU", "NEU"),
         ("POS", "POS"),
         ("  Positivo  ", "POS"),
-    ],
-)
-def test_normalizar_rotulo(entrada, esperado):
-    assert normalizar_rotulo(entrada) == esperado
+    ]
+    for entrada, esperado in casos:
+        assert normalizar_rotulo(entrada) == esperado
 
 
-@pytest.mark.parametrize(
-    "entrada, esperado",
-    [
+@pytest.mark.unit
+def test_converter_rotulo_para_sentia_fronteira():
+    casos = [
         ("POS", "positivo"),
         ("NEG", "negativo"),
         ("NEU", "neutro"),
@@ -80,25 +79,27 @@ def test_normalizar_rotulo(entrada, esperado):
         (None, None),
         ("", None),
         ("   ", None),
-    ],
-)
-def test_converter_rotulo_para_sentia_fronteira(entrada, esperado):
-    assert converter_rotulo_para_sentia(entrada) == esperado
+    ]
+    for entrada, esperado in casos:
+        assert converter_rotulo_para_sentia(entrada) == esperado
     assert set(MAPA_ROTULO_SENTIA.keys()) == set(ROTULOS_PADRONIZADOS)
 
 
-@pytest.mark.parametrize("entrada_invalida", ["excelente", "", "   ", None, True, False])
-def test_rotulo_invalido(entrada_invalida):
-    with pytest.raises(ValueError, match="Rótulo inválido"):
-        normalizar_rotulo(entrada_invalida)
+@pytest.mark.unit
+def test_rotulo_invalido():
+    for entrada_invalida in ("excelente", "", "   ", None, True, False):
+        with pytest.raises(ValueError, match="Rótulo inválido"):
+            normalizar_rotulo(entrada_invalida)
 
 
-@pytest.mark.parametrize("nota_invalida", ["5.5", "0.5", "0", "-1", "NaN", "Infinity"])
-def test_nota_fora_do_intervalo(nota_invalida):
-    with pytest.raises(ValueError):
-        normalizar_rotulo(nota_invalida)
+@pytest.mark.unit
+def test_nota_fora_do_intervalo():
+    for nota_invalida in ("5.5", "0.5", "0", "-1", "NaN", "Infinity"):
+        with pytest.raises(ValueError):
+            normalizar_rotulo(nota_invalida)
 
 
+@pytest.mark.unit
 def test_importar_csv_valido(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -138,6 +139,7 @@ def test_importar_csv_valido(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_importar_bpsad_valido(tmp_path: Path):
     arquivo = tmp_path / "bpsad.csv"
     arquivo.write_text(
@@ -165,6 +167,7 @@ def test_importar_bpsad_valido(tmp_path: Path):
     assert all("sentimento" not in r for r in registros)
 
 
+@pytest.mark.unit
 def test_iterar_bpsad_direto_com_id_data_e_metadados(tmp_path: Path):
     arquivo = tmp_path / "bpsad_completo.csv"
     arquivo.write_text(
@@ -191,6 +194,7 @@ def test_iterar_bpsad_direto_com_id_data_e_metadados(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_importar_csv_sem_coluna_rotulo(tmp_path: Path):
     arquivo = tmp_path / "sem_rotulo.csv"
     arquivo.write_text(
@@ -212,6 +216,7 @@ def test_importar_csv_sem_coluna_rotulo(tmp_path: Path):
     assert "sentimento" not in registros[1]
 
 
+@pytest.mark.unit
 def test_importar_csv_com_celula_rotulo_vazia(tmp_path: Path):
     arquivo = tmp_path / "rotulo_parcial.csv"
     arquivo.write_text(
@@ -233,6 +238,7 @@ def test_importar_csv_com_celula_rotulo_vazia(tmp_path: Path):
     assert registros[2]["rotulo_padronizado"] is None
 
 
+@pytest.mark.unit
 def test_importar_bpsad_sem_coluna_rating(tmp_path: Path):
     arquivo = tmp_path / "bpsad_sem_rating.csv"
     arquivo.write_text(
@@ -253,6 +259,7 @@ def test_importar_bpsad_sem_coluna_rating(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("coluna_id", ["id_origem", "id", "identificador"])
 def test_ids_preservados_quando_fornecidos(tmp_path: Path, coluna_id: str):
     arquivo = tmp_path / f"dataset_{coluna_id}.csv"
@@ -266,6 +273,7 @@ def test_ids_preservados_quando_fornecidos(tmp_path: Path, coluna_id: str):
     assert registros[0]["id_origem"] == "tw_abc_99"
 
 
+@pytest.mark.unit
 def test_ids_diferentes_em_importacoes_separadas_corrigido_para_estaveis(tmp_path: Path):
     """Verifica que importações repetidas do mesmo arquivo geram o mesmo id_origem determinístico."""
     arquivo = tmp_path / "dataset.csv"
@@ -283,6 +291,7 @@ def test_ids_diferentes_em_importacoes_separadas_corrigido_para_estaveis(tmp_pat
     assert primeira_importacao == segunda_importacao
 
 
+@pytest.mark.unit
 def test_bpsad_ids_estaveis_entre_importacoes_repetidas(tmp_path: Path):
     arquivo = tmp_path / "bpsad.csv"
     arquivo.write_text(
@@ -303,6 +312,7 @@ def test_bpsad_ids_estaveis_entre_importacoes_repetidas(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_csv_arquivo_vazio_zero_bytes(tmp_path: Path):
     arquivo = tmp_path / "vazio.csv"
     arquivo.write_text("", encoding="utf-8")
@@ -311,6 +321,7 @@ def test_csv_arquivo_vazio_zero_bytes(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_csv_sem_registros(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -323,6 +334,7 @@ def test_csv_sem_registros(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_bpsad_arquivo_vazio_e_sem_registros(tmp_path: Path):
     vazio = tmp_path / "bpsad_vazio.csv"
     vazio.write_text("", encoding="utf-8")
@@ -335,6 +347,7 @@ def test_bpsad_arquivo_vazio_e_sem_registros(tmp_path: Path):
         list(iterar_bpsad(apenas_cabecalho))
 
 
+@pytest.mark.unit
 def test_coluna_obrigatoria_ausente(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -348,6 +361,7 @@ def test_coluna_obrigatoria_ausente(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_coluna_texto_obrigatoria_ausente(tmp_path: Path):
     arquivo = tmp_path / "sem_texto.csv"
     arquivo.write_text(
@@ -360,6 +374,7 @@ def test_coluna_texto_obrigatoria_ausente(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_bpsad_coluna_obrigatoria_ausente(tmp_path: Path):
     arquivo = tmp_path / "bpsad_incompleto.csv"
     arquivo.write_text(
@@ -372,6 +387,7 @@ def test_bpsad_coluna_obrigatoria_ausente(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_csv_coluna_sem_nome_e_colunas_duplicadas(tmp_path: Path):
     sem_nome = tmp_path / "sem_nome.csv"
     sem_nome.write_text("texto,fonte,\nOi,Teste,1\n", encoding="utf-8")
@@ -384,6 +400,7 @@ def test_csv_coluna_sem_nome_e_colunas_duplicadas(tmp_path: Path):
         importar_dataset_csv(duplicada)
 
 
+@pytest.mark.unit
 def test_csv_encoding_invalido(tmp_path: Path):
     arquivo_latin1 = tmp_path / "latin1.csv"
     arquivo_latin1.write_bytes(
@@ -400,6 +417,7 @@ def test_csv_encoding_invalido(tmp_path: Path):
         importar_dataset_csv(arquivo_binario)
 
 
+@pytest.mark.unit
 def test_csv_estrutura_aspas_quebradas(tmp_path: Path):
     arquivo = tmp_path / "aspas_quebradas.csv"
     arquivo.write_text(
@@ -412,6 +430,7 @@ def test_csv_estrutura_aspas_quebradas(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_campo_obrigatorio_vazio(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -425,6 +444,7 @@ def test_campo_obrigatorio_vazio(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_campo_fonte_obrigatorio_vazio(tmp_path: Path):
     arquivo = tmp_path / "fonte_vazia.csv"
     arquivo.write_text(
@@ -437,6 +457,7 @@ def test_campo_fonte_obrigatorio_vazio(tmp_path: Path):
         importar_dataset_csv(arquivo)
 
 
+@pytest.mark.unit
 def test_rotulo_invalido_no_csv(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -455,6 +476,7 @@ def test_rotulo_invalido_no_csv(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_textos_iguais_sem_id_nao_sao_confundidos(tmp_path: Path):
     """Registros distintos sem ID que possuem textos idênticos recebem IDs diferentes."""
     arquivo = tmp_path / "textos_repetidos.csv"
@@ -471,6 +493,7 @@ def test_textos_iguais_sem_id_nao_sao_confundidos(tmp_path: Path):
     assert registros[0]["id_origem"] != registros[1]["id_origem"]
 
 
+@pytest.mark.unit
 def test_id_origem_duplicado_rejeitado_em_modo_estrito(tmp_path: Path):
     arquivo = tmp_path / "duplicados.csv"
     arquivo.write_text(
@@ -484,6 +507,7 @@ def test_id_origem_duplicado_rejeitado_em_modo_estrito(tmp_path: Path):
         importar_dataset_csv(arquivo, modo_estrito=True)
 
 
+@pytest.mark.unit
 def test_id_origem_duplicado_descartado_em_modo_tolerante(tmp_path: Path):
     arquivo = tmp_path / "duplicados_tolerante.csv"
     arquivo.write_text(
@@ -511,6 +535,7 @@ def test_id_origem_duplicado_descartado_em_modo_tolerante(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_csv_com_ponto_e_virgula(tmp_path: Path):
     arquivo = tmp_path / "dataset.csv"
 
@@ -530,6 +555,7 @@ def test_csv_com_ponto_e_virgula(tmp_path: Path):
     assert registros[0]["rotulo_padronizado"] == "POS"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("delimitador", ["\t", "|"])
 def test_csv_com_outros_delimitadores(tmp_path: Path, delimitador: str):
     arquivo = tmp_path / "delim.csv"
@@ -546,6 +572,7 @@ def test_csv_com_outros_delimitadores(tmp_path: Path, delimitador: str):
     assert registros[0]["rotulo_padronizado"] == "POS"
 
 
+@pytest.mark.unit
 def test_csv_utf8_com_bom(tmp_path: Path):
     arquivo = tmp_path / "com_bom.csv"
     arquivo.write_bytes(
@@ -560,6 +587,7 @@ def test_csv_utf8_com_bom(tmp_path: Path):
     assert registros[0]["rotulo_padronizado"] == "POS"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("delimitador_invalido", ["", ";;", "::"])
 def test_delimitador_invalido(tmp_path: Path, delimitador_invalido: str):
     arquivo = tmp_path / "valido.csv"
@@ -569,6 +597,7 @@ def test_delimitador_invalido(tmp_path: Path, delimitador_invalido: str):
         importar_dataset_csv(arquivo, delimitador=delimitador_invalido)
 
 
+@pytest.mark.unit
 def test_csv_acentuacao_brasileira_e_emojis(tmp_path: Path):
     arquivo = tmp_path / "pt_br_emojis.csv"
     texto_rico = (
@@ -593,6 +622,7 @@ def test_csv_acentuacao_brasileira_e_emojis(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "linha_invalida, match_esperado",
     [
@@ -620,6 +650,7 @@ def test_bpsad_modo_estrito_rejeita_registros_invalidos(
         importar_dataset_csv(arquivo, modo_estrito=True)
 
 
+@pytest.mark.unit
 def test_bpsad_modo_tolerante_contabiliza_descartes_e_motivos(tmp_path: Path):
     arquivo = tmp_path / "bpsad_misto.csv"
     arquivo.write_text(
@@ -659,6 +690,7 @@ def test_bpsad_modo_tolerante_contabiliza_descartes_e_motivos(tmp_path: Path):
     assert len(relatorio.detalhes_descartes) == 5
 
 
+@pytest.mark.unit
 def test_csv_padrao_modo_tolerante_contabiliza_descartes(tmp_path: Path):
     arquivo = tmp_path / "padrao_misto.csv"
     arquivo.write_text(
@@ -702,6 +734,7 @@ def test_csv_padrao_modo_tolerante_contabiliza_descartes(tmp_path: Path):
 # ============================================================================
 
 
+@pytest.mark.unit
 def test_compatibilidade_contrato_issue_11_e_preservacao_datas_metadados(tmp_path: Path):
     arquivo = tmp_path / "contrato_issue_11.csv"
     arquivo.write_text(
@@ -741,6 +774,7 @@ def test_compatibilidade_contrato_issue_11_e_preservacao_datas_metadados(tmp_pat
     assert "metadados" not in registros[2]
 
 
+@pytest.mark.unit
 def test_comportamento_iterativo_streaming_sem_carregar_tudo_em_memoria(tmp_path: Path):
     """Garante que iterar_dataset_csv é um gerador lazy que processa linha a linha."""
     arquivo = tmp_path / "grande_com_erro_no_final.csv"
@@ -765,6 +799,7 @@ def test_comportamento_iterativo_streaming_sem_carregar_tudo_em_memoria(tmp_path
         next(fluxo)
 
 
+@pytest.mark.unit
 def test_ausencia_criacao_indevida_campo_sentimento(tmp_path: Path):
     arquivo = tmp_path / "entrada_com_coluna_sentimento.csv"
     arquivo.write_text(
@@ -785,12 +820,14 @@ def test_ausencia_criacao_indevida_campo_sentimento(tmp_path: Path):
     assert converter_rotulo_para_sentia(registros[1]["rotulo_padronizado"]) is None
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("caminho_invalido", [None, "", "   "])
 def test_caminho_arquivo_vazio_ou_none(caminho_invalido):
     with pytest.raises(ValueError, match="caminho do arquivo CSV não pode ser vazio"):
         importar_dataset_csv(caminho_invalido)
 
 
+@pytest.mark.unit
 def test_arquivo_inexistente_ou_diretorio(tmp_path: Path):
     with pytest.raises(FileNotFoundError):
         importar_dataset_csv(tmp_path / "nao_existe.csv")

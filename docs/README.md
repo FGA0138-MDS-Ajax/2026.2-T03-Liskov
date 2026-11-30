@@ -1,6 +1,6 @@
 # Documentação do SentIA
 
-Índice consolidado da documentação técnica, gerencial, acadêmica e de qualidade (QA) do projeto **SentIA** (Grupo **Liskov — T03**, MDS — UnB/FGA, 2026.2) na linha de base `origin/developer` @ `1723a7d` (**14/11/2026**). Para instalação e comandos de execução, consulte o [`README.md`](../README.md).
+Índice consolidado da documentação técnica, gerencial, acadêmica e de qualidade (QA) do projeto **SentIA** (Grupo **Liskov — T03**, MDS — UnB/FGA, 2026.2) na linha de base `origin/developer` @ `1723a7d` (**14/11/2026**), com atualizações até o encerramento da Sprint 7 (**30/11/2026**). O portal público, com os PDFs finais (Visão e Arquitetura v1.2.0 e GQM v3.0), fica em <https://fga0138-mds-ajax.github.io/2026.2-T03-Liskov/>. Para instalação e comandos de execução, consulte o [`README.md`](../README.md).
 
 ---
 
@@ -19,13 +19,13 @@
 - **Revisão Acadêmica e ABNT (integrada — [PR `#90`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/90), `inspecao/sol-high`):** rascunhos rastreáveis de [Visão](revisao-academica/VISAO_ATUALIZADA_RASCUNHO.md) e [Arquitetura](revisao-academica/ARQUITETURA_ATUALIZADA_RASCUNHO.md), [matriz de divergências](revisao-academica/MATRIZ_DIVERGENCIAS.md), [revisão ABNT](revisao-academica/REVISAO_ABNT.md), [decisões PO](revisao-academica/DECISOES_PENDENTES_PO.md) e [relatório da frente](revisao-academica/RELATORIO_ENTREGA.md) *(ver conciliação em [`PLANO_REGULARIZACAO.md`](inspecao/PLANO_REGULARIZACAO.md))*.
 - **Métricas GQM e QA / Testes (integrada — [PR `#91`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/91) e [PR `#94`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/94)):** [plano GQM vigente](metricas/PLANO_GQM_VIGENTE.md) *(atualizado pelo PR `#94` com a Mini-tarefa GQM)*, [medições e análises](metricas/REGISTRO_E_ANALISE.md), [plano de testes atual](qa/inspecao/PLANO_TESTES_ATUAL.md), [matriz `T01–T18`](qa/inspecao/MATRIZ_RASTREABILIDADE.md), [relatório de execução em `1723a7d`](qa/inspecao/RELATORIO_EXECUCAO.md) e [registro de defeitos](qa/inspecao/DEFEITOS_E_CORRECOES.md).
 - **Orquestração, Gestão e Dossiê (integrada — [PR `#92`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/92), `chore/inspecao-argon`):** documentos em [`docs/inspecao/`](inspecao/README.md), [`docs/gestao/`](gestao/PLANEJAMENTO_E_REPLANEJAMENTOS.md) e [`README.md`](../README.md), consolidados pós-merge na `developer`.
-- **Portal MkDocs ([PR `#93`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/93), `chore/inspecao-mkdocs` → `docs`, aberto):** atualização da navegação e página inicial do portal com links canônicos pós-merge apontando para `developer`.
+- **Portal MkDocs ([PR `#93`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/93), `chore/inspecao-mkdocs` → `docs`, integrado em 15/11/2026):** atualização da navegação e página inicial do portal com links canônicos pós-merge apontando para `developer`.
 
 ---
 
 ## Arquitetura, Decisões e Contratos
 
-- [Arquitetura observada no código](arquitetura.md)
+- [Arquitetura observada no código](metricas/arquitetura.md)
 - [ADR-001 — Preservação de stopwords no BERTweet (proposta técnica)](decisoes/ADR-001-nao-remover-stopwords-no-bertweet.md)
 - [Contrato único de dados (Aquisição, Pipeline ML, MongoDB, API e Painel — `#19`)](contratos-dados.md)
 - [Contrato HTTP entre o painel e a API](frontend/CONTRATO-API.md)
