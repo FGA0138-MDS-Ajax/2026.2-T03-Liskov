@@ -328,27 +328,51 @@ def test_api_persiste_analises_e_mantem_dados_em_nova_conexao(
 ):
     uri_teste = uri_com_banco(uri_mongodb_teste, nome_banco_teste)
     monkeypatch.setenv("MONGODB_URI", uri_teste)
+    contexto = administracao.ContextoAdministracao(
+        autenticador=Autenticador(
+            ConfiguracaoAdmin(
+                usuario="admin_teste_persistencia",
+                hash_senha=gerar_hash_senha("senha_teste_persistencia"),
+                sessao_minutos=30,
+            )
+        )
+    )
+    app.dependency_overrides[administracao.obter_contexto] = lambda: contexto
     app.dependency_overrides[obter_pipeline] = lambda: PipelineFalso()
     try:
         cliente = TestClient(app)
-        resposta_post = cliente.post(
-            "/analises",
+        lote = {
+            "registros": [
+                {
+                    "id_origem": "api_1",
+                    "fonte": "app",
+                    "texto_original": "Atendimento excelente!",
+                    "data_publicacao": "2026-11-01T12:00:00Z",
+                },
+                {
+                    "id_origem": "api_2",
+                    "fonte": "app",
+                    "texto_original": "Entrega muito ruim.",
+                },
+            ]
+        }
+
+        # R14: requisição não autenticada é bloqueada (401) e não persiste nada no MongoDB real.
+        nao_autorizado = cliente.post("/analises", json=lote)
+        assert nao_autorizado.status_code == 401
+        assert cliente.get("/analises").json()["total"] == 0
+
+        login = cliente.post(
+            "/auth/login",
             json={
-                "registros": [
-                    {
-                        "id_origem": "api_1",
-                        "fonte": "app",
-                        "texto_original": "Atendimento excelente!",
-                        "data_publicacao": "2026-11-01T12:00:00Z",
-                    },
-                    {
-                        "id_origem": "api_2",
-                        "fonte": "app",
-                        "texto_original": "Entrega muito ruim.",
-                    },
-                ]
+                "usuario": "admin_teste_persistencia",
+                "senha": "senha_teste_persistencia",
             },
         )
+        assert login.status_code == 200
+        cabecalhos = {"Authorization": f"Bearer {login.json()['token']}"}
+
+        resposta_post = cliente.post("/analises", json=lote, headers=cabecalhos)
         assert resposta_post.status_code == 201
         assert resposta_post.json() == {"recebidos": 2, "inseridos": 2, "duplicados": 0}
 

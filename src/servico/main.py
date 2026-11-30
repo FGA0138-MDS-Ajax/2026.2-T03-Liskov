@@ -33,6 +33,7 @@ from src.servico.esquemas import (
 
 from .administracao import (
     NaoAutenticado,
+    exigir_administrador,
     responder_nao_autenticado,
     roteador,
 )
@@ -51,7 +52,8 @@ def health():
     "/analises",
     status_code=status.HTTP_201_CREATED,
     response_model=ResultadoProcessamento,
-    responses={400: {"model": Erro}, 503: {"model": Erro}},
+    dependencies=[Depends(exigir_administrador)],
+    responses={400: {"model": Erro}, 401: {"model": Erro}, 503: {"model": Erro}},
 )
 def processar_analises(
     lote: LoteEntrada,
