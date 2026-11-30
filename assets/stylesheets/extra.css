@@ -1,0 +1,420 @@
+/*
+ * Identidade visual do portal, alinhada ao painel do SentIA
+ * (.streamlit/config.toml e src/apresentacao/tema.py na developer).
+ */
+
+/* ---------- Tokens ---------- */
+:root,
+[data-md-color-scheme="default"] {
+  --sentia-azul: #3b5ba5;
+  --sentia-azul-escuro: #2c4580;
+  --sentia-marinho: #16213a;
+  --sentia-texto: #1f2933;
+  --sentia-texto-2: #52606d;
+  --sentia-borda: #e4e7eb;
+  --sentia-superficie: #ffffff;
+  --sentia-fundo-2: #f0f2f6;
+  --sentia-positivo: #1e7b4f;
+  --sentia-neutro: #b7791f;
+  --sentia-negativo: #c53030;
+
+  --md-primary-fg-color: var(--sentia-azul);
+  --md-primary-fg-color--light: #5273c2;
+  --md-primary-fg-color--dark: var(--sentia-azul-escuro);
+  --md-accent-fg-color: #5273c2;
+  --md-default-fg-color: var(--sentia-texto);
+  --md-typeset-color: var(--sentia-texto);
+  --md-typeset-a-color: var(--sentia-azul);
+  --md-default-bg-color: #ffffff;
+  --md-footer-bg-color: var(--sentia-marinho);
+  --md-footer-bg-color--dark: #101828;
+}
+
+[data-md-color-scheme="slate"] {
+  --sentia-azul: #5273c2;
+  --sentia-azul-escuro: #3b5ba5;
+  --sentia-texto: #fafafa;
+  --sentia-texto-2: #a3acb9;
+  --sentia-borda: #3a3d4a;
+  --sentia-superficie: #1a1c24;
+  --sentia-fundo-2: #262730;
+  --sentia-positivo: #3db77e;
+  --sentia-neutro: #d69e2e;
+  --sentia-negativo: #e05a5a;
+
+  --md-hue: 225;
+  --md-default-bg-color: #0e1117;
+  --md-default-fg-color: var(--sentia-texto);
+  --md-typeset-color: #e6e8eb;
+  --md-primary-fg-color: #5273c2;
+  --md-primary-fg-color--light: #7b93d3;
+  --md-primary-fg-color--dark: #3b5ba5;
+  --md-accent-fg-color: #7b93d3;
+  --md-typeset-a-color: #8aa2e0;
+  --md-code-bg-color: #1a1c24;
+  --md-footer-bg-color: #0a0d12;
+  --md-footer-bg-color--dark: #07090d;
+}
+
+/* ---------- Cabeçalho e abas: claros e discretos, como o painel ---------- */
+.md-header,
+.md-tabs {
+  background-color: var(--md-default-bg-color);
+  color: var(--sentia-texto);
+}
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--sentia-borda);
+}
+.md-header--shadow {
+  box-shadow: 0 1px 8px rgba(16, 24, 40, 0.06);
+}
+.md-tabs {
+  border-bottom: 1px solid var(--sentia-borda);
+}
+.md-header__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.md-header__button.md-logo {
+  color: var(--sentia-azul);
+}
+.md-tabs__link {
+  opacity: 1;
+  color: var(--sentia-texto-2);
+  font-weight: 600;
+}
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--sentia-azul);
+}
+.md-tabs__item--active .md-tabs__link {
+  box-shadow: inset 0 -2px 0 var(--sentia-azul);
+  padding-bottom: 0.35rem;
+}
+.md-search__form {
+  background-color: var(--sentia-fundo-2);
+  border-radius: 0.5rem;
+}
+.md-search__form:hover {
+  background-color: var(--sentia-borda);
+}
+.md-search__input,
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--sentia-texto-2);
+}
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: var(--md-default-bg-color);
+}
+.md-source {
+  color: var(--sentia-texto-2);
+}
+
+/* ---------- Tipografia ---------- */
+.md-typeset h1 {
+  color: var(--sentia-texto);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--sentia-borda);
+}
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+/* ---------- Navegação lateral ---------- */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--sentia-azul);
+  font-weight: 700;
+}
+
+/* ---------- Tabelas, blocos e cartões no estilo do painel ---------- */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border: 1px solid var(--sentia-borda);
+  border-radius: 0.5rem;
+  box-shadow: none;
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--sentia-fundo-2);
+  color: var(--sentia-texto);
+  font-weight: 700;
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--sentia-borda);
+}
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.5rem;
+  box-shadow: none;
+  border-width: 1px;
+  border-left-width: 4px;
+}
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border: 1px solid var(--sentia-borda);
+  border-radius: 0.6rem;
+  background: var(--sentia-superficie);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--sentia-azul);
+  box-shadow: 0 8px 24px rgba(59, 91, 165, 0.12);
+  transform: translateY(-2px);
+}
+.md-typeset .grid.cards .lg {
+  color: var(--sentia-azul);
+}
+.md-typeset .md-button {
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.md-typeset .md-button--primary {
+  background-color: var(--sentia-azul);
+  border-color: var(--sentia-azul);
+  color: #ffffff;
+}
+
+/* Faixa com as três cores de sentimento, usada como detalhe visual. */
+.sentia-faixa {
+  display: flex;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  width: 7rem;
+  margin: 0 0 1.2rem;
+}
+.sentia-faixa span:nth-child(1) { flex: 38; background: #3db77e; }
+.sentia-faixa span:nth-child(2) { flex: 35; background: #d69e2e; }
+.sentia-faixa span:nth-child(3) { flex: 27; background: #e05a5a; }
+
+/* ---------- Página inicial ---------- */
+.md-content:has(.sentia-hero) .md-content__inner > h1:first-child {
+  display: none;
+}
+.sentia-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: center;
+  background:
+    radial-gradient(60rem 30rem at 110% -20%, rgba(82, 115, 194, 0.45), transparent 60%),
+    linear-gradient(135deg, #16213a 0%, #1e2f55 55%, #2c4580 100%);
+  color: #e6ebf5;
+  border-radius: 1rem;
+  padding: 2.6rem 2.4rem;
+  margin: 0.4rem 0 2.4rem;
+}
+.sentia-hero .sentia-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #a9b8dc;
+  margin-bottom: 0.6rem;
+}
+.md-typeset .sentia-hero h1 {
+  color: #ffffff;
+  margin: 0 0 0.6rem;
+  font-size: 2.6rem;
+  line-height: 1.05;
+}
+.sentia-hero p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #d3dbee;
+  margin: 0 0 1.4rem;
+}
+.sentia-hero strong {
+  color: #ffffff;
+}
+.md-typeset .sentia-hero .md-button {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  margin: 0.2rem 0.4rem 0.2rem 0;
+  font-size: 0.72rem;
+}
+.md-typeset .sentia-hero .md-button--primary {
+  background: #ffffff;
+  color: var(--sentia-marinho);
+  border-color: #ffffff;
+}
+.md-typeset .sentia-hero .md-button:hover {
+  background: #5273c2;
+  border-color: #5273c2;
+  color: #ffffff;
+}
+.md-typeset .sentia-hero img {
+  display: block;
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+[data-md-color-scheme="default"] .md-typeset .sentia-hero img[src$="#only-dark"],
+[data-md-color-scheme="slate"] .md-typeset .sentia-hero img[src$="#only-light"] {
+  display: none;
+}
+.sentia-hero .sentia-legenda {
+  font-size: 0.62rem;
+  color: #a9b8dc;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+@media screen and (max-width: 60em) {
+  .sentia-hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.4rem;
+  }
+}
+
+/* Números de destaque */
+.sentia-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.8rem;
+}
+.sentia-kpi {
+  border: 1px solid var(--sentia-borda);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem 0.8rem;
+  background: var(--sentia-superficie);
+}
+.sentia-kpi strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sentia-texto);
+}
+.sentia-kpi span {
+  font-size: 0.7rem;
+  color: var(--sentia-texto-2);
+}
+.sentia-kpi::after {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  margin-top: 0.6rem;
+  background: var(--sentia-azul);
+}
+.sentia-kpi.positivo::after { background: var(--sentia-positivo); }
+.sentia-kpi.neutro::after { background: var(--sentia-neutro); }
+.sentia-kpi.negativo::after { background: var(--sentia-negativo); }
+
+/* ---------- Equipe ---------- */
+.sentia-equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1rem;
+  margin: 1.6rem 0 2rem;
+}
+.sentia-membro {
+  background: var(--sentia-superficie);
+  border: 1px solid var(--sentia-borda);
+  border-radius: 0.8rem;
+  padding: 1.4rem 0.9rem 1.1rem;
+  text-align: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.sentia-membro:hover {
+  border-color: var(--sentia-azul);
+  box-shadow: 0 8px 24px rgba(59, 91, 165, 0.12);
+  transform: translateY(-2px);
+}
+.md-typeset .sentia-membro img {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--md-default-bg-color);
+  box-shadow: 0 0 0 2px var(--sentia-azul);
+  margin-bottom: 0.7rem;
+}
+.sentia-membro .sentia-nome {
+  display: block;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+.sentia-membro .sentia-papel {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--sentia-azul);
+  background: color-mix(in srgb, var(--sentia-azul) 10%, transparent);
+  border-radius: 1rem;
+  padding: 0.15rem 0.6rem;
+  margin: 0.45rem 0 0.6rem;
+}
+.sentia-membro .sentia-github {
+  display: block;
+  font-size: 0.7rem;
+}
+.sentia-membro .sentia-github a {
+  color: var(--sentia-texto-2);
+}
+.sentia-membro .sentia-github a:hover {
+  color: var(--sentia-azul);
+}
+
+/* ---------- Gráficos (SVG com fundo branco) ---------- */
+.md-typeset img.sentia-grafico {
+  border-radius: 0.6rem;
+  border: 1px solid var(--sentia-borda);
+  background: #ffffff;
+  padding: 0.4rem;
+  max-width: 100%;
+}
+
+/* ---------- Documentos ---------- */
+.md-typeset .sentia-docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.md-typeset .sentia-doc {
+  border: 1px solid var(--sentia-borda);
+  border-top: 4px solid var(--sentia-azul);
+  border-radius: 0.6rem;
+  padding: 1.1rem 1.2rem 1rem;
+  background: var(--sentia-superficie);
+}
+.md-typeset .sentia-doc h3 {
+  margin: 0 0 0.2rem;
+}
+.md-typeset .sentia-doc .sentia-versao {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--sentia-positivo);
+  border-radius: 1rem;
+  padding: 0.1rem 0.55rem;
+  margin-bottom: 0.5rem;
+}
+.md-typeset .sentia-doc p {
+  font-size: 0.74rem;
+  color: var(--sentia-texto-2);
+  margin: 0.3rem 0 0.8rem;
+}
+
+/* Logo: barras de sentimento, um pouco maiores que o ícone padrão. */
+.md-header__button.md-logo img {
+  height: 1.6rem;
+  width: auto;
+}
