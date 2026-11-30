@@ -42,6 +42,7 @@ def assert_contrato(doc):
     assert sum(doc['probabilidades'].values())==pytest.approx(1)
     BSON.encode(doc)  # serialização BSON, sem conexão ou gravação no MongoDB
 
+@pytest.mark.integration
 def test_csv_aquisicao_classificacao_avaliacao_bson(csv_sintetico):
     registros=adquirir_dados(csv_sintetico)
     assert [r['texto_original'] for r in registros]==TEXTOS
@@ -64,6 +65,7 @@ def test_csv_aquisicao_classificacao_avaliacao_bson(csv_sintetico):
     assert m['f1_macro']==pytest.approx(1)
     assert m['matriz_confusao']==[[1,0,0],[0,1,0],[0,0,1]]
 
+@pytest.mark.integration
 def test_rotulo_humano_nao_e_substituido_por_previsao(csv_sintetico):
     registros=adquirir_dados(csv_sintetico)
     registros[0]['rotulo_original']='NEG'; registros[0]['rotulo_padronizado']='NEG'
@@ -72,6 +74,7 @@ def test_rotulo_humano_nao_e_substituido_por_previsao(csv_sintetico):
     assert docs[0]['sentimento']=='positivo'
     assert avaliar([d['rotulo_padronizado'] for d in docs],[d['sentimento'] for d in docs])['acuracia']==pytest.approx(2/3)
 
+@pytest.mark.unit
 def test_particao_agrupa_duplicatas_e_exclui_conflitos(tmp_path):
     caminho=tmp_path/'grupos.csv'
     with caminho.open('w',encoding='utf-8',newline='') as f:
@@ -96,6 +99,7 @@ class ClassificadorSaida:
 def reg():
     return dict(id_origem='syn',fonte='sintetica',texto_original='Texto',data_publicacao=None)
 
+@pytest.mark.unit
 @pytest.mark.parametrize('campo',['id_origem','fonte'])
 @pytest.mark.parametrize('valor',[None,''])
 def test_pipeline_rejeita_identificacao_obrigatoria_invalida(campo,valor):
@@ -103,12 +107,14 @@ def test_pipeline_rejeita_identificacao_obrigatoria_invalida(campo,valor):
     with pytest.raises(ErroPipeline):
         PipelineClassificacao(classificador=ClassificadorSaida()).processar_registros([r])
 
+@pytest.mark.unit
 @pytest.mark.parametrize('sentimento',[None,''])
 def test_pipeline_rejeita_sentimento_ausente(sentimento):
     clf=ClassificadorSaida(); clf.sentimento=sentimento
     with pytest.raises(ErroPipeline):
         PipelineClassificacao(classificador=clf).processar_registros([reg()])
 
+@pytest.mark.unit
 def test_pipeline_aceita_data_calendario_prevista_no_contrato():
     r=reg(); r['data_publicacao']='2026-10-01'
     docs=PipelineClassificacao(classificador=ClassificadorSaida()).processar_registros([r])

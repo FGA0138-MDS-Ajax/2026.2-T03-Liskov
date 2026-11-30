@@ -136,6 +136,7 @@ def _consultar(cliente, **parametros):
     )
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "assunto",
     [
@@ -158,6 +159,7 @@ def test_assunto_filtra_listagem_e_resumo_igual_a_regra_da_pesquisa(cliente, ass
     assert sum(resumo["por_sentimento"].values()) == resumo["total"]
 
 
+@pytest.mark.integration
 def test_assunto_encontra_textos_com_acentos_e_maiusculas(cliente):
     ids, _, _ = _consultar(cliente, assunto="VACINACAO")
 
@@ -165,12 +167,14 @@ def test_assunto_encontra_textos_com_acentos_e_maiusculas(cliente):
     assert ids == ["a05", "a06", "a07"]
 
 
+@pytest.mark.integration
 def test_termo_curto_exige_a_palavra_inteira(cliente):
     ids, _, _ = _consultar(cliente, assunto="gol")
 
     assert ids == ["a09"]  # "golpe" fica de fora
 
 
+@pytest.mark.integration
 def test_consulta_com_ate_tres_termos_exige_todos(cliente):
     ids, _, _ = _consultar(cliente, assunto="custo de vida")
 
@@ -178,6 +182,7 @@ def test_consulta_com_ate_tres_termos_exige_todos(cliente):
     assert ids == ["a01", "a02", "a03", "a04"]
 
 
+@pytest.mark.integration
 def test_assunto_sem_resultado_responde_vazio_sem_erro(cliente):
     ids, lista, resumo = _consultar(cliente, assunto="eleição municipal")
 
@@ -189,6 +194,7 @@ def test_assunto_sem_resultado_responde_vazio_sem_erro(cliente):
     }
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("assunto", ["(", ".*", "[a-z]+", "\\d", "a|b"])
 def test_caracteres_especiais_nao_quebram_nem_viram_expressao_regular(cliente, assunto):
     ids, _, _ = _consultar(cliente, assunto=assunto)
@@ -198,6 +204,7 @@ def test_caracteres_especiais_nao_quebram_nem_viram_expressao_regular(cliente, a
     assert len(ids) < len(BASE)
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("inicio", "fim", "sentimento"),
     [
@@ -216,6 +223,7 @@ def test_assunto_combinado_com_periodo_e_sentimento(cliente, inicio, fim, sentim
     assert lista["total"] == resumo["total"] == len(ids)
 
 
+@pytest.mark.integration
 def test_textos_sem_data_fora_do_periodo_contam_so_os_do_assunto(cliente):
     _, _, resumo = _consultar(cliente, assunto="custo de vida", inicio="2026-11-01")
 
@@ -223,6 +231,7 @@ def test_textos_sem_data_fora_do_periodo_contam_so_os_do_assunto(cliente):
     assert resumo["sem_data_publicacao"] == 1
 
 
+@pytest.mark.integration
 def test_assunto_em_branco_e_o_mesmo_que_sem_filtro(cliente):
     com_espacos, _, _ = _consultar(cliente, assunto="   ")
     sem_filtro, _, _ = _consultar(cliente)
@@ -230,6 +239,7 @@ def test_assunto_em_branco_e_o_mesmo_que_sem_filtro(cliente):
     assert com_espacos == sem_filtro == sorted(TEXTOS)
 
 
+@pytest.mark.integration
 def test_paginacao_com_assunto_nao_repete_nem_perde(cliente):
     vistos = []
     for pagina in (1, 2, 3):
@@ -244,6 +254,7 @@ def test_paginacao_com_assunto_nao_repete_nem_perde(cliente):
     assert len(vistos) == len(set(vistos))
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("rota", ["/analises", "/analises/resumo"])
 def test_assunto_com_mais_de_100_caracteres_e_recusado(cliente, rota):
     resposta = cliente.get(rota, params={"assunto": "a" * 101})

@@ -56,12 +56,18 @@ A proposta abaixo não altera retroativamente os PDFs históricos:
 - **T07 / RF06:** a representação do BERTweet é interna ao modelo. TF-IDF é
   usado no baseline com treino e teste separados; não é etapa obrigatória antes
   do BERTweet. Testes de configuração/lote simulam `create_analyzer`.
-- **T08 / RF07 / US07:** a Visão v1.0.0, p. 37, confirma classificação de
-  sentimentos com pré-condição histórica de modelo .pkl e texto vetorial. O
-  adaptador atual usa checkpoint BERTweet. Verificar rótulos e probabilidades
-  com espião testa software; avaliação independente RNF01/US08 testa qualidade
-  real. A migração de pré-condição precisa de revisão formal, sem converter
-  exemplos sintéticos em comprovação de acurácia.
+- **T08 dividido em T08a (RF07 / US07) e T08b (RNF01 / US08):** a Visão v1.0.0,
+  p. 37, registrava T08 com pré-condição histórica de modelo `.pkl` e texto
+  vetorial. Conforme solicitação docente e a [issue #112](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/112)
+  (tarefa T-03), o caso foi dividido:
+  - **T08a:** valida a inferência funcional do `ClassificadorBertweet` com os
+    pesos reais fixados (`pysentimiento/bertweet-pt-sentiment`, revisão
+    `726612815d49447cbfe3f55bbfc2993c1f5fad10`), conferindo rótulos padronizados
+    e probabilidades válidas.
+  - **T08b:** mede o desempenho empírico do modelo (acurácia, precisão,
+    revocação e F1 por classe) no conjunto de teste PC1 do BPSAD definido pela
+    decisão **D-03** (2.000 textos, `seed 42`), comparando com a meta RNF01
+    (`≥ 80%`).
 
 T01–T18 têm uma linha própria na matriz, confrontada com a Visão v1.0.0,
 seção 6.2, pp. 35–39: **T01 coleta**, **T02 importação**, T08 classificação

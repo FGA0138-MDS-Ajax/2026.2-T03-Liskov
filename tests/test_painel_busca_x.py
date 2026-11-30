@@ -26,6 +26,7 @@ COLETA = {
 # --- Cliente HTTP ---------------------------------------------------------------
 
 
+@pytest.mark.unit
 def test_busca_vai_para_a_rota_publica_sem_token_e_so_com_o_termo():
     api, http = cliente(status=202, corpo=COLETA)
 
@@ -38,6 +39,7 @@ def test_busca_vai_para_a_rota_publica_sem_token_e_so_com_o_termo():
     assert coleta.id == "col-7" and coleta.situacao == "em_andamento"
 
 
+@pytest.mark.unit
 def test_acompanhamento_consulta_a_rota_publica_pelo_id():
     api, http = cliente(status=200, corpo={**COLETA, "situacao": "concluida"})
 
@@ -47,6 +49,7 @@ def test_acompanhamento_consulta_a_rota_publica_pelo_id():
     assert coleta.situacao == "concluida"
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("termo", ["", "   ", "a" * 101])
 def test_termo_invalido_e_recusado_antes_de_chamar_a_api(termo):
     api, http = cliente(status=202, corpo=COLETA)
@@ -56,6 +59,7 @@ def test_termo_invalido_e_recusado_antes_de_chamar_a_api(termo):
     assert http.chamadas == []
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("status", "corpo", "trecho"),
     [
@@ -74,6 +78,7 @@ def test_erros_da_busca_viram_mensagens_claras(status, corpo, trecho):
 # --- Modo de demonstração -------------------------------------------------------
 
 
+@pytest.mark.unit
 def test_mock_conclui_sem_buscar_nada_de_verdade_e_avisa():
     mock = AdministracaoMock()
 
@@ -85,6 +90,7 @@ def test_mock_conclui_sem_buscar_nada_de_verdade_e_avisa():
     assert "Dados de exemplo" in concluida.mensagem
 
 
+@pytest.mark.unit
 def test_mock_recusa_busca_desconhecida():
     with pytest.raises(ErroFonteDados, match="não encontrada"):
         AdministracaoMock().consultar_busca_usuario("outra")
@@ -110,10 +116,12 @@ def _tem_botao(app: AppTest) -> bool:
     return any(b.key == "buscar_no_x" for b in app.button)
 
 
+@pytest.mark.component
 def test_sem_assunto_nao_oferece_busca_no_x(app):
     assert not _tem_botao(app)
 
 
+@pytest.mark.component
 def test_assunto_com_menos_de_50_oferece_a_busca_e_explica_o_limite(app):
     _filtrar(app, "aplicativo")
 
@@ -122,6 +130,7 @@ def test_assunto_com_menos_de_50_oferece_a_busca_e_explica_o_limite(app):
     assert any("limitado" in c.value for c in app.caption)
 
 
+@pytest.mark.component
 def test_buscar_no_x_mostra_o_resultado_e_o_aviso_de_dados_de_exemplo(app):
     _filtrar(app, "aplicativo")
 
@@ -136,6 +145,7 @@ def test_buscar_no_x_mostra_o_resultado_e_o_aviso_de_dados_de_exemplo(app):
     assert not _tem_botao(app)  # não oferece de novo o mesmo assunto
 
 
+@pytest.mark.component
 def test_assunto_sem_nenhum_texto_tambem_oferece_a_busca(app):
     _filtrar(app, "eleição municipal")
 

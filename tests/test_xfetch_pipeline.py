@@ -23,6 +23,7 @@ def resposta(dados, proximo_token=None):
     return http
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("tamanho_lote", [1, 2])
 def test_aquisicao_paginada_preserva_contrato_ate_bson(monkeypatch, tamanho_lote):
     textos = [
@@ -91,6 +92,7 @@ def test_aquisicao_paginada_preserva_contrato_ate_bson(monkeypatch, tamanho_lote
         assert BSON.encode(documento)
 
 
+@pytest.mark.integration
 def test_falha_na_segunda_pagina_nao_retorna_resultado_parcial(monkeypatch):
     falha = Mock(status_code=429)
     falha.raise_for_status.side_effect = requests.HTTPError(

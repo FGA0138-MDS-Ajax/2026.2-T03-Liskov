@@ -12,6 +12,7 @@ def isolar_ambiente(monkeypatch):
     monkeypatch.setenv("SENTIA_MOCK_CENARIO", "normal")
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "valor", ["-1", "0", "-0.0", "NaN", "inf", "-inf", "Infinity", "texto", ""]
 )
@@ -21,6 +22,7 @@ def test_timeout_invalido_e_rejeitado(monkeypatch, valor):
         carregar_configuracao()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("valor", ["0.5", "5", "1e3"])
 def test_timeout_finito_positivo_e_aceito(monkeypatch, valor):
     monkeypatch.setenv("SENTIA_API_TIMEOUT_SEGUNDOS", valor)

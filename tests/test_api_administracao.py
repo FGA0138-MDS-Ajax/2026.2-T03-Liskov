@@ -306,6 +306,7 @@ def _importar(cliente, cabecalho, conteudo=CSV_VALIDO, nome="comentarios.csv"):
 # Senha e configuração
 
 
+@pytest.mark.unit
 def test_hash_confere_so_com_a_senha_certa_e_nao_contem_a_senha():
     assert verificar_senha(SENHA, HASH)
     assert not verificar_senha("outra", HASH)
@@ -313,18 +314,21 @@ def test_hash_confere_so_com_a_senha_certa_e_nao_contem_a_senha():
     assert gerar_hash_senha(SENHA) != HASH  # sal aleatório
 
 
+@pytest.mark.unit
 def test_hash_em_formato_invalido_e_recusado_sem_ser_repetido_na_mensagem():
     with pytest.raises(ErroConfiguracaoAdmin) as erro:
         ConfiguracaoAdmin(USUARIO, "texto-qualquer")
     assert "texto-qualquer" not in str(erro.value)
 
 
+@pytest.mark.unit
 def test_sem_variaveis_de_ambiente_a_administracao_fica_desligada(monkeypatch):
     monkeypatch.delenv("SENTIA_ADMIN_USUARIO", raising=False)
     monkeypatch.delenv("SENTIA_ADMIN_SENHA_HASH", raising=False)
     assert ConfiguracaoAdmin.do_ambiente() is None
 
 
+@pytest.mark.unit
 def test_configuracao_lida_do_ambiente(monkeypatch):
     monkeypatch.setenv("SENTIA_ADMIN_USUARIO", USUARIO)
     monkeypatch.setenv("SENTIA_ADMIN_SENHA_HASH", HASH)
@@ -335,6 +339,7 @@ def test_configuracao_lida_do_ambiente(monkeypatch):
 # Login e sessão (T03)
 
 
+@pytest.mark.integration
 def test_login_devolve_token_e_expiracao_com_fuso(cliente):
     resposta = cliente.post("/auth/login", json={"usuario": USUARIO, "senha": SENHA})
     assert resposta.status_code == 200
@@ -346,6 +351,7 @@ def test_login_devolve_token_e_expiracao_com_fuso(cliente):
     assert timedelta(minutes=59) < restante <= timedelta(minutes=60)
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "credenciais",
     [{"usuario": USUARIO, "senha": "errada"}, {"usuario": "outro", "senha": SENHA}],
@@ -356,6 +362,7 @@ def test_credencial_errada_tem_mensagem_que_nao_diz_qual_campo_errou(cliente, cr
     assert resposta.json() == {"mensagem": "Usuário ou senha inválidos."}
 
 
+@pytest.mark.integration
 def test_muitas_falhas_bloqueiam_o_login_mesmo_com_a_senha_certa(cliente):
     for _ in range(5):
         cliente.post("/auth/login", json={"usuario": USUARIO, "senha": "errada"})
@@ -363,6 +370,7 @@ def test_muitas_falhas_bloqueiam_o_login_mesmo_com_a_senha_certa(cliente):
     assert resposta.status_code == 429
 
 
+@pytest.mark.unit
 def test_bloqueio_termina_quando_a_janela_passa():
     agora = [0.0]
     limitador = LimitadorTentativas(maximo=2, janela_segundos=60, relogio=lambda: agora[0])
@@ -373,6 +381,7 @@ def test_bloqueio_termina_quando_a_janela_passa():
     assert not limitador.bloqueado("chave")
 
 
+@pytest.mark.integration
 def test_login_sem_configuracao_responde_503(tmp_path):
     app.dependency_overrides[obter_contexto] = lambda: _contexto(tmp_path, configuracao=None)
     try:
@@ -385,6 +394,7 @@ def test_login_sem_configuracao_responde_503(tmp_path):
     assert "não está configurada" in resposta.json()["mensagem"]
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "cabecalho", [{}, {"Authorization": "Bearer token-inventado"}, {"Authorization": "Basic x"}]
 )
@@ -395,16 +405,19 @@ def test_rotas_protegidas_recusam_quem_nao_entrou(cliente, cabecalho, metodo, ro
     assert resposta.headers["WWW-Authenticate"] == "Bearer"
 
 
+@pytest.mark.integration
 def test_importacao_tambem_exige_login(cliente):
     assert _importar(cliente, {}).status_code == 401
 
 
+@pytest.mark.integration
 def test_sair_invalida_o_token(cliente):
     cabecalho = _entrar(cliente)
     assert cliente.post("/auth/logout", headers=cabecalho).status_code == 204
     assert cliente.get("/coletas/fontes", headers=cabecalho).status_code == 401
 
 
+@pytest.mark.unit
 def test_sessao_expira():
     agora = [datetime(2026, 11, 9, tzinfo=UTC)]
     sessoes = GerenciadorSessoes(relogio=lambda: agora[0])
@@ -417,6 +430,7 @@ def test_sessao_expira():
 # Importação de dataset (RF01)
 
 
+@pytest.mark.integration
 def test_importa_csv_e_conta_os_descartes(cliente, contexto):
     resposta = _importar(cliente, _entrar(cliente))
     assert resposta.status_code == 201
@@ -429,6 +443,7 @@ def test_importa_csv_e_conta_os_descartes(cliente, contexto):
     assert len(contexto.repositorio.obter_dataset(dados["id_dataset"]).registros) == 2
 
 
+@pytest.mark.integration
 def test_dataset_importado_vira_fonte_de_coleta(cliente):
     cabecalho = _entrar(cliente)
     dados = _importar(cliente, cabecalho).json()
@@ -436,11 +451,13 @@ def test_dataset_importado_vira_fonte_de_coleta(cliente):
     assert {"id": dados["id_dataset"], "nome": "Dataset importado: comentarios.csv"} in fontes
 
 
+@pytest.mark.integration
 def test_arquivo_sem_extensao_csv_e_recusado(cliente):
     resposta = _importar(cliente, _entrar(cliente), nome="planilha.xlsx")
     assert resposta.status_code == 415
 
 
+@pytest.mark.integration
 def test_arquivo_maior_que_o_limite_e_recusado(tmp_path):
     contexto = _contexto(tmp_path, limite_csv_bytes=10)
     app.dependency_overrides[obter_contexto] = lambda: contexto
@@ -453,6 +470,7 @@ def test_arquivo_maior_que_o_limite_e_recusado(tmp_path):
     assert contexto.repositorio.listar_datasets() == []
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "conteudo, trecho",
     [
@@ -472,6 +490,7 @@ def test_csv_invalido_tem_mensagem_clara(cliente, contexto, conteudo, trecho):
 # Coleta e análise (RF02, UC03)
 
 
+@pytest.mark.integration
 def test_coleta_analisa_todos_os_textos_do_dataset(cliente, contexto):
     cabecalho = _entrar(cliente)
     id_dataset = _importar(cliente, cabecalho).json()["id_dataset"]
@@ -489,6 +508,7 @@ def test_coleta_analisa_todos_os_textos_do_dataset(cliente, contexto):
         assert len(repo.listar_registros_base()) == 2
 
 
+@pytest.mark.integration
 def test_importar_dataset_responde_503_quando_banco_indisponivel(tmp_path):
     @contextmanager
     def provedor_quebrado():
@@ -508,6 +528,7 @@ def test_importar_dataset_responde_503_quando_banco_indisponivel(tmp_path):
     assert resposta.json() == {"mensagem": "Banco de dados indisponível ao salvar dataset."}
 
 
+@pytest.mark.integration
 def test_coleta_registra_falha_segura_quando_banco_indisponivel(tmp_path):
     colecao = ColecaoAnalisesFalsa()
     caminho = tmp_path / "tweetsent.csv"
@@ -538,6 +559,7 @@ def test_coleta_registra_falha_segura_quando_banco_indisponivel(tmp_path):
     assert situacao["mensagem"] == "Banco de dados indisponível ao consultar ou salvar análises."
 
 
+@pytest.mark.integration
 def test_coleta_do_tweetsentbr_respeita_o_limite(tmp_path):
     caminho = tmp_path / "tweetsent.csv"
     linhas = "".join(f"tw_{i},Texto número {i},TweetSentBR\n" for i in range(50))
@@ -560,11 +582,13 @@ def test_coleta_do_tweetsentbr_respeita_o_limite(tmp_path):
     assert contexto.pipeline().lotes == [40]
 
 
+@pytest.mark.integration
 def test_tweetsentbr_some_da_lista_sem_o_arquivo(cliente):
     fontes = cliente.get("/coletas/fontes", headers=_entrar(cliente)).json()["fontes"]
     assert all(f["id"] != "tweetsentbr" for f in fontes)
 
 
+@pytest.mark.integration
 def test_fonte_desconhecida_e_recusada(cliente):
     resposta = cliente.post(
         "/coletas", headers=_entrar(cliente), json={"fonte": "inventada"}
@@ -588,6 +612,7 @@ def _falhar_coleta(tmp_path, criar_pipeline) -> dict:
         app.dependency_overrides.clear()
 
 
+@pytest.mark.integration
 def test_coleta_falha_com_mensagem_simples_sem_o_classificador(tmp_path):
     def sem_classificador():
         raise ErroClassificadorIndisponivel
@@ -599,6 +624,7 @@ def test_coleta_falha_com_mensagem_simples_sem_o_classificador(tmp_path):
     )
 
 
+@pytest.mark.integration
 def test_erro_na_analise_marca_a_coleta_como_falha_sem_derrubar_a_api(tmp_path):
     class PipelineQuebrado:
         def processar_registros(self, registros):
@@ -610,6 +636,7 @@ def test_erro_na_analise_marca_a_coleta_como_falha_sem_derrubar_a_api(tmp_path):
     assert "detalhe interno" not in situacao["mensagem"]
 
 
+@pytest.mark.integration
 def test_coleta_inexistente_responde_404_com_mensagem(cliente):
     resposta = cliente.get("/coletas/col_x", headers=_entrar(cliente))
     assert resposta.status_code == 404
@@ -624,6 +651,7 @@ def painel(cliente):
     return AdministracaoApi("http://testserver", sessao=cliente)
 
 
+@pytest.mark.integration
 def test_painel_faz_o_fluxo_completo_na_api_real(painel):
     sessao = painel.entrar(USUARIO, SENHA)
     assert not sessao.expirada()
@@ -645,6 +673,7 @@ def test_painel_faz_o_fluxo_completo_na_api_real(painel):
         painel.listar_fontes_coleta(sessao)
 
 
+@pytest.mark.integration
 def test_painel_mostra_as_mensagens_da_api(painel):
     with pytest.raises(ErroAutenticacao, match="Usuário ou senha inválidos"):
         painel.entrar(USUARIO, "errada")
@@ -658,6 +687,7 @@ def test_painel_mostra_as_mensagens_da_api(painel):
 # Pesquisa híbrida (base do SentIA + XFetch) e resultado da coleta
 
 
+@pytest.mark.integration
 def test_coleta_devolve_contagem_por_sentimento_e_exemplos(cliente):
     cabecalho = _entrar(cliente)
     id_dataset = _importar(cliente, cabecalho).json()["id_dataset"]
@@ -714,6 +744,7 @@ def _pesquisar(cliente, cabecalho, termo="vacina", meta=5, completar=True):
     return cliente.get(f"/coletas/{resposta.json()['id']}", headers=cabecalho).json()
 
 
+@pytest.mark.integration
 def test_pesquisa_reaproveita_a_base_e_completa_com_o_x(com_x):
     x = XFalso(_tweets("t1", "t2", "t3"))
     cliente, cabecalho = com_x(x)
@@ -724,6 +755,7 @@ def test_pesquisa_reaproveita_a_base_e_completa_com_o_x(com_x):
     assert [e["origem"] for e in dados["exemplos"]] == ["base", "base", "x", "x", "x"]
 
 
+@pytest.mark.integration
 def test_base_suficiente_nao_consulta_o_x(com_x):
     x = XFalso(_tweets("t1"))
     cliente, cabecalho = com_x(x)
@@ -732,6 +764,7 @@ def test_base_suficiente_nao_consulta_o_x(com_x):
     assert dados["origem"] == {"base": 2, "x": 0, "duplicatas": 0}
 
 
+@pytest.mark.integration
 def test_tweets_novos_entram_na_base_para_a_proxima_pesquisa(com_x):
     x = XFalso(_tweets("t1", "t2"), _tweets("t1", "t2"))
     cliente, cabecalho = com_x(x)
@@ -743,6 +776,7 @@ def test_tweets_novos_entram_na_base_para_a_proxima_pesquisa(com_x):
     assert any("busca no X por “vacina”" in f["nome"] for f in fontes)
 
 
+@pytest.mark.integration
 def test_repetidos_do_x_sao_descartados(com_x):
     repetido = {"id_origem": "b1", "texto_original": "A vacinação começou hoje no posto", "fonte": "teste"}
     x = XFalso([repetido, *_tweets("t1", "t1")])
@@ -751,6 +785,7 @@ def test_repetidos_do_x_sao_descartados(com_x):
     assert dados["origem"] == {"base": 2, "x": 1, "duplicatas": 2}
 
 
+@pytest.mark.integration
 def test_sem_completar_com_o_x_avisa_quanto_a_base_tem(com_x):
     x = XFalso(_tweets("t1"))
     cliente, cabecalho = com_x(x)
@@ -761,6 +796,7 @@ def test_sem_completar_com_o_x_avisa_quanto_a_base_tem(com_x):
     assert "A base tem 2 texto(s)" in dados["mensagem"]
 
 
+@pytest.mark.integration
 def test_assunto_fora_da_base_e_sem_x_conclui_sem_textos(com_x):
     cliente, cabecalho = com_x(None)
     dados = _pesquisar(cliente, cabecalho, "eleições", meta=5)
@@ -768,6 +804,7 @@ def test_assunto_fora_da_base_e_sem_x_conclui_sem_textos(com_x):
     assert dados["mensagem"] == "A busca no X não está configurada; o resultado usa só a base."
 
 
+@pytest.mark.integration
 def test_falha_do_xfetch_vira_mensagem_sem_detalhes(com_x):
     from src.processamento.aquisicao.xfetch import ErroXFetch
 
@@ -780,6 +817,7 @@ def test_falha_do_xfetch_vira_mensagem_sem_detalhes(com_x):
     assert dados["mensagem"] == "Falha na comunicação com o XFetch (HTTP 402)."
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("corpo", "mensagem"),
     [
@@ -796,6 +834,7 @@ def test_pesquisa_invalida_e_recusada(com_x, corpo, mensagem):
     assert mensagem in resposta.json()["mensagem"]
 
 
+@pytest.mark.integration
 def test_painel_mostra_a_origem_da_pesquisa_na_api_real(com_x):
     cliente, _ = com_x(XFalso([{"id_origem": "t9", "texto_original": "Oi @fulano, vacina já", "fonte": "X"}]))
     painel = AdministracaoApi("http://testserver", sessao=cliente)
@@ -807,6 +846,7 @@ def test_painel_mostra_a_origem_da_pesquisa_na_api_real(com_x):
     assert [e.origem for e in coleta.exemplos] == ["base", "base", "x"]
 
 
+@pytest.mark.integration
 def test_painel_importa_e_ja_analisa_o_csv_na_api_real(painel):
     from src.apresentacao.paginas.administracao import importar_e_analisar
 
@@ -820,6 +860,7 @@ def test_painel_importa_e_ja_analisa_o_csv_na_api_real(painel):
     assert concluida.textos_analisados == resultado.registros_importados == 2
 
 
+@pytest.mark.integration
 def test_pesquisa_com_forcar_atualizacao_refaz_consulta_no_x(com_x):
     x = XFalso(
         _tweets("t1", "t2", "t3"),
@@ -853,6 +894,7 @@ def test_pesquisa_com_forcar_atualizacao_refaz_consulta_no_x(com_x):
     assert forcar["origem"]["x"] == 1
 
 
+@pytest.mark.integration
 def test_coleta_repetida_pula_reinferencia_no_pipeline(tmp_path):
     contexto = _contexto(tmp_path)
     app.dependency_overrides[obter_contexto] = lambda: contexto
@@ -881,6 +923,7 @@ def test_coleta_repetida_pula_reinferencia_no_pipeline(tmp_path):
     assert contexto.pipeline().lotes == [2], "não deveria reclassificar textos já analisados"
 
 
+@pytest.mark.integration
 def test_falha_no_pipeline_preserva_registros_do_x_sem_gravar_cache_prematuro(tmp_path):
     class PipelineQueFalhaNaPrimeira:
         def __init__(self) -> None:

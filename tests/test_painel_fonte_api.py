@@ -53,12 +53,14 @@ def criar_fonte(**kwargs):
     return FonteApi("http://api", timeout_segundos=3, sessao=sessao), sessao
 
 
+@pytest.mark.unit
 def test_verificar_saude_usa_a_rota_existente():
     fonte, sessao = criar_fonte(resposta=RespostaFalsa(corpo={"status": "ok"}))
     assert fonte.verificar_saude() is True
     assert sessao.chamadas[0]["url"] == "http://api/health"
 
 
+@pytest.mark.unit
 def test_listar_envia_filtros_e_converte_a_resposta():
     corpo = {"itens": [ANALISE_JSON], "pagina": 2, "tamanho": 10, "total": 11}
     fonte, sessao = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
@@ -83,12 +85,14 @@ def test_listar_envia_filtros_e_converte_a_resposta():
     assert analise.data_publicacao is None
 
 
+@pytest.mark.unit
 def test_listar_com_colecao_vazia_nao_e_erro():
     corpo = {"itens": [], "pagina": 1, "tamanho": 20, "total": 0}
     fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
     assert fonte.listar(FiltrosAnalises()).itens == []
 
 
+@pytest.mark.unit
 def test_resumir_converte_contagens():
     corpo = {
         "total": 3,
@@ -102,6 +106,7 @@ def test_resumir_converte_contagens():
     assert resumo.sem_data_publicacao == 2
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("resposta", "trecho"),
     [
@@ -119,6 +124,7 @@ def test_respostas_com_problema_viram_mensagem_clara(resposta, trecho):
         fonte.resumir(FiltrosAnalises())
 
 
+@pytest.mark.unit
 def test_listagem_fora_do_contrato_vira_mensagem_clara():
     corpo = {"itens": [{"id_origem": "x"}], "pagina": 1, "tamanho": 20, "total": 1}
     fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
@@ -126,6 +132,7 @@ def test_listagem_fora_do_contrato_vira_mensagem_clara():
         fonte.listar(FiltrosAnalises())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("excecao", "trecho"),
     [
@@ -139,9 +146,9 @@ def test_falhas_de_rede_viram_mensagem_clara(excecao, trecho):
         fonte.listar(FiltrosAnalises())
 
 
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+@pytest.mark.unit
+def test_resumo_rejeita_tipos_classes_e_totais_invalidos():
+    casos = [
         ("total", "3"),
         ("total", -1),
         ("total", True),
@@ -159,16 +166,16 @@ def test_falhas_de_rede_viram_mensagem_clara(excecao, trecho):
         ("sem_data_publicacao", "2"),
         ("sem_data_publicacao", 2.5),
         ("sem_data_publicacao", None),
-    ],
-)
-def test_resumo_rejeita_tipos_classes_e_totais_invalidos(campo, valor):
-    corpo = {"total": 3, "por_sentimento": {"positivo": 1, "neutro": 1, "negativo": 1}}
-    corpo[campo] = valor
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.resumir(FiltrosAnalises(inicio=date(2026, 10, 1)))
+    ]
+    for campo, valor in casos:
+        corpo = {"total": 3, "por_sentimento": {"positivo": 1, "neutro": 1, "negativo": 1}}
+        corpo[campo] = valor
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.resumir(FiltrosAnalises(inicio=date(2026, 10, 1)))
 
 
+@pytest.mark.unit
 def test_sem_filtro_de_periodo_nao_pode_haver_excluidos_sem_data():
     corpo = {
         "total": 0,
@@ -180,6 +187,7 @@ def test_sem_filtro_de_periodo_nao_pode_haver_excluidos_sem_data():
         fonte.resumir(FiltrosAnalises())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("sem_data", [None, 0, 10])
 def test_resumo_vazio_e_excluidos_separados_do_total(sem_data):
     corpo = {"total": 0, "por_sentimento": {"positivo": 0, "neutro": 0, "negativo": 0}}
@@ -191,9 +199,9 @@ def test_resumo_vazio_e_excluidos_separados_do_total(sem_data):
     assert resumo.sem_data_publicacao == (sem_data or 0)
 
 
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+@pytest.mark.unit
+def test_analise_incompativel_e_rejeitada():
+    casos = [
         ("id_origem", 123),
         ("id_origem", ""),
         ("id_origem", "  "),
@@ -215,17 +223,17 @@ def test_resumo_vazio_e_excluidos_separados_do_total(sem_data):
         ("data_publicacao", ""),
         ("data_publicacao", "invalida"),
         ("data_publicacao", False),
-    ],
-)
-def test_analise_incompativel_e_rejeitada(campo, valor):
-    item = deepcopy(ANALISE_JSON)
-    item[campo] = valor
-    corpo = {"itens": [item], "pagina": 1, "tamanho": 20, "total": 1}
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.listar(FiltrosAnalises())
+    ]
+    for campo, valor in casos:
+        item = deepcopy(ANALISE_JSON)
+        item[campo] = valor
+        corpo = {"itens": [item], "pagina": 1, "tamanho": 20, "total": 1}
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.listar(FiltrosAnalises())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("publicacao", [None, "2026-10-29T17:30:05+03:00"])
 def test_datas_validas_sao_normalizadas_para_utc_sem_inventar_publicacao(publicacao):
     item = deepcopy(ANALISE_JSON)
@@ -246,9 +254,9 @@ def test_datas_validas_sao_normalizadas_para_utc_sem_inventar_publicacao(publica
         assert analise.data_publicacao.tzinfo is UTC
 
 
-@pytest.mark.parametrize(
-    ("campo", "valor"),
-    [
+@pytest.mark.unit
+def test_paginacao_da_resposta_deve_seguir_o_contrato():
+    casos = [
         ("pagina", 0),
         ("pagina", -1),
         ("pagina", True),
@@ -263,16 +271,16 @@ def test_datas_validas_sao_normalizadas_para_utc_sem_inventar_publicacao(publica
         ("itens", {}),
         ("itens", None),
         ("itens", [None]),
-    ],
-)
-def test_paginacao_da_resposta_deve_seguir_o_contrato(campo, valor):
-    corpo = {"itens": [ANALISE_JSON], "pagina": 1, "tamanho": 20, "total": 1}
-    corpo[campo] = valor
-    fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
-    with pytest.raises(ErroFonteDados, match="não segue o contrato"):
-        fonte.listar(FiltrosAnalises())
+    ]
+    for campo, valor in casos:
+        corpo = {"itens": [ANALISE_JSON], "pagina": 1, "tamanho": 20, "total": 1}
+        corpo[campo] = valor
+        fonte, _ = criar_fonte(resposta=RespostaFalsa(corpo=corpo))
+        with pytest.raises(ErroFonteDados, match="não segue o contrato"):
+            fonte.listar(FiltrosAnalises())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("pagina", "tamanho", "total", "quantidade"),
     [(1, 1, 3, 2), (1, 20, 0, 1), (2, 10, 11, 2), (2, 10, 10, 1)],
@@ -291,6 +299,7 @@ def test_itens_nao_podem_superar_tamanho_ou_total_restante(
         fonte.listar(FiltrosAnalises(), pagina=pagina, tamanho=tamanho)
 
 
+@pytest.mark.unit
 def test_pagina_vazia_depois_do_fim_e_valida():
     fonte, _ = criar_fonte(
         resposta=RespostaFalsa(
@@ -300,6 +309,7 @@ def test_pagina_vazia_depois_do_fim_e_valida():
     assert fonte.listar(FiltrosAnalises(), pagina=2).itens == []
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("corpo", [[], "texto", 1, True])
 @pytest.mark.parametrize("metodo", ["listar", "resumir", "verificar_saude"])
 def test_raiz_json_incompativel_vira_erro_da_fonte(corpo, metodo):
@@ -311,6 +321,7 @@ def test_raiz_json_incompativel_vira_erro_da_fonte(corpo, metodo):
             getattr(fonte, metodo)(FiltrosAnalises())
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "parametros", [{"pagina": 0}, {"pagina": True}, {"tamanho": -1}, {"tamanho": "20"}]
 )
@@ -321,6 +332,7 @@ def test_paginacao_invalida_na_requisicao_nao_acessa_http(parametros):
     assert sessao.chamadas == []
 
 
+@pytest.mark.unit
 def test_banco_indisponivel_na_api_vira_mensagem_clara():
     resposta = Mock(status_code=503)
     sessao = Mock(get=Mock(return_value=resposta))
@@ -329,6 +341,7 @@ def test_banco_indisponivel_na_api_vira_mensagem_clara():
         fonte.resumir(FiltrosAnalises())
 
 
+@pytest.mark.unit
 def test_listar_e_resumir_enviam_o_assunto_so_quando_ha_assunto():
     corpo = {"itens": [], "pagina": 1, "tamanho": 20, "total": 0}
     fonte, sessao = criar_fonte(resposta=RespostaFalsa(corpo=corpo))

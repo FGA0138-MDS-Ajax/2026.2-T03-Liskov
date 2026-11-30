@@ -5,6 +5,7 @@ import pytest
 from src.processamento.classificacao.avaliacao import avaliar
 
 
+@pytest.mark.unit
 def test_avaliacao_reconhece_rotulos_equivalentes():
     # Siglas e nomes em português tem que representar as mesmas classes.
     resultado = avaliar(
@@ -24,6 +25,7 @@ def test_avaliacao_reconhece_rotulos_equivalentes():
     ]
 
 
+@pytest.mark.unit
 def test_avaliacao_contabiliza_previsao_incorreta():
     # Primeira previsão ta errada, as outras duas estão corretas.
     resultado = avaliar(
@@ -40,6 +42,7 @@ def test_avaliacao_contabiliza_previsao_incorreta():
     ]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("entrada,erro", [
     ([], ValueError),
     (["POS", "NEG"], ValueError),

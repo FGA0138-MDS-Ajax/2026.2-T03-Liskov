@@ -27,6 +27,7 @@ from src.servico.main import app
 # --- Contagem de termos (regra pura) -----------------------------------------------
 
 
+@pytest.mark.unit
 def test_termos_ignoram_links_mencoes_vazias_risadas_e_numeros():
     textos = [
         "O custo de vida subiu! https://exemplo.com/a @fulano kkkk 2026",
@@ -52,12 +53,14 @@ def test_termos_ignoram_links_mencoes_vazias_risadas_e_numeros():
         assert fora not in termos
 
 
+@pytest.mark.unit
 def test_termos_juntam_formas_com_e_sem_acento_e_mostram_a_mais_comum():
     termos = contar_termos(["Vacinação já", "vacinação hoje", "vacinacao amanhã"])
 
     assert termos[0] == ("vacinação", 3)
 
 
+@pytest.mark.unit
 def test_termos_tiram_as_palavras_do_assunto_filtrado():
     textos = ["custo de vida e salário", "o custo da vida e o aluguel"]
 
@@ -67,12 +70,14 @@ def test_termos_tiram_as_palavras_do_assunto_filtrado():
     assert "salário" in termos and "aluguel" in termos
 
 
+@pytest.mark.unit
 def test_hashtag_conta_como_palavra_e_empate_fica_em_ordem_alfabetica():
     termos = contar_termos(["#SaudePublica importa", "saudepublica e escola", "escola"])
 
     assert termos == [("escola", 2), ("saudepublica", 2), ("importa", 1)]
 
 
+@pytest.mark.unit
 def test_limite_de_termos():
     assert (
         len(contar_termos([" ".join(f"palavra{c}" for c in "abcdefghij")], limite=3))
@@ -83,6 +88,7 @@ def test_limite_de_termos():
 # --- Agrupamento por período ---------------------------------------------------------
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("dia", "granularidade", "esperado"),
     [
@@ -176,6 +182,7 @@ def cliente():
         disconnect_from_mongodb(conexao)
 
 
+@pytest.mark.integration
 def test_rota_de_termos_conta_os_textos_do_filtro(cliente):
     corpo = cliente.get("/analises/termos", params={"limite": 3}).json()
 
@@ -184,6 +191,7 @@ def test_rota_de_termos_conta_os_textos_do_filtro(cliente):
     assert corpo["textos_lidos"] == corpo["total"] == len(BASE)
 
 
+@pytest.mark.integration
 def test_rota_de_termos_respeita_assunto_e_sentimento(cliente):
     corpo = cliente.get(
         "/analises/termos",
@@ -195,12 +203,14 @@ def test_rota_de_termos_respeita_assunto_e_sentimento(cliente):
     assert termos == {"aluguel": 1, "pesa": 1, "subiu": 1}
 
 
+@pytest.mark.integration
 def test_rota_de_termos_sem_textos_devolve_lista_vazia(cliente):
     corpo = cliente.get("/analises/termos", params={"assunto": "eleição"}).json()
 
     assert corpo == {"termos": [], "textos_lidos": 0, "total": 0}
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("granularidade", "esperado"),
     [
@@ -224,6 +234,7 @@ def test_rota_de_evolucao_agrupa_em_utc_e_conta_sem_data(
         assert sum(ponto["por_sentimento"].values()) == ponto["total"]
 
 
+@pytest.mark.integration
 def test_rota_de_evolucao_respeita_assunto_periodo_e_sentimento(cliente):
     corpo = cliente.get(
         "/analises/evolucao",
@@ -246,6 +257,7 @@ def test_rota_de_evolucao_respeita_assunto_periodo_e_sentimento(cliente):
     assert corpo["sem_data_publicacao"] == 0  # o único sem data (e6) é neutro
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("rota", "parametros"),
     [
@@ -262,6 +274,7 @@ def test_parametros_invalidos_retornam_422(cliente, rota, parametros):
 # --- Painel: fontes ----------------------------------------------------------------
 
 
+@pytest.mark.unit
 def test_mock_conta_termos_e_evolucao_com_a_mesma_regra():
     fonte = FonteMock()
 
@@ -293,6 +306,7 @@ class _Sessao:
         return _Resposta(self.corpo)
 
 
+@pytest.mark.unit
 def test_cliente_da_api_envia_filtros_e_le_os_termos():
     sessao = _Sessao(
         {
@@ -312,6 +326,7 @@ def test_cliente_da_api_envia_filtros_e_le_os_termos():
     assert termos.termos[0].termo == "aluguel" and termos.limitado
 
 
+@pytest.mark.unit
 def test_cliente_da_api_le_a_evolucao():
     sessao = _Sessao(
         {
@@ -335,6 +350,7 @@ def test_cliente_da_api_le_a_evolucao():
     assert evolucao.sem_data_publicacao == 7
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "corpo",
     [

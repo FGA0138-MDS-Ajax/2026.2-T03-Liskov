@@ -21,6 +21,10 @@ versões publicadas; outras frentes também podem registrar suas entregas aqui.
 
 ### Adicionado
 
+- Medição de desempenho das consultas da API (#112, T-08): `scripts/medir_desempenho_consultas.py`
+  mede 2.000 requisições concorrentes (10 usuários simultâneos, 4 rotas × 5 filtros) em base de
+  10.000 análises (99,75% em até 2 s, p95 de 1,350 s, 0 erros), com evidências em
+  `docs/qa/evidencias/t08-desempenho-2026-11-29/` e registro em `docs/qa/inspecao/RELATORIO_EXECUCAO.md`.
 - Validação do dashboard integrado, T14 a T17 (#32): `tests/test_qa_dashboard_mongodb.py` roda o painel
   contra a API e o MongoDB reais, com base conhecida, 24 combinações de filtros, troca de filtros na mesma
   sessão e os estados vazio, banco indisponível e API fora do ar. `scripts/conferir_dashboard_base_real.py`

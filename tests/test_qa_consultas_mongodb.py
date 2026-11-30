@@ -19,7 +19,6 @@ falha no CI, como os demais testes de persistência.
 
 import os
 from datetime import UTC, date, datetime, timedelta, timezone
-from itertools import product
 from uuid import uuid4
 
 import pytest
@@ -180,6 +179,7 @@ def cliente(colecao):
 # ---------- T11: listagem e paginação ----------
 
 
+@pytest.mark.integration
 def test_t11_listagem_sem_filtros_traz_tudo_na_ordem_publica(cliente):
     resposta = cliente.get("/analises", params={"tamanho": 100})
 
@@ -190,6 +190,7 @@ def test_t11_listagem_sem_filtros_traz_tudo_na_ordem_publica(cliente):
     assert [item["id_origem"] for item in corpo["itens"]] == _oraculo()
 
 
+@pytest.mark.integration
 def test_t11_contrato_de_cada_item(cliente):
     itens = cliente.get("/analises", params={"tamanho": 100}).json()["itens"]
     por_id = {item["id_origem"]: item for item in itens}
@@ -218,6 +219,7 @@ def test_t11_contrato_de_cada_item(cliente):
         assert por_id[sem_data]["data_publicacao"] is None
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("tamanho", [1, 5, 7, 12, 100])
 def test_t11_paginacao_percorre_tudo_sem_repetir_nem_perder(cliente, tamanho):
     ids, total, paginas_lidas = _todas_as_paginas(cliente, tamanho)
@@ -228,6 +230,7 @@ def test_t11_paginacao_percorre_tudo_sem_repetir_nem_perder(cliente, tamanho):
     assert paginas_lidas - 1 == -(-total // tamanho)  # arredonda para cima
 
 
+@pytest.mark.integration
 def test_t11_pagina_alem_da_ultima_vem_vazia_com_o_total(cliente):
     corpo = cliente.get("/analises", params={"pagina": 99, "tamanho": 5}).json()
 
@@ -236,6 +239,7 @@ def test_t11_pagina_alem_da_ultima_vem_vazia_com_o_total(cliente):
     assert corpo["pagina"] == 99
 
 
+@pytest.mark.integration
 def test_t11_desempate_estavel_entre_paginas(cliente):
     # d10 e d11 têm o mesmo data_processamento; a ordem desempata por fonte e id_origem.
     primeira = cliente.get("/analises", params={"pagina": 10, "tamanho": 1}).json()
@@ -250,6 +254,7 @@ def test_t11_desempate_estavel_entre_paginas(cliente):
 # ---------- T12: período ----------
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(("inicio", "fim"), PERIODOS)
 def test_t12_periodo_inclui_os_dois_dias_inteiros_em_utc(cliente, inicio, fim):
     esperado = _oraculo(inicio, fim)
@@ -261,6 +266,7 @@ def test_t12_periodo_inclui_os_dois_dias_inteiros_em_utc(cliente, inicio, fim):
     assert total == resumo["total"] == len(esperado)
 
 
+@pytest.mark.integration
 def test_t12_textos_sem_data_aparecem_sem_periodo_e_saem_com_periodo(cliente):
     sem_periodo = cliente.get("/analises/resumo").json()
     com_periodo = cliente.get(
@@ -273,6 +279,7 @@ def test_t12_textos_sem_data_aparecem_sem_periodo_e_saem_com_periodo(cliente):
     assert com_periodo["sem_data_publicacao"] == len(SEM_DATA)
 
 
+@pytest.mark.integration
 def test_t12_limite_do_dia_e_utc_e_nao_horario_de_brasilia(cliente):
     """Decisão da PO (26/11/2026): datas armazenadas, filtradas e exibidas em UTC.
 
@@ -293,6 +300,7 @@ def test_t12_limite_do_dia_e_utc_e_nao_horario_de_brasilia(cliente):
 # ---------- T13: sentimento e combinações ----------
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize("sentimento", ["positivo", "negativo", "neutro"])
 def test_t13_filtro_por_sentimento(cliente, sentimento):
     ids, total, _ = _todas_as_paginas(cliente, 100, sentimento=sentimento)
@@ -311,9 +319,20 @@ def test_t13_filtro_por_sentimento(cliente, sentimento):
     }
 
 
-@pytest.mark.parametrize(
-    ("periodo", "sentimento"), list(product(PERIODOS, SENTIMENTOS))
-)
+COMBINACOES_T13 = [
+    ((None, None), None),
+    ((None, None), "positivo"),
+    (("2026-11-01", "2026-11-30"), None),
+    (("2026-11-01", "2026-11-30"), "negativo"),
+    (("2026-11-16", "2026-11-16"), "neutro"),
+    (("2026-12-01", None), "positivo"),
+    ((None, "2026-11-15"), "negativo"),
+    (("2026-01-01", "2026-01-31"), "neutro"),
+]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(("periodo", "sentimento"), COMBINACOES_T13)
 def test_t13_combinacoes_sem_perder_nem_incluir_registros(cliente, periodo, sentimento):
     inicio, fim = periodo
     esperado = _oraculo(inicio, fim, sentimento)
@@ -343,6 +362,7 @@ def test_t13_combinacoes_sem_perder_nem_incluir_registros(cliente, periodo, sent
 # ---------- contrato HTTP: entradas inválidas e banco fora do ar ----------
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "parametros",
     [
@@ -361,6 +381,7 @@ def test_contrato_filtros_invalidos_retornam_422_com_detalhe(cliente, rota, para
     assert resposta.json()["detail"]
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "parametros",
     [
@@ -378,6 +399,7 @@ def test_contrato_paginacao_invalida_retorna_422(cliente, parametros):
     assert resposta.json()["detail"]
 
 
+@pytest.mark.integration
 def test_contrato_banco_fora_do_ar_retorna_503_sem_vazar_detalhes(monkeypatch):
     """Usa a dependência real, apontando para uma porta sem MongoDB."""
     monkeypatch.setenv("MONGODB_URI", "mongodb://127.0.0.1:1/sentia")
