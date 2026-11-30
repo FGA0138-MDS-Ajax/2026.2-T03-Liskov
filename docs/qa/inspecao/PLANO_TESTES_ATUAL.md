@@ -1,24 +1,52 @@
 # Plano de testes atual para inspeção
 
-Data: **14/11/2026**. Base B: `developer`,
-`1723a7d62d55fa98fbf6eaf5cc9da80650dbe920`. Plano proposto para revisão da
-equipe/PO; resultados são os do [relatório de execução](RELATORIO_EXECUCAO.md).
-Não constitui encerramento de Sprint nem homologação do produto.
+Data original de inspeção: **14/11/2026** (Base B: `developer`, `1723a7d62d55fa98fbf6eaf5cc9da80650dbe920`).
+**Atualização de fechamento (T-05, T-06 e T-07 — Issue #112):** **30/11/2026** (`developer`, pós-PR #138).
+Os resultados consolidados constam no [relatório de execução](RELATORIO_EXECUCAO.md).
+Este documento não substitui o aceite formal da Product Owner.
 
 ## 5W1H e sincronização com o planejamento
 
 | Pergunta | Definição operacional |
 |---|---|
-| What / o quê | Verificar contratos, aquisição/importação, classificação/pipeline, banco, API, autenticação/administração e UI; manter T01–T18 com RF/US, nível, limitações e execução na [matriz](MATRIZ_RASTREABILIDADE.md). |
-| Why / por quê | Detectar defeitos antes da integração; demonstrar critérios aplicáveis sem apresentar mock como serviço externo nem cobertura de código como qualidade do modelo. Atende aos itens de definição/execução/correção da seção de testes do formulário do professor. |
-| Who / quem | Autor mantém testes de unidade; QA Renato/Figueirin revisa evidências (#4/#10/#22/#26/#32); ML Ricardo/Gabriel prepara pesos e avaliação (#85); banco Maria/Julia (#20); frontend Juliana com revisão de Hellen (#27/#31). Dono de API e responsáveis não definidos nas issues devem ser ratificados no Planning; PO aceita funcionalidade/escopo. |
-| When / quando | Em cada PR e push em main/developer, conforme CI. Antes da Review, executar cenários integrados disponíveis; repetir área afetada por correção. ML real em candidato de modelo/amostra; inspeção visual em versão de UI. Não encerrar Sprint 5 (10–16/11) em 14/11; T11–T13 estão nessa Sprint (#26). T14–T17 pertencem à Sprint 6 (17–23/11), conforme #32. |
-| Where / onde | Local Linux, Python 3.11, uv.lock; CI ubuntu-latest com mongo:7 descartável. ML real exige grupo ml/pesos, hardware e versões registrados; XFetch vivo exige autorização de custo. Serviço de teste nunca deve apontar a banco de produção. |
-| How / como | pytest, pytest-cov, Ruff, FastAPI TestClient, Streamlit AppTest, mocks/fixtures e MongoDB isolado; cenários manuais para navegador/serviços reais. Guardar SHA, comando, ambiente e PASS/FAIL/ERROR/SKIP; obter revisão antes de qualquer decisão de integração. |
+| What / o quê | Verificar contratos, aquisição/importação, classificação/pipeline (BERTweet + baseline), persistência MongoDB, API FastAPI (incluindo desempenho `< 2 s`), autenticação/administração e interface Streamlit; manter T01–T18 com RF/US, nível, limitações e execução na [matriz](MATRIZ_RASTREABILIDADE.md). |
+| Why / por quê | Detectar defeitos antes da integração; demonstrar critérios aplicáveis sem apresentar mock como serviço externo nem cobertura de código como qualidade do modelo. Atende aos itens de definição, execução e correção da seção de testes (Issue `#112`, DEF-040 a DEF-043). |
+| Who / quem | **Execução:** autores mantêm testes `unit` do próprio código; QA Renato (`Figueirin`) executa/mantém `#4`, `#10`, `#22`, `#32`, `#63` e T-05; ML Ricardo/Gabriel executa T08a/T08b (`#85`, `#103`); Banco Julia/Maria Eduarda executa `#20` e T-08; Frontend Juliana/Héllen executa `#27`–`#31` e T18. **Revisão técnica:** revisão cruzada por par diferente do autor via PR obrigatório (com apoio de QA Renato na conferência de evidências). **Aceite de escopo/produto:** exclusivamente Product Owner (Héllen). **Lacuna nos testes de API (T-06):** não há um único responsável formalmente definido nos documentos originais (rotas `#21` têm 4 assignees; QA `#22` ficou com Renato e `#26` com Héllen). *Proposta para aprovação da equipe:* atribuir a **execução contínua** aos autores de cada rota, a **revisão QA da suíte de API** a Renato (`Figueirin`) e o **aceite funcional** à PO (Héllen). |
+| When / quando | **Contínuo:** a cada PR e push em `developer`/`main` via CI (`pytest` + `ruff` + `uv lock --check`). **Por entrega/Sprint:** cenários integrados com MongoDB real antes da Review e após correções na área afetada. **Por marco:** inferência/avaliação ML real (T08a/T08b) a cada candidato de modelo; inspeção visual T18 a cada mudança de layout/tema; teste de desempenho T-08 e usabilidade M3.1 (`#63`) antes da entrega final (Sprint 7). |
+| Where / onde | **Local:** Linux/Windows com Python 3.11 (`.python-version`) e `uv.lock`. **CI:** GitHub Actions (`ubuntu-latest`) com serviço `mongo:7` descartável (`MONGODB_URI_TESTE=mongodb://127.0.0.1:27017`). **ML real:** ambiente local com grupo `--group ml` e pesos fixados (`726612815d49447cbfe3f55bbfc2993c1f5fad10`). **Usabilidade/Deploy:** ambiente web publicado (`#62`: Streamlit Community Cloud + Railway + MongoDB Atlas). **Regra:** suítes automatizadas nunca apontam para banco de produção. |
+| How / como | `pytest` (com marcadores `unit`, `integration` e `component`), `pytest-cov`, `ruff`, FastAPI `TestClient`, `streamlit.testing.v1.AppTest`, mocks/fixtures controlados, MongoDB isolado, `scripts/medir_desempenho_consultas.py` (T-08) e sessões observadas com usuários externos (M3.1). Registrar SHA, comando, ambiente, contagens `PASS/FAIL/ERROR/SKIP` e evidência antes de integrar. |
 
-Esforço/custo de execução planejado: **N/D** (sem estimativa aprovada). Tempo de
-suíte é uma observação de execução, não uma estimativa de trabalho. Nenhuma coleta
-paga ou deploy público faz parte desta execução.
+### Estimativa de esforço (T-06 — estimativa de planejamento, não tempo medido)
+
+Os valores abaixo representam uma **estimativa de esforço em horas** para execução e manutenção do plano de testes por ciclo/Sprint (não correspondem a horas apontadas ou cronometradas):
+
+| Atividade do Plano de Testes | Responsável principal | Esforço estimado | Periodicidade |
+|---|---|---:|---|
+| Escrita e manutenção de testes `unit` e `integration` (incluindo API) | Autores + QA (Renato) | 6–8 h | Por Sprint |
+| Execução e manutenção de testes `component` (`streamlit.testing`) | Frontend + QA | 3–4 h | Por Sprint |
+| Validação integrada com MongoDB real (`T09`–`T17`) e medição de desempenho (`T-08`) | QA + Banco | 3–4 h | Por marco / pré-release |
+| Avaliação empírica ML real (`T08a`/`T08b`) e análise de erros | ML (Ricardo/Gabriel) | 4–6 h | Por candidato de modelo |
+| Inspeção visual responsiva (`T18` — 8 larguras × 2 temas) e usabilidade (`M3.1`) | Frontend + QA + PO | 3–4 h | Pré-release / Sprint 7 |
+| **Total estimado (ciclo completo com marco de entrega)** | **Equipe / QA** | **19–26 h** | **Sprint de entrega** |
+
+## Classificação formal por níveis com marcadores Pytest (T-05 / DEF-040)
+
+Os marcadores oficiais registrados em [`pytest.ini`](../../../pytest.ini) e documentados em [`tests/README.md`](../../../tests/README.md) são:
+
+- **`@pytest.mark.unit`:** testes isolados de funções, métodos, validações, regras de negócio e clientes/adaptadores sob dublês/mocks.
+- **`@pytest.mark.integration`:** testes de interação entre módulos, rotas da API FastAPI (`TestClient`), repositórios e persistência real em MongoDB.
+- **`@pytest.mark.component`:** testes de componentes da aplicação, incluindo **todos os testes de interface Streamlit via `streamlit.testing.v1.AppTest`** e especificações de gráficos. **Orientação oficial (DEF-040):** testes com `streamlit.testing` são classificados como **`component`**, e **não** como E2E (testes E2E exigem navegador real contra serviços separados).
+- **Múltiplos marcadores:** permitidos quando tecnicamente justificáveis (ex.: testes que combinam `AppTest` com API FastAPI real e MongoDB real recebem `@pytest.mark.component` e `@pytest.mark.integration`).
+
+Comandos de execução por nível:
+
+```bash
+uv run pytest                  # suíte completa
+uv run pytest -m unit          # somente unidade
+uv run pytest -m integration   # somente integração
+uv run pytest -m component     # somente componentes
+uv run pytest -m "not unit and not integration and not component" --collect-only  # garante 0 sem classificação
+```
 
 ## Níveis, tipos, técnicas e limites
 
@@ -122,9 +150,19 @@ de serviço pode permitir concluir o grupo offline, mantendo integração penden
 Saída de aceitação exige cenário real e aceite explícito da PO; não é consequência
 automática de CI verde. T15–T17 não implementados não recebem PASS.
 
-**Após defeito:** registrar cenário, saída observada, localização, teste e SHA;
-vincular PR corretivo e repetir o teste relevante. Ampliar para suíte completa
-quando integração justificar. Exemplos rastreáveis: [defeitos](DEFEITOS_E_CORRECOES.md).
+**Procedimento obrigatório para PRs corretivos (T-07 / DEF-043):** todo Pull Request de correção de defeito (`fix(...)`) deve registrar na descrição (seção *Evidência de Falha* do [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md)) os 9 itens abaixo, quando aplicáveis:
+
+1. **Identificação da issue ou defeito** (ID do defeito ou número da issue).
+2. **Descrição do comportamento esperado**.
+3. **Descrição do comportamento observado**.
+4. **Log original da falha** (saída real obtida antes da correção).
+5. **Passos para reprodução** (cenário, comando ou entrada).
+6. **Teste que valida a correção** (caminho e nome do teste automatizado ou roteiro manual).
+7. **Resultado da execução após a correção** (saída/status `PASS` e regressão relevante executada).
+8. **SHA do commit testado** (antes e/ou depois da correção).
+9. **Referência ao PR corretivo** (número/link do PR vinculado).
+
+*Regra de integridade histórica:* nunca fabricar logs retroativos nem simular evidências antigas para defeitos corrigidos antes da adoção desta regra; quando a saída original da falha não foi preservada (defeitos históricos anteriores a 30/11/2026), registrar explicitamente a ausência da evidência em [defeitos](DEFEITOS_E_CORRECOES.md).
 
 **Critérios de suspensão/retomada:** ambiente incompatível, falha de coleta,
 dados sem identificação ou serviço real indisponível suspendem somente os grupos
