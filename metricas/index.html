@@ -1248,12 +1248,12 @@
 <p>As métricas seguem o modelo <strong>GQM</strong> (Goal, Question, Metric) do <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/PLANO_GQM_VIGENTE.md">plano GQM vigente</a>. O progresso é contado por <strong>issues concluídas por Sprint</strong> (decisão D-14, de 24/11/2026).</p>
 <div class="admonition note">
 <p class="admonition-title">Data dos números</p>
-<p>Retrato do GitHub de <strong>29/11/2026</strong>. A Sprint 7 fecha em 30/11, então os números dela são parciais. A fonte completa, com a análise de cada Sprint, é o <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/REGISTRO_E_ANALISE.md">Registro e análise de métricas</a>.</p>
+<p>Retrato do GitHub de <strong>30/11/2026</strong>, depois do fechamento do marco da Sprint 7 (tag <code>sprint-7</code>). A fonte completa, com a análise de cada Sprint, é o <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/REGISTRO_E_ANALISE.md">Registro e análise de métricas</a>.</p>
 </div>
 <div class="sentia-kpis">
-<div class="sentia-kpi"><strong>34</strong><span>issues concluídas nas Sprints 1 a 6</span></div>
+<div class="sentia-kpi"><strong>47</strong><span>issues concluídas nas Sprints 1 a 7</span></div>
 <div class="sentia-kpi positivo"><strong>92%</strong><span>cobertura de testes em <code>src</code> (Sprint 7)</span></div>
-<div class="sentia-kpi"><strong>1.165</strong><span>testes aprovados na CI (Sprint 7)</span></div>
+<div class="sentia-kpi"><strong>1.024</strong><span>testes aprovados na CI (Sprint 7)</span></div>
 <div class="sentia-kpi positivo"><strong>100%</strong><span>tarefas concluídas no teste de usabilidade</span></div>
 </div>
 <h2 id="entrega-por-sprint">Entrega por Sprint<a class="headerlink" href="#entrega-por-sprint" title="Permanent link">&para;</a></h2>
@@ -1326,23 +1326,23 @@
 <td>#26, #30, #31, #32</td>
 </tr>
 <tr>
-<td>7 (parcial em 29/11)</td>
+<td>7</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">46,2%</td>
-<td>parcial</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">100%</td>
+<td>adequada</td>
 <td style="text-align: right;">100%</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Leitura.</strong> O ponto fraco do projeto foi o prazo, não o volume entregue. Nas Sprints 2 a 4 todas as issues fecharam depois do prazo do milestone, por isso a pontualidade é medida à parte. A partir da Sprint 5, o atraso aparece como carry-over explícito. Nenhuma Sprint ficou abaixo de −20% da média, então o gatilho de replanejamento por queda de entrega não disparou.</p>
+<p><strong>Leitura.</strong> O ponto fraco do projeto foi o prazo, não o volume entregue. Nas Sprints 2 a 4 todas as issues fecharam depois do prazo do milestone, por isso a pontualidade é medida à parte. A partir da Sprint 5, o atraso aparece como carry-over explícito. Na Sprint 7, as 13 issues fecharam no prazo, incluindo as 4 que vieram da Sprint 6; por isso a variação sobre a média foi de +129,4%, sem indicar ganho de produtividade. Nenhuma Sprint ficou abaixo de −20% da média, então o gatilho de replanejamento por queda de entrega não disparou.</p>
 <h2 id="burndown">Burndown<a class="headerlink" href="#burndown" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Sprint 7</label><label for="__tabbed_1_2">Sprint 6</label><label for="__tabbed_1_3">Sprint 5</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><img alt="Burndown da Sprint 7" class="sentia-grafico" loading="lazy" src="graficos/burndown_sprint7.svg" /></p>
-<p>O escopo cresceu de 11 para 13 issues em 26/11, com a entrada da #113 e da #120.</p>
+<p>O escopo cresceu de 11 para 13 issues em 26/11, com a entrada da #113 e da #120. As 13 fecharam até 30/11.</p>
 </div>
 <div class="tabbed-block">
 <p><img alt="Burndown da Sprint 6" class="sentia-grafico" loading="lazy" src="graficos/burndown_sprint6.svg" /></p>
@@ -1353,7 +1353,7 @@
 </div>
 </div>
 <h2 id="qualidade-defeitos-e-cobertura">Qualidade: defeitos e cobertura<a class="headerlink" href="#qualidade-defeitos-e-cobertura" title="Permanent link">&para;</a></h2>
-<p>Um <strong>defeito</strong> é um PR de correção integrado ou um item do <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/DEFEITOS_E_CORRECOES.md">registro de defeitos</a>. A <strong>cobertura</strong> é a da última CI verde da <code>developer</code> até o fim do prazo da Sprint.</p>
+<p>Um <strong>defeito</strong> é um PR de correção integrado (PR do tipo <code>docs</code> que só corrige texto não conta) ou um item do <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/DEFEITOS_E_CORRECOES.md">registro de defeitos</a>. A <strong>cobertura</strong> é a da última CI verde da <code>developer</code> até o fim do prazo da Sprint.</p>
 <table>
 <thead>
 <tr>
@@ -1409,20 +1409,20 @@
 <td style="text-align: right;">913</td>
 </tr>
 <tr>
-<td>7 (parcial)</td>
+<td>7</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">0,17</td>
+<td style="text-align: right;">0,08</td>
 <td style="text-align: right;">92%</td>
-<td style="text-align: right;">4.074</td>
-<td style="text-align: right;">1.165</td>
+<td style="text-align: right;">4.096</td>
+<td style="text-align: right;">1.024</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Leitura.</strong> A Sprint 4, semana do primeiro ponto de controle, concentrou os defeitos: foi quando dados, ML, banco e painel foram integrados pela primeira vez. Cinco dos sete foram pegos na revisão de PR, antes de chegar à <code>developer</code>. A cobertura ficou acima de 90% em todas as Sprints, mesmo com o código crescendo quase 9 vezes.</p>
 <h2 id="usabilidade">Usabilidade<a class="headerlink" href="#usabilidade" title="Permanent link">&para;</a></h2>
-<p>O teste de usabilidade da métrica 3.1 foi feito em 29/11/2026 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/63">issue #63</a>) com 3 participantes externos: <strong>15 de 15 tarefas concluídas sem ajuda (100%)</strong>, e 100% em cada uma das 5 tarefas. As metas eram ≥ 85% no geral e ≥ 70% por tarefa. Detalhes no <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/TESTE_USABILIDADE_M3_1.md">registro do teste</a>.</p>
+<p>O teste de usabilidade da métrica 3.1 foi feito em 29/11/2026 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/issues/63">issue #63</a>) com 3 participantes externos: <strong>15 de 15 tarefas concluídas sem ajuda (100%)</strong>, e 100% em cada uma das 5 tarefas. As metas eram ≥ 85% no geral e ≥ 70% por tarefa. Limitações: amostra mínima (3 participantes), registro feito depois das sessões, no mesmo dia (registro retrospectivo), e sem medição de tempo. Detalhes no <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/TESTE_USABILIDADE_M3_1.md">registro do teste</a>.</p>
 <h2 id="classificador-bpsad">Classificador (BPSAD)<a class="headerlink" href="#classificador-bpsad" title="Permanent link">&para;</a></h2>
 <p>Avaliação em 2.000 avaliações de produtos do BPSAD, declarada no PR #89:</p>
 <table>
@@ -1457,7 +1457,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Limites</p>
-<p>O BPSAD é de avaliações de produtos, não de tweets, e a classe neutra tem pouco suporte (310 de 2.000). Nenhum dos modelos atinge a meta original de cerca de 80%; a revisão dessa meta depende de decisão da PO.</p>
+<p>O BPSAD é de avaliações de produtos, não de tweets, e a classe neutra tem pouco suporte (310 de 2.000). Nenhum dos modelos atinge a meta de 80% do RNF01. A API usa o BERTweet original (67,70%); o melhor resultado experimental foi 77,80%, com o modelo ajustado, que não foi adotado porque piorou no TweetSentBR (D-03). O resultado está registrado como limitação no Documento de Visão.</p>
 </div>
 <h2 id="fontes">Fontes<a class="headerlink" href="#fontes" title="Permanent link">&para;</a></h2>
 <ul>

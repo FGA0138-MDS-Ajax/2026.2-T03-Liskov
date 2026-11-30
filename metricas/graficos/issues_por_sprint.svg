@@ -47,11 +47,11 @@
 <text x="568.1" y="308" text-anchor="middle">S6</text>
 <rect x="627.0" y="50.0" width="21.6" height="240.0" fill="#9AA5B1"/>
 <text x="637.8" y="46.0" text-anchor="middle">13</text>
-<rect x="650.6" y="179.2" width="21.6" height="110.8" fill="#2F6FB2"/>
-<text x="661.4" y="175.2" text-anchor="middle">6</text>
+<rect x="650.6" y="50.0" width="21.6" height="240.0" fill="#2F6FB2"/>
+<text x="661.4" y="46.0" text-anchor="middle">13</text>
 <rect x="674.2" y="290.0" width="21.6" height="0.0" fill="#D97706"/>
 <text x="685.0" y="286.0" text-anchor="middle">0</text>
-<text x="662.4" y="308" text-anchor="middle">S7 (parcial)</text>
+<text x="662.4" y="308" text-anchor="middle">S7</text>
 <rect x="50" y="326" width="12" height="12" fill="#9AA5B1"/>
 <text x="68" y="336">Comprometidas</text>
 <rect x="250" y="326" width="12" height="12" fill="#2F6FB2"/>
