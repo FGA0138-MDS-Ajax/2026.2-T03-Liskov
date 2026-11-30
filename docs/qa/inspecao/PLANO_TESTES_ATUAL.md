@@ -16,9 +16,9 @@ Este documento não substitui o aceite formal da Product Owner.
 | Where / onde | **Local:** Linux/Windows com Python 3.11 (`.python-version`) e `uv.lock`. **CI:** GitHub Actions (`ubuntu-latest`) com serviço `mongo:7` descartável (`MONGODB_URI_TESTE=mongodb://127.0.0.1:27017`). **ML real:** ambiente local com grupo `--group ml` e pesos fixados (`726612815d49447cbfe3f55bbfc2993c1f5fad10`). **Usabilidade/Deploy:** ambiente web publicado (`#62`: Streamlit Community Cloud + Railway + MongoDB Atlas). **Regra:** suítes automatizadas nunca apontam para banco de produção. |
 | How / como | `pytest` (com marcadores `unit`, `integration` e `component`), `pytest-cov`, `ruff`, FastAPI `TestClient`, `streamlit.testing.v1.AppTest`, mocks/fixtures controlados, MongoDB isolado, `scripts/medir_desempenho_consultas.py` (T-08) e sessões observadas com usuários externos (M3.1). Registrar SHA, comando, ambiente, contagens `PASS/FAIL/ERROR/SKIP` e evidência antes de integrar. |
 
-### Estimativa de esforço (T-06 — estimativa de planejamento, não tempo medido)
+### Estimativa de esforço (T-06 — estimativa retrospectiva de planejamento, elaborada em 30/11/2026)
 
-Os valores abaixo representam uma **estimativa de esforço em horas** para execução e manutenção do plano de testes por ciclo/Sprint (não correspondem a horas apontadas ou cronometradas):
+Esta estimativa de **19–26 horas** por ciclo completo foi elaborada em **30/11/2026** (último dia do projeto, durante o fechamento documental) como **estimativa retrospectiva de planejamento** para execução e manutenção do plano de testes. Ela **não** representa horas efetivamente trabalhadas, cronometradas nem aprovadas previamente no início das Sprints:
 
 | Atividade do Plano de Testes | Responsável principal | Esforço estimado | Periodicidade |
 |---|---|---:|---|
