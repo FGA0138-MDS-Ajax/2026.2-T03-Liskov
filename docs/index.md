@@ -1,80 +1,128 @@
-# SentIA — Análise de Sentimentos
+---
+title: Início
+hide:
+  - navigation
+  - toc
+---
 
-O **SentIA** é uma plataforma web de análise de sentimentos em português desenvolvida pelo grupo **Liskov — Turma 03**, na disciplina de **Métodos de Desenvolvimento de Software (MDS)** da Universidade de Brasília — Faculdade do Gama.
+<div class="sentia-hero" markdown>
+<div markdown>
+<div class="sentia-kicker">Grupo Liskov · Turma 03 · MDS UnB/FGA · 2026.2</div>
 
-O sistema classifica textos em três polaridades — `positivo`, `negativo` e `neutro` — e oferece aquisição de dados, processamento, persistência e consulta por API REST e painel web.
+# SentIA
 
-**Referência técnica desta página:** branch `developer`, commit `b91c7a5e4af972d98da6e5ded70b2243d60f5513`, após o merge do PR #96 (15/11/2026). Os documentos de inspeção, gestão, revisão acadêmica, métricas e QA estão mantidos na branch `developer`; este portal e as atas são mantidos na branch `docs`.
+<div class="sentia-faixa"><span></span><span></span><span></span></div>
 
-## Documentos do projeto
+Análise de sentimentos em português. O SentIA reúne textos de redes sociais, classifica cada um como **positivo**, **neutro** ou **negativo** com o modelo BERTweet e mostra o resultado em um painel com indicadores, filtros e evolução no período.
 
-Os Documentos de Visão e de Arquitetura, na versão inicial (1.0.0) e na atualizada (1.1.0), estão em [Documentos do projeto](documentos.md). A documentação técnica do código está na [pasta `docs` do repositório](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/tree/main/docs).
+[:material-rocket-launch-outline: Primeiros passos](primeiros-passos.md){ .md-button .md-button--primary }
+[:material-file-document-outline: Documentos](documentos.md){ .md-button }
+[:fontawesome-brands-github: Repositório](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov){ .md-button }
+</div>
 
-## Estado do produto no corte de 15/11/2026
+<div markdown>
+![Painel do SentIA no tema claro](assets/painel/dashboard-claro.webp#only-light)
+![Painel do SentIA no tema escuro](assets/painel/dashboard-escuro.webp#only-dark)
+<div class="sentia-legenda">Painel do SentIA, 27/11/2026</div>
+</div>
+</div>
 
-### Implementado na branch `developer`
+## Acesse rapidamente
 
-- Importação CSV, adaptadores TweetSentBR/BPSAD e auditoria de datasets.
-- Aquisição opcional paginada por XFetch, mediante configuração.
-- Pipeline de classificação em lote, classificador `pysentimiento/bertweet-pt-sentiment` e baseline experimental TF-IDF + Regressão Logística.
-- Persistência e consulta MongoDB de análises, registros, datasets/corpus e cache de pesquisas, centralizadas em `src/dados/database.py` e `src/dados/repositorio.py` após o PR #96.
-- API FastAPI com `/health`, `/analises`, `/analises/resumo` e rotas administrativas para autenticação, datasets e coletas.
-- Painel Streamlit com Dashboard e Administração, clientes HTTP e modo offline mock.
+<div class="grid cards" markdown>
 
-### Limites e pendências
+-   :material-rocket-launch-outline:{ .lg .middle } **Primeiros passos**
 
-- O modo padrão do painel pode ser `mock`; os 17 registros de demonstração são fictícios e não devem ser confundidos com dados reais.
-- Sessões administrativas e estados transitórios de jobs de coleta são mantidos na memória do processo; os dados funcionais de datasets, registros, análises e pesquisas são persistidos no MongoDB.
-- A pesquisa por assunto existente é lexical e não equivale a busca vetorial/embeddings.
-- A avaliação BPSAD, visualização completa do dashboard, validação de usabilidade, publicação web e decisões formais da Product Owner permanecem sujeitas aos respectivos registros de planejamento/aceite. Consulte as issues e relatórios atuais antes de declarar qualquer item concluído.
+    ---
 
-## Arquitetura implementada
+    Pré-requisitos e o passo a passo para rodar o painel, a API e o banco na sua máquina.
 
-```text
-Usuário
-  ↓
-Apresentação — Streamlit (src/apresentacao)
-  ↓ HTTP/JSON
-Serviço — FastAPI (src/servico)
-  ↓
-Processamento — Aquisição + Pipeline + Classificação (src/processamento)
-  ↓
-Dados — MongoDB / PyMongo (src/dados)
+    [:octicons-arrow-right-24: Começar](primeiros-passos.md)
+
+-   :material-file-document-multiple-outline:{ .lg .middle } **Documentos do projeto**
+
+    ---
+
+    Documento de Visão, Documento de Arquitetura e plano de medição GQM, nas versões finais.
+
+    [:octicons-arrow-right-24: Abrir documentos](documentos.md)
+
+-   :material-notebook-edit-outline:{ .lg .middle } **Atas de reunião**
+
+    ---
+
+    Participantes, decisões e encaminhamentos de cada reunião da equipe.
+
+    [:octicons-arrow-right-24: Ver atas](atas-reuniao/index.md)
+
+-   :material-chart-box-outline:{ .lg .middle } **Métricas**
+
+    ---
+
+    Entrega por Sprint, burndown, defeitos, cobertura de testes e usabilidade (GQM).
+
+    [:octicons-arrow-right-24: Ver métricas](metricas/index.md)
+
+-   :material-account-group-outline:{ .lg .middle } **Equipe**
+
+    ---
+
+    Os oito integrantes do grupo Liskov e a responsabilidade de cada um.
+
+    [:octicons-arrow-right-24: Conhecer a equipe](equipe/index.md)
+
+-   :material-code-braces:{ .lg .middle } **Documentação técnica**
+
+    ---
+
+    Arquitetura implementada, contratos de dados e da API, inspeção, QA e decisões técnicas.
+
+    [:octicons-arrow-right-24: Abrir documentação técnica](documentacao-tecnica.md)
+
+</div>
+
+## O que é o SentIA
+
+<div class="grid" markdown>
+
+!!! question "Problema"
+    O volume de publicações em redes sociais é grande, e os textos são informais, com gírias, abreviações e emojis. Ler e classificar cada manifestação à mão é inviável, e a leitura por amostragem é subjetiva.
+
+!!! tip "Solução"
+    Um pipeline aberto e documentado de coleta, tratamento, classificação por aprendizado de máquina (BERTweet via PySentimiento) e visualização, voltado a textos em português.
+
+!!! success "Para quem"
+    Analistas, pesquisadores e equipes de comunicação ou marketing que precisam saber se a opinião sobre um tema, pessoa ou produto é positiva, negativa ou neutra, e como ela muda ao longo do tempo.
+
+</div>
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U([Usuário]) --> A["Apresentação<br/>Streamlit"]
+    A -- HTTP/JSON --> S["Serviço<br/>FastAPI"]
+    S --> P["Processamento<br/>Aquisição · Pipeline · BERTweet"]
+    P --> D[("Dados<br/>MongoDB")]
+    X["CSV · TweetSentBR · BPSAD<br/>X via XFetch"] --> P
 ```
 
-A API pertence à camada `servico`. A persistência está centralizada em `src/dados/`; não há um pacote `src/persistencia/` na revisão técnica citada.
-
-Consulte a [arquitetura técnica](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/arquitetura.md) e o [contrato único de dados](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/contratos-dados.md).
+| Camada | Responsabilidade | Código |
+|---|---|---|
+| Apresentação | Dashboard, filtros, pesquisa por assunto e área do Administrador | `src/apresentacao/` |
+| Serviço | API REST, validação, autenticação e coordenação dos fluxos | `src/servico/` |
+| Processamento | Aquisição, pipeline e classificação de sentimentos | `src/processamento/` |
+| Dados | Conexão, índices, consultas e persistência | `src/dados/` |
 
 ## Tecnologias
 
-- **Linguagem e ambiente:** Python 3.11+ e `uv`.
-- **Painel:** Streamlit.
-- **API:** FastAPI e Uvicorn.
-- **Banco:** MongoDB e PyMongo.
-- **Processamento:** pandas, NLTK e scikit-learn.
-- **Classificação:** PySentimiento e PyTorch para o classificador BERTweet.
-- **Qualidade:** Pytest, pytest-cov, Ruff e GitHub Actions.
-- **Documentação:** MkDocs Material.
-
-## Documentação consolidada na branch `developer`
-
-O portal mantém as atas de reunião e o guia de publicação. A documentação técnica e os registros de engenharia são mantidos na branch `developer`:
-
-| Área | Documentos principais |
+| Área | Ferramentas |
 |---|---|
-| Documentos de Visão e de Arquitetura | [Versões 1.0.0 e 1.1.0](documentos.md), [pasta `docs` do repositório](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/tree/main/docs) |
-| Entrada e arquitetura | [README do projeto](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/README.md), [índice técnico](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/README.md), [arquitetura](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/arquitetura.md) |
-| Desenvolvimento e contratos | [Contrato de dados](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/contratos-dados.md), [contrato API ↔ painel](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/frontend/CONTRATO-API.md), [guia do painel](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/frontend/README.md) |
-| Inspeção e gestão | [Dossiê de inspeção](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/README.md), [plano de regularização](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/PLANO_REGULARIZACAO.md), [planejamento](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/PLANEJAMENTO_E_REPLANEJAMENTOS.md) |
-| Revisão acadêmica | [Matriz de divergências](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/MATRIZ_DIVERGENCIAS.md), [decisões pendentes da PO](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/DECISOES_PENDENTES_PO.md) |
-| Métricas e QA | [Plano GQM](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/PLANO_GQM_VIGENTE.md), [plano de testes](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/PLANO_TESTES_ATUAL.md), [relatório de execução](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/RELATORIO_EXECUCAO.md) |
-| Aquisição e ML | [TweetSentBR](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/tweetsentbr.md), [BPSAD](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/bpsad.md), [XFetch](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/integracao_xfetch.md), [classificação](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/classificacao.md) |
-
-## Histórico do portal
-
-O [PR #93 — Portal MkDocs](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/93) foi integrado à branch `docs`. A branch `docs` possui um workflow próprio para publicar o portal em `gh-pages`; ela não deve ser mesclada integralmente em `developer` sem reconciliar o arquivo `.github/workflows/ci.yml`, que tem finalidades diferentes nas duas branches.
-
-## Equipe
-
-Projeto desenvolvido pelo grupo **Liskov — T03**, na disciplina MDS, UnB/FGA.
+| Linguagem e ambiente | Python 3.11 e `uv` |
+| Painel | Streamlit |
+| API | FastAPI e Uvicorn |
+| Banco de dados | MongoDB e PyMongo |
+| Processamento | pandas, NLTK e scikit-learn |
+| Classificação | PySentimiento e PyTorch (BERTweet) |
+| Qualidade | Pytest, pytest-cov, Ruff e GitHub Actions |
+| Documentação | MkDocs Material |
