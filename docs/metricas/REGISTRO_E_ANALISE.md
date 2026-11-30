@@ -22,9 +22,9 @@ no [plano GQM](PLANO_GQM_VIGENTE.md), Q2.1 a Q2.3. Defeitos, cobertura e débito
 | 4 | 5 | 5 | 100% | adequada | 0% | −6,2% | — |
 | 5 | 7 | 6 | 85,7% | atenção | 100% | +14,3% | #26 |
 | 6 | 12 (1 antecipada) | 7 | 63,6% | desvio | 42,9% | +29,6% | #26, #30, #31, #32 |
-| 7 (fecha em 30/11; parcial em 29/11) | 13 | 6 | 46,2% até 29/11 | parcial | 100% | parcial | — |
+| 7 (fecha em 30/11; atualizado em 30/11) | 13 | 9 | 69,2% até 30/11 | parcial | 100% | parcial | — |
 
-Fonte: `docs/metricas/velocidade_equipe.csv`, retrato do GitHub de 29/11/2026.
+Fonte: `docs/metricas/velocidade_equipe.csv`, retrato do GitHub de 29/11/2026 atualizado com o fechamento de `#32`, `#62` e `#63` em 30/11/2026.
 
 **Leitura geral.** Nenhuma Sprint ficou abaixo de −20% da média, então o gatilho de replanejamento por queda de
 entrega (Q2.1) não disparou. O problema do projeto não foi o volume entregue, e sim o **prazo**: nas Sprints 2 a
@@ -76,13 +76,10 @@ atraso passou a aparecer como carry-over explícito.
   criar as issues de reparo da inspeção (#110 a #112); manter o modelo original na API (D-03); e, pela faixa de
   desvio, reduzir o compromisso novo da Sprint 7 ao que a entrega exige.
 
-### Sprint 7 (prazo: 30/11, parcial em 29/11)
-- **Números até 29/11:** 6 de 13 concluídas, todas até o prazo; 7 abertas (#32, #62, #63, #86, #110, #111 e #112). O
-  burndown mostra o escopo crescendo de 11 para 13 issues em 26/11, com a entrada da #113 e da #120.
-- **Desvio:** as decisões de 25 a 27/11 (busca do Usuário no X, painel de alta fidelidade, tema escuro e evolução)
-  entraram durante a Sprint; a reunião de 27/11 não aconteceu e passou para 28/11.
-- **Decisão:** concentrar o fim da Sprint na documentação (#86), nas validações (#32, PR #127) e nos reparos; o
-  deploy (#62) tem o ambiente local documentado como plano B. **Esta linha é atualizada no fechamento, em 30/11.**
+### Sprint 7 (prazo: 30/11, atualizado em 30/11)
+- **Números até 30/11:** **9 de 13 concluídas (`69,2%`)**, todas dentro do prazo (pontualidade `100%`): `#26`, `#30`, `#31`, `#32`, `#62`, `#63`, `#113`, `#120` e `#121`. Permanecem **4 issues abertas** (`#86`, `#110`, `#111` e `#112`), todas com entregas técnicas integradas ou em revisão final, aguardando revisão por pares e aceite formal da Product Owner. O burndown mostra o escopo crescendo de 11 para 13 issues em 26/11, com a entrada da `#113` e da `#120`.
+- **Desvio:** as decisões de 25 a 27/11 (busca do Usuário no X, painel de alta fidelidade, tema escuro e evolução) entraram durante a Sprint; a reunião de 27/11 não aconteceu e passou para 28/11.
+- **Decisão e fechamento:** o deploy em nuvem (`#62`: Streamlit Community Cloud + Railway + MongoDB Atlas), a validação integrada (`#32`, T14–T17), a medição de desempenho `< 2 s` (T-08, `99,75%` em até 2 s, PR `#138`) e o teste de usabilidade (`#63`, Métrica 3.1: `100%` em 15/15 tarefas) foram entregues e registrados. Permanecem explicitamente como **`N/D`** (sem fabricação de dados): **M3 temporal** (sem duas avaliações consecutivas comparáveis), **concordância O3/Q2** (sem medição suficiente) e **lote de 50 textos em até 2 minutos** (sem protocolo de medição executado). O encerramento definitivo das 4 issues abertas (`#86`, `#110`, `#111`, `#112`) depende de revisão por pares e aceite explícito da PO.
 
 ## Qualidade por Sprint (M-02)
 

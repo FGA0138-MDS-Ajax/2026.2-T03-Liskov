@@ -33,7 +33,7 @@ Uma captura real ou vídeo deve ser adicionado aqui quando houver material atual
 | API REST | Rotas de saúde, processamento, consulta, resumo e administração implementadas em FastAPI. |
 | Consulta e filtragem | API com paginação e filtros por período e sentimento. |
 | Administração | Login, importação de CSV, pesquisa de assunto e acompanhamento de coletas disponíveis no painel. |
-| Dashboard | Filtros de período/sentimento e indicadores numéricos disponíveis. A listagem paginada, os gráficos de distribuição e o resumo textual ainda estão pendentes. A nuvem de palavras é opcional e também não está implementada. |
+| Dashboard | Implementado com filtros de assunto, período (UTC) e sentimento, indicadores numéricos, gráfico de distribuição em rosca, evolução temporal, barras de termos frequentes (`#30`), resumo textual com selo do predominante, listagem paginada e tema claro/escuro (`#121`), validado ponta a ponta contra API e MongoDB reais (`#32`). |
 
 ### Pesquisa híbrida — recurso experimental
 
@@ -431,14 +431,17 @@ Projeto desenvolvido pelo **Grupo Liskov — Turma 03**, na disciplina de MDS da
 
 ## Contribuição
 
+A política oficial e unificada de branches, commits, Pull Requests e revisões está formalizada em [Gestão de Configuração](docs/gestao/GESTAO_CONFIGURACAO.md#22-política-unificada-de-branches-commits-e-prs-r-03--def-017-def-018-def-019):
+
 1. Atualize sua branch local a partir de `developer`.
-2. Crie uma branch de trabalho específica para a alteração (`feat/...`, `fix/...`, `docs/...` ou equivalente).
-3. Mantenha a mudança dentro do escopo da issue e evite misturar refatorações sem relação com a tarefa.
-4. Atualize testes e documentação quando o comportamento ou o uso mudar.
-5. Execute as verificações relevantes e revise `git diff` antes de abrir um Pull Request para `developer`.
+2. Crie uma branch de trabalho no padrão oficial (`feat/*`, `fix/*`, `test/*`, `chore/*` ou `docs-*` — nunca `docs/*`, devido à branch permanente `docs`).
+3. Use Conventional Commits (`feat`, `fix`, `docs`, `chore`, `test`, `refactor`, `ci`) e mantenha a mudança dentro do escopo da issue.
+4. Atualize testes (classificados com `@pytest.mark.unit`, `integration` ou `component`) e documentação quando o comportamento mudar.
+5. Em PRs corretivos (`fix`), preencha a seção **Evidência de Falha** do template de PR com o log original da falha e o teste de validação.
+6. Execute as verificações relevantes e abra Pull Request para `developer` (exige CI verde + 1 aprovação de par, com `enforce_admins: true`).
 
 O critério de pronto documentado inclui testes aprovados, CI sem falhas, revisão por pares no PR, validação dos critérios de aceitação pela PO e documentação atualizada quando aplicável. As orientações detalhadas de branches, histórico e configuração estão em [Gestão de Configuração](docs/gestao/GESTAO_CONFIGURACAO.md). Não há um `CONTRIBUTING.md` separado na branch `developer` consultada.
 
 ---
 
-**Estado do projeto:** Sprint 5 em andamento no corte documental de 14/11/2026. Entre as pendências registradas estão a reprodução da avaliação BPSAD por classe e sua deliberação pela PO, a ampliação das visualizações do dashboard, a validação integrada/visual, o teste de usabilidade e a publicação web. Consulte o [índice de documentação](docs/README.md) e o [planejamento por Sprint](docs/gestao/PLANEJAMENTO_E_REPLANEJAMENTOS.md) para os detalhes e atualizações.
+**Estado do projeto (30/11/2026 — Sprint 7):** painel integrado, deploy em nuvem (`#62`), validação `T11`–`T18`, medição de desempenho `< 2 s` (`T-08`) e teste de usabilidade (`#63`) concluídos e registrados na `developer`. Permanecem em fechamento/aceite final da PO as issues `#86` (documentação v1.2.0), `#110` (GC), `#111` (métricas) e `#112` (QA). Consulte o [índice de documentação](docs/README.md) e o [planejamento por Sprint](docs/gestao/PLANEJAMENTO_E_REPLANEJAMENTOS.md) para detalhes.
