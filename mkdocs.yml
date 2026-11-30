@@ -1,62 +1,109 @@
-site_name: SentIA - Análise de Sentimentos
-site_description: Portal de documentação do projeto SentIA — Grupo Liskov (T03), MDS UnB/FGA (2026.2)
+site_name: SentIA
+site_description: Portal do projeto SentIA, análise de sentimentos em português. Grupo Liskov (T03), MDS UnB/FGA, 2026.2.
+site_author: Grupo Liskov (T03)
+site_url: https://fga0138-mds-ajax.github.io/2026.2-T03-Liskov/
 repo_url: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov
-repo_name: FGA0138-MDS-Ajax/2026.2-T03-Liskov
+repo_name: 2026.2-T03-Liskov
+edit_uri: edit/docs/docs/
+copyright: Grupo Liskov (T03) · Métodos de Desenvolvimento de Software · UnB/FGA · 2026.2
 
 theme:
   name: material
   language: pt-BR
+  icon:
+    logo: material/chart-donut-variant
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Mudar para o tema escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para o tema claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+plugins:
+  - search:
+      lang: pt
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov
+      name: Repositório no GitHub
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
 
 nav:
   - Início: index.md
-
-  - Documentos do Projeto: documentos.md
-
-  - Atas de Reunião:
-      - Ata 1: atas-reuniao/ata-reuniao-1.md
-      - Ata 2: atas-reuniao/ata-reuniao-2.md
-      - Ata 3: atas-reuniao/ata-reuniao-3.md
-      - Ata 4: atas-reuniao/ata-reuniao-4.md
-
-  - Instruções:
-      - MkDocs: instrucoes/instrucoes.md
-
-  - Repositório (developer):
-      - Visão Geral (README): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/README.md
-      - Índice de Documentação: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/README.md
-      - Pasta docs (main): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/tree/main/docs
-      - Arquitetura e Contratos:
-          - Arquitetura Técnica: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/arquitetura.md
-          - "Contrato Único de Dados (#19)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/contratos-dados.md
-          - Contrato API ↔ Painel: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/frontend/CONTRATO-API.md
-          - ADR-001 (BERTweet Stopwords): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/decisoes/ADR-001-nao-remover-stopwords-no-bertweet.md
-      - "Inspeção Cruzada e Gestão (PRs #92 e #95 — MERGED)":
-          - Dossiê de Inspeção (README): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/README.md
-          - Roteiro e Checklist Executável: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/ROTEIRO_INSPECAO.md
-          - Matriz de Evidências e Prontidão: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/MATRIZ_EVIDENCIAS.md
-          - Registro de Pré-Inspeção: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/REGISTRO_PRE_INSPECAO.md
-          - Plano de Regularização e PO Unificado: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/inspecao/PLANO_REGULARIZACAO.md
-          - Planejamento e Replanejamentos: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/PLANEJAMENTO_E_REPLANEJAMENTOS.md
-          - Gestão de Configuração: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md
-      - "Revisão Acadêmica e ABNT (PR #90 — MERGED)":
-          - Visão Atualizada (Rascunho): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/VISAO_ATUALIZADA_RASCUNHO.md
-          - Arquitetura Atualizada (Rascunho): https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/ARQUITETURA_ATUALIZADA_RASCUNHO.md
-          - "Matriz de Divergências (D01–D29)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/MATRIZ_DIVERGENCIAS.md
-          - Revisão ABNT: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/REVISAO_ABNT.md
-          - "Decisões Pendentes PO (PO-01–PO-14)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/DECISOES_PENDENTES_PO.md
-          - "Relatório de Entrega (#90)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/revisao-academica/RELATORIO_ENTREGA.md
-      - "Métricas GQM e QA / Testes (PRs #91 e #94 — MERGED)":
-          - Plano GQM Vigente: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/PLANO_GQM_VIGENTE.md
-          - Registro e Análise de Métricas: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/metricas/REGISTRO_E_ANALISE.md
-          - Plano de Testes Atual: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/PLANO_TESTES_ATUAL.md
-          - Matriz T01–T18: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/MATRIZ_RASTREABILIDADE.md
-          - Relatório de Execução: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/RELATORIO_EXECUCAO.md
-          - Defeitos e Correções: https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/qa/inspecao/DEFEITOS_E_CORRECOES.md
-
-  - Histórico de PRs da Inspeção:
-      - "PR #90 — Revisão Acadêmica (MERGED)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/90
-      - "PR #91 — Métricas GQM e QA (MERGED)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/91
-      - "PR #92 — Dossiê e Gestão (MERGED)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/92
-      - "PR #94 — Regularização GQM (MERGED)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/94
-      - "PR #95 — Consolidação Pós-Merge (MERGED)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/95
-      - "PR #93 — Portal MkDocs (MERGED em docs)": https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/pull/93
+  - Primeiros passos: primeiros-passos.md
+  - Documentação:
+      - Documentos do projeto: documentos.md
+      - Documentação técnica: documentacao-tecnica.md
+  - Atas de reunião:
+      - atas-reuniao/index.md
+      - "Ata 01 · 25/09": atas-reuniao/ata-reuniao-1.md
+      - "Ata 02 · 04/11": atas-reuniao/ata-reuniao-2.md
+      - "Ata 03 · 23/11": atas-reuniao/ata-reuniao-3.md
+      - "Ata 04 · 25/11": atas-reuniao/ata-reuniao-4.md
+      - "Ata 05 · 28/11": atas-reuniao/ata-reuniao-5.md
+  - Métricas:
+      - metricas/index.md
+  - Equipe:
+      - equipe/index.md
+  - Guias:
+      - Guia de versionamento: instrucoes/instrucoes.md
+      - Como editar este portal: instrucoes/portal.md
