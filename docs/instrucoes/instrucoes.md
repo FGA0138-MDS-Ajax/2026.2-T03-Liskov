@@ -1,6 +1,9 @@
 # Guia de Versionamento - Métodos de Desenvolvimento de Software (MDS)
 
-Este documento estabelece as diretrizes e comandos essenciais de Git e GitHub que utilizaremos ao longo da disciplina. O objetivo é padronizar nosso fluxo de trabalho, garantindo rastreabilidade, organização e minimizando conflitos durante o desenvolvimento em equipe.
+Este documento reúne os comandos práticos de Git e GitHub adotados pelo grupo.
+
+!!! info "Fonte oficial de verdade (Política de Gestão de Configuração — R-03)"
+    A **política oficial e unificada** de branches, commits, Pull Requests, revisões, proteções e exceções está formalizada em [`docs/gestao/GESTAO_CONFIGURACAO.md`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md) na branch `developer`. Em caso de dúvida ou atualização de regras, prevalece sempre o disposto no plano oficial de Gestão de Configuração.
 
 ---
 
@@ -29,10 +32,10 @@ Utilizaremos o padrão **Conventional Commits** para manter o histórico de alte
 
 ### Estrutura do Commit
 
-A mensagem do commit deve seguir a estrutura abaixo:
+Conforme a política unificada em [`GESTAO_CONFIGURACAO.md`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md), a mensagem do commit deve seguir a estrutura abaixo:
 
-```
-<tipo>: <descrição breve no imperativo>
+```text
+<tipo>(<escopo-opcional>): <descrição breve no imperativo> (#<issue>)
 
 [corpo opcional explicando o 'por que' e o 'como']
 ```
@@ -40,19 +43,19 @@ A mensagem do commit deve seguir a estrutura abaixo:
 ### Tipos Permitidos e Quando Utilizar
 
 * **`feat:`** (Feature) Adição de uma nova funcionalidade ao sistema.
-  * *Exemplo:* `feat: adiciona sistema de login com JWT`
+  * *Exemplo:* `feat(api): adiciona rota de resumo de analises (#23)`
 * **`fix:`** (Bugfix) Correção de um erro ou comportamento inesperado.
-  * *Exemplo:* `fix: resolve falha na validação de email vazio no cadastro`
+  * *Exemplo:* `fix(api): corrige validacao de data sem fuso horario (#22)`
 * **`refactor:`** (Refatoração) Alteração no código que não corrige um bug nem adiciona uma nova funcionalidade, mas melhora a estrutura ou legibilidade.
-  * *Exemplo:* `refactor: extrai lógica de autenticação para serviço dedicado`
-* **`docs:`** (Documentação) Alterações exclusivas em arquivos de documentação (como o README.md).
-  * *Exemplo:* `docs: atualiza instruções de instalação no README`
-* **`style:`** (Estilo) Mudanças que não afetam o significado do código (espaçamento, formatação, remoção de ponto e vírgula, etc).
-  * *Exemplo:* `style: aplica padronização do prettier nos arquivos de rotas`
+  * *Exemplo:* `refactor(dados): unifica persistencia de analises no repositorio`
+* **`docs:`** (Documentação) Alterações exclusivas em arquivos de documentação (como o README.md e guias em `docs/`).
+  * *Exemplo:* `docs(gc): atualiza politica unificada de branches e commits (#110)`
 * **`test:`** (Testes) Adição ou correção de testes automatizados.
-  * *Exemplo:* `test: adiciona testes unitários para a classe de usuário`
-* **`chore:`** (Tarefas de manutenção) Atualizações de ferramentas, dependências ou configurações de build que não afetam o código em produção.
-  * *Exemplo:* `chore: atualiza versão do framework para 14.2`
+  * *Exemplo:* `test(qa): classifica testes automatizados por nivel (#112)`
+* **`chore:`** (Tarefas de manutenção) Atualizações de ferramentas, dependências, deploy ou portal MkDocs que não alteram o código de negócio.
+  * *Exemplo:* `chore(deploy): adiciona Dockerfile para hospedagem da API (#62)`
+* **`ci:`** (Integração contínua) Alterações em workflows e automações de CI/CD em `.github/workflows/`.
+  * *Exemplo:* `ci: adiciona verificacao de lockfile no workflow de testes`
 
 ### Boas Práticas para Commits
 
@@ -64,18 +67,20 @@ A mensagem do commit deve seguir a estrutura abaixo:
 
 ## 3. Manipulação de Branches
 
-O trabalho nunca deve ser feito diretamente na branch principal (`main`) ou na branch de integração contínua (`developer` ou `develop`). Cada nova tarefa deve ser desenvolvida em uma branch separada.
+O trabalho nunca deve ser feito diretamente nas branches protegidas (`main`, `developer` ou `docs`). Cada nova tarefa deve ser desenvolvida em uma branch separada e integrada via Pull Request (com CI verde e aprovação de pelo menos 1 revisor, conforme [`GESTAO_CONFIGURACAO.md`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md)).
 
 ### Como Nomear sua Branch
 
-O nome da branch deve ser curto, descritivo e contextualizado com o tipo de alteração.
+O nome da branch deve ser curto, descritivo e seguir os prefixos oficiais:
 
-**Formato recomendado:** `<tipo>/<descrição-curta>` ou `<tipo>/<numero-da-issue>-<descrição-curta>`
+* **`feat/<escopo-ou-issue>`** — nova funcionalidade (ex.: `feat/issue-113-filtro-assunto`)
+* **`fix/<escopo-ou-issue>`** — correção de defeito (ex.: `fix/compatibilidade-gpu-pytorch`)
+* **`test/<escopo-ou-issue>`** — testes e validações QA (ex.: `test/issue-112-t05-marcadores`)
+* **`chore/<escopo-ou-issue>`** — infraestrutura, manutenção, deploy e atualizações do portal MkDocs (ex.: `chore/docs-r03-politica-gc`)
+* **`docs-<escopo-ou-issue>`** — documentação na branch `developer` (ex.: `docs-issue-62-walkthrough-deploy`)
 
-* *Exemplos:*
-  * `feat/login-usuario`
-  * `fix/issue-42-validacao-senha`
-  * `docs/atualiza-arquitetura`
+!!! warning "Restrição técnica do Git: nunca use o prefixo `docs/...`"
+    Como existe uma branch permanente chamada `docs` (`refs/heads/docs`), o Git impede a criação de branches com barra após `docs` (como `docs/algo`). Para branches documentais na `developer`, use hífen (`docs-...`) ou `chore/...`.
 
 ### Comandos Essenciais para Branches
 
@@ -161,12 +166,12 @@ git push -u origin feat/minha-nova-funcionalidade
 
 Após o `push`, acesse o repositório no GitHub. Você verá um botão sugerindo a criação de um **Pull Request**.
 
-1. Ao criar o PR, **certifique-se** de que a branch base (destino) seja a `developer`, e não a `main`.
+1. Ao criar o PR, **certifique-se** de que a branch base (destino) seja a `developer` (para código e documentação técnica) ou `docs` (para o portal MkDocs), e não a `main`.
 2. A interface mostrará algo como: `base: developer` <- `compare: feat/minha-nova-funcionalidade`.
-3. Adicione revisores e preencha a descrição do PR adequadamente.
+3. Preencha integralmente o [template de Pull Request](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/.github/PULL_REQUEST_TEMPLATE.md) (incluindo a seção **Evidência de Falha** em PRs corretivos `fix`) e adicione revisores.
 
-Apenas após a aprovação (Code Review) da equipe, o código será mesclado (merged) na branch `developer`.
+Apenas após a aprovação da CI (job `test`, quando aplicável) e aprovação de pelo menos um integrante diferente do autor (Code Review), o código será mesclado (merged).
 
 ---
 
-**Resumo de Ouro:** Nunca faça commits diretos nas branches `main` ou `developer`. Sempre crie uma branch a partir da `developer` atualizada, faça seus commits semânticos, envie para o remoto e abra um Pull Request.
+**Resumo de Ouro:** Nunca faça commits diretos nas branches `main`, `developer` ou `docs`. Consulte sempre [`docs/gestao/GESTAO_CONFIGURACAO.md`](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Liskov/blob/developer/docs/gestao/GESTAO_CONFIGURACAO.md) como referência oficial de Gestão de Configuração.
