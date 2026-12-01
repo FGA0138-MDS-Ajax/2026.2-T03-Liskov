@@ -1,6 +1,6 @@
 # SentIA — Análise de Sentimentos
 
-O **SentIA** é uma plataforma web que mostra se a opinião do público sobre um assunto é **positiva, negativa ou neutra**, e como ela muda ao longo do tempo. Ele reúne textos em português, classifica o sentimento de cada um com um modelo de linguagem e apresenta o resultado num painel com gráficos, resumo e filtros.
+O SentIA é uma plataforma web que mostra se a opinião do público sobre um assunto é **positiva, negativa ou neutra**, e como ela muda ao longo do tempo. Ele reúne textos em português, classifica o sentimento de cada um com um modelo de linguagem e apresenta o resultado num painel com gráficos, resumo e filtros.
 
 **Projeto:** Grupo Liskov — Turma 03 · Métodos de Desenvolvimento de Software (MDS) · Universidade de Brasília (UnB/FGA) · 2026.2
 
