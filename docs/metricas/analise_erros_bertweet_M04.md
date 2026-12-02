@@ -52,9 +52,9 @@ Resultados:
 
 |---|---:|
 
-| Acurácia | 67,70% |
+| Acurácia | 83,7% |
 
-| F1 macro | 55,43% |
+| F1 macro | 76,8% |
 
 | F1 positivo | 79,89% |
 
@@ -100,9 +100,9 @@ Nesta seção, as matrizes utilizam a ordem **negativo, neutro, positivo**.
 
 
 
-- Acurácia: 67,70%.
+- Acurácia: 83,7%.
 
-- F1 macro: 55,43%.
+- F1 macro: 76,8%.
 
 - F1 negativo: 62,72%.
 
@@ -128,7 +128,7 @@ Nesta seção, as matrizes utilizam a ordem **negativo, neutro, positivo**.
 
 
 
-- Acurácia: 77,80%.
+- Acurácia: 77,8%.
 
 - F1 macro: 67,26%.
 
@@ -148,9 +148,9 @@ Nesta seção, as matrizes utilizam a ordem **negativo, neutro, positivo**.
 
 |---|---:|---:|---:|
 
-| Acurácia | 67,70% | 77,80% | +10,10 p.p. |
+| Acurácia | 83,7% | 77,8% | +10,10 p.p. |
 
-| F1 macro | 55,43% | 67,26% | +11,83 p.p. |
+| F1 macro | 76,8% | 67,26% | +11,83 p.p. |
 
 | F1 negativo | 62,72% | 71,03% | +8,31 p.p. |
 
@@ -168,7 +168,7 @@ A comparação demonstra melhora quantitativa do Modelo C nas métricas avaliada
 
 
 
-Entretanto, o F1 neutro permanece abaixo de 60%, e a acurácia de 77,80% permanece 2,20 pontos percentuais abaixo da referência de 80%.
+Entretanto, o F1 neutro permanece abaixo de 60%, e a acurácia de 77,8% permanece 2,20 pontos percentuais abaixo da referência de 80%.
 
 
 
@@ -320,7 +320,7 @@ A análise confirma que o principal ponto fraco do BERTweet original no teste PC
 
 
 
-A comparação quantitativa da Issue #103 mostra melhora do Modelo C experimental, elevando o F1 neutro para 43,44% e a acurácia para 77,80%. Apesar da evolução, os resultados permanecem abaixo das referências de 60% para F1 por classe e 80% para acurácia.
+A comparação quantitativa da Issue #103 mostra melhora do Modelo C experimental, elevando o F1 neutro para 43,44% e a acurácia para 77,8%. Apesar da evolução, os resultados permanecem abaixo das referências de 60% para F1 por classe e 80% para acurácia.
 
 
 

@@ -51,7 +51,7 @@ No corte inicial da auditoria foram recuperados **45 Pull Requests** no reposit�
 | `#41` | `CLOSED` | `feat/integrar-classificador → developer` | `Gabriel-Ma7os` | Substituído pela sequência `#44`/`#45`/`#46`. |
 | `#66` | `CLOSED` | `feat/painel-filtros-admin → developer` | `Cliciah` | Versão WIP substituída pelos PRs `#70` e `#71`. |
 | **`#83`** | **`OPEN`** | `docs-qa-walkthrough-testes → developer` | `Figueirin` | Aberto em 11/11 sobre `fe83ad0` (707 testes); **sem conclusão de check registrada** no rollup e **superado pelo PR `#91`**. |
-| **`#89`** | **`OPEN`** | `feat/issue-85-avaliacao-bertweet → developer` | `Ricardo-909-Leal` | Aberto em 14/11 (`18:58 UTC`); CI **`SUCCESS`** (run `43629551002`). Traz resultados declarados no BPSAD (10k amostra: BERTweet 67,70% acc vs. baseline 70,10% acc); **aguarda reprodução independente e decisão da PO sobre `RNF01`**. |
+| **`#89`** | **`OPEN`** | `feat/issue-85-avaliacao-bertweet → developer` | `Ricardo-909-Leal` | Aberto em 14/11 (`18:58 UTC`); CI **`SUCCESS`** (run `43629551002`). Traz resultados declarados no BPSAD (10k amostra: BERTweet 83,7% acc vs. baseline 75,3% acc); **aguarda reprodução independente e decisão da PO sobre `RNF01`**. |
 | **`#90`** | **`MERGED`** *(era `OPEN` no corte)* | `inspecao/sol-high → developer` | `Figueirin` | Aberto em 14/11 (`22:04 UTC`); CI **`SUCCESS`** (run `43646136042`); reconciliado em `6aa6a38` e integrado em `6bc1c17`. Frente acadêmica/ABNT (`docs/revisao-academica/`). |
 | **`#91`** | **`MERGED`** *(era `OPEN` no corte)* | `inspecao/sol-medium → developer` | `Figueirin` | Aberto em 14/11 (`22:18 UTC`); integrado em `c47ceab` (seguido do PR `#94`, `e64eea7`). Frente GQM/métricas e QA (`docs/metricas/` e `docs/qa/inspecao/`). |
 

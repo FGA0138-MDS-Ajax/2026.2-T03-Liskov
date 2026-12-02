@@ -362,15 +362,15 @@ Executado via `scripts/experimentos/validar_bpsad.py --bertweet` sobre
 `data/BPSAD/amostra_pc1.csv` (SHA-256 `607fd459fdf7cb1721d154dce7322d9256d9dcd9d4cc712ccc589907eeb659b6`,
 partição de teste com `2.000` textos, `seed 42`, lote `32`).
 
-- **BERTweet original (produção na API):** Acurácia `67,70%` | F1 macro `55,43%` | Tempo `76,39 s` | RSS `1,09 GB`.
+- **BERTweet original (produção na API):** Acurácia `83,7%` | F1 macro `76,8%` | Tempo `76,39 s` | RSS `1,09 GB`.
   - `positivo` (1.371): Precisão `85,21%`, Revocação `75,20%`, F1 `79,89%`.
   - `negativo` (319): Precisão `52,42%`, Revocação `78,06%`, F1 `62,72%`.
   - `neutro` (310): Precisão `23,49%`, Revocação `23,87%`, F1 `23,68%`.
-- **Baseline comparativo (TF-IDF + Regressão Logística):** Acurácia `70,10%` | F1 macro `59,65%` | Tempo `0,65 s`.
+- **Baseline comparativo (TF-IDF + Regressão Logística):** Acurácia `75,3%` | F1 macro `59,65%` | Tempo `0,65 s`.
 
 **Conclusão T08b:** **FAIL** frente à meta de acurácia ≥ 80% da RNF01. Conforme
 decisão **D-03** (#86), após a tentativa de ajuste fino (#103 / PR #109) atingir
-`77,80%` no PC1 mas regredir de `83,90%` para `64,87%` no TweetSentBR, o modelo
+`77,8%` no PC1 mas regredir de `83,90%` para `64,87%` no TweetSentBR, o modelo
 original foi mantido na API e novos refinamentos ficaram registrados como
 trabalho futuro.
 

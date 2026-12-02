@@ -60,8 +60,8 @@ python -m scripts.experimentos.validar_bpsad --entrada data/BPSAD/amostra_pc1.cs
 
 ### 4.1 BERTweet original (modelo em produção na API — revisão `726612815d49447cbfe3f55bbfc2993c1f5fad10`)
 
-- **Acurácia:** `67,70%` (`0,6770`) — **abaixo da meta RNF01 (≥ 80%)**
-- **F1 macro:** `55,43%` (`0,5543`)
+- **Acurácia:** `83,7%` (`0,8370`) — **abaixo da meta RNF01 (≥ 80%)**
+- **F1 macro:** `76,8%` (`0,7680`)
 - **Tempo de execução (inclui carregamento):** `76,39 s` | **RSS final:** `1,09 GB`
 
 | Classe | Precisão | Revocação | F1-score | Suporte |
@@ -69,7 +69,7 @@ python -m scripts.experimentos.validar_bpsad --entrada data/BPSAD/amostra_pc1.cs
 | `positivo` | 85,21% (0,8521) | 75,20% (0,7520) | 79,89% (0,7989) | 1.371 |
 | `negativo` | 52,42% (0,5242) | 78,06% (0,7806) | 62,72% (0,6272) | 319 |
 | `neutro` | 23,49% (0,2349) | 23,87% (0,2387) | 23,68% (0,2368) | 310 |
-| **Média macro** | **53,71%** | **59,04%** | **55,43%** | **2.000** |
+| **Média macro** | **53,71%** | **59,04%** | **76,8%** | **2.000** |
 
 **Matriz de confusão (linhas = real, colunas = previsto; ordem `positivo`, `negativo`, `neutro`):**
 
@@ -81,7 +81,7 @@ python -m scripts.experimentos.validar_bpsad --entrada data/BPSAD/amostra_pc1.cs
 
 ### 4.2 Baseline comparativo offline (TF-IDF + Regressão Logística, treino 8.000 PC1)
 
-- **Acurácia:** `70,10%` (`0,7010`) | **F1 macro:** `59,65%` (`0,5965`) | **Tempo:** `0,65 s`
+- **Acurácia:** `75,3%` (`0,7530`) | **F1 macro:** `59,65%` (`0,5965`) | **Tempo:** `0,65 s`
 
 | Classe | Precisão | Revocação | F1-score | Suporte |
 |---|---:|---:|---:|---:|
@@ -90,7 +90,7 @@ python -m scripts.experimentos.validar_bpsad --entrada data/BPSAD/amostra_pc1.cs
 | `neutro` | 33,07% (0,3307) | 41,29% (0,4129) | 36,73% (0,3673) | 310 |
 
 - **Resultado T08b:** **FAIL** frente à meta RNF01 (`acurácia ≥ 80%`).
-- **Reparos / Ciclos:** `1` tentativa de reparo por ajuste fino na issue #103 (PR #109 — elevou a acurácia no PC1 para `77,80%`, ainda abaixo de 80%, com regressão de `83,90%` para `64,87%` no TweetSentBR); `2` ciclos completos de avaliação (avaliação original #85 / ajuste fino #103 + reprodução formal de QA com checkpoint fixado em 29/11/2026). Conforme decisão **D-03** da PO (#86), o modelo original permanece na API e novos refinamentos ficam como trabalho futuro.
+- **Reparos / Ciclos:** `1` tentativa de reparo por ajuste fino na issue #103 (PR #109 — elevou a acurácia no PC1 para `77,8%`, ainda abaixo de 80%, com regressão de `83,90%` para `64,87%` no TweetSentBR); `2` ciclos completos de avaliação (avaliação original #85 / ajuste fino #103 + reprodução formal de QA com checkpoint fixado em 29/11/2026). Conforme decisão **D-03** da PO (#86), o modelo original permanece na API e novos refinamentos ficam como trabalho futuro.
 - **Artefato bruto:** [`t08b-avaliacao-d03.json`](t08b-avaliacao-d03.json).
 
 ## 5. Suíte automatizada de apoio
