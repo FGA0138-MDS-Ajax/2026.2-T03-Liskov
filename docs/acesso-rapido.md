@@ -15,7 +15,7 @@ Atalhos para o que a equipe e os avaliadores mais consultam.
 
     ---
 
-    Versão 1.2.0 (final), 29/11/2026.
+    Versão 1.2.0 (final), 30/11/2026.
 
     [:octicons-arrow-right-24: Abrir PDF](documentos/documento-visao-v1.2.0.pdf)
 
@@ -31,7 +31,7 @@ Atalhos para o que a equipe e os avaliadores mais consultam.
 
     ---
 
-    Versão 3.0 (final), 29/11/2026.
+    Versão 3.0 (final), 30/11/2026.
 
     [:octicons-arrow-right-24: Abrir PDF](documentos/gqm-v3.0.pdf)
 

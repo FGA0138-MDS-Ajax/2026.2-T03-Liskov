@@ -27,60 +27,6 @@ Análise de sentimentos em português. O SentIA reúne textos de redes sociais, 
 </div>
 </div>
 
-## Acesse rapidamente
-
-<div class="grid cards" markdown>
-
--   :material-rocket-launch-outline:{ .lg .middle } **Primeiros passos**
-
-    ---
-
-    Pré-requisitos e o passo a passo para rodar o painel, a API e o banco na sua máquina.
-
-    [:octicons-arrow-right-24: Começar](primeiros-passos.md)
-
--   :material-file-document-multiple-outline:{ .lg .middle } **Documentos do projeto**
-
-    ---
-
-    Documento de Visão, Documento de Arquitetura e plano de medição GQM, nas versões finais.
-
-    [:octicons-arrow-right-24: Abrir documentos](documentos.md)
-
--   :material-notebook-edit-outline:{ .lg .middle } **Atas de reunião**
-
-    ---
-
-    Participantes, decisões e encaminhamentos de cada reunião da equipe.
-
-    [:octicons-arrow-right-24: Ver atas](atas-reuniao/index.md)
-
--   :material-chart-box-outline:{ .lg .middle } **Métricas**
-
-    ---
-
-    Entrega por Sprint, burndown, defeitos, cobertura de testes e usabilidade (GQM).
-
-    [:octicons-arrow-right-24: Ver métricas](metricas/index.md)
-
--   :material-account-group-outline:{ .lg .middle } **Equipe**
-
-    ---
-
-    Os oito integrantes do grupo Liskov e a responsabilidade de cada um.
-
-    [:octicons-arrow-right-24: Conhecer a equipe](equipe/index.md)
-
--   :material-code-braces:{ .lg .middle } **Documentação técnica**
-
-    ---
-
-    Arquitetura implementada, contratos de dados e da API, inspeção, QA e decisões técnicas.
-
-    [:octicons-arrow-right-24: Abrir documentação técnica](documentacao-tecnica.md)
-
-</div>
-
 ## O que é o SentIA
 
 <div class="grid" markdown>

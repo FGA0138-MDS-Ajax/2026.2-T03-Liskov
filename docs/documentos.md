@@ -40,7 +40,7 @@ Plano de medição da qualidade da classificação e da previsibilidade das entr
 
 | Versão | Data | Descrição | Arquivo |
 |---|---|---|---|
-| **1.2.0 (final)** | 29/11/2026 | Versão final: correções do professor e da inspeção (Lamport); pesquisa por assunto e complemento pelo XFetch, termos frequentes, evolução no período, tema claro e escuro e datas em UTC; critérios de aceitação; planejado × executado; riscos com grau de exposição; figuras refeitas e formatação ABNT | [:material-file-pdf-box: Abrir PDF](documentos/documento-visao-v1.2.0.pdf) |
+| **1.2.0 (final)** | 30/11/2026 | Versão final: correções do professor e da inspeção (Lamport); pesquisa por assunto e complemento pelo XFetch, termos frequentes, evolução no período, tema claro e escuro e datas em UTC; critérios de aceitação; planejado × executado; riscos com grau de exposição; figuras refeitas e formatação ABNT | [:material-file-pdf-box: Abrir PDF](documentos/documento-visao-v1.2.0.pdf) |
 | 1.1.0 | 16/11/2026 | Revisão e atualização, com correção de inconsistências e alinhamento dos requisitos, tecnologias, planejamento, métricas e testes à implementação documentada no GitHub | [:material-file-pdf-box: Abrir PDF](documentos/documento-visao-v1.1.0.pdf) |
 | 1.0.1 | 19/10/2026 | Ajustes no objetivo do produto, na aquisição de dados e nas datas das Sprints | — |
 | 1.0.0 | 30/09/2026 | Visão inicial do produto e do projeto | [:material-file-pdf-box: Abrir PDF](documentos/documento-visao-v1.0.0.pdf) |
@@ -57,8 +57,9 @@ Plano de medição da qualidade da classificação e da previsibilidade das entr
 
 | Versão | Data | Descrição | Arquivo |
 |---|---|---|---|
-| **3.0 (final)** | 29/11/2026 | Revisão da versão 2.0 a partir das considerações do professor, confrontada com o código e a documentação do repositório e com as medições por Sprint coletadas até 29/11/2026 | [:material-file-pdf-box: Abrir PDF](documentos/gqm-v3.0.pdf) |
-| 2.0 | 16/11/2026 | Versão anterior | — |
+| **3.0 (final)** | 30/11/2026 | Atendimento às considerações do professor; unidade de medida do eixo de projeto alterada para issue concluída por Sprint; medições das Sprints 1 a 7; figuras, quadros e tabelas no padrão ABNT | [:material-file-pdf-box: Abrir PDF](documentos/gqm-v3.0.pdf) |
+| 2.0 | 16/11/2026 | Revisão técnica confrontada com a documentação da branch developer; avaliada pelo professor | — |
+| 1.0 | 2026 | Versão inicial da Mini-tarefa GQM | — |
 
 O histórico completo de revisões está no início de cada documento.
 

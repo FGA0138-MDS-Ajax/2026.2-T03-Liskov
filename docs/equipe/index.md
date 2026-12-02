@@ -77,6 +77,3 @@ Os papéis seguem o [Documento de Visão v1.2.0](../documentos.md).
 | Banco de dados (MongoDB) | Codificar e organizar o banco, testes unitários e refatoração | Julia e Maria Eduarda |
 | Dados e Machine Learning | Aquisição e preparação de dados, integração do BERTweet via PySentimiento, baseline com scikit-learn, avaliações, testes e correções | Breno, Ricardo, Gabriel e Renato |
 | Gestão | Product Owner: Héllen · Scrum Master e coordenação: Renato | Héllen e Renato |
-
-!!! info "Sobre as fotos"
-    As fotos vêm do perfil de cada integrante no GitHub e se atualizam sozinhas quando a pessoa troca a foto lá. Para usar outra foto, veja [Como editar este portal](../instrucoes/portal.md#trocar-a-foto-de-um-integrante).
