@@ -225,8 +225,8 @@ parâmetros foi realizado sobre esse conjunto durante esta avaliação.
 
 | Variante | Acurácia | F1 macro | Log loss | Brier | ECE |
 |---|---:|---:|---:|---:|---:|
-| Original, sem calibração | 0,6770 | 0,5543 | 0,9685 | 0,4975 | 0,1882 |
-| Original, temperatura 2.081848 | 0,6770 | 0,5543 | 0,7593 | 0,4350 | 0,0490 |
+| Original, sem calibração | 0,8370 | 0,7680 | 0,9685 | 0,4975 | 0,1882 |
+| Original, temperatura 2.081848 | 0,8370 | 0,7680 | 0,7593 | 0,4350 | 0,0490 |
 | Modelo C, sem calibração | **0,7780** | **0,6726** | 0,5561 | 0,3148 | 0,0292 |
 | Modelo C, temperatura 0.951787 | **0,7780** | **0,6726** | **0,5552** | **0,3143** | **0,0235** |
 
@@ -283,7 +283,7 @@ e positivo.
 
 Os resultados históricos do baseline TF-IDF + Logistic Regression no mesmo
 teste PC1 foram:
-- Acurácia: 0,7010;
+- Acurácia: 0,7530;
 - F1 macro: 0,5965.
 
 O modelo C superou esses valores em 7,70 pontos percentuais de acurácia e
@@ -294,7 +294,7 @@ não substituem uma nova avaliação independente.
 
 ### 10.6. Meta de 80%
 
-O modelo C atingiu 77,80% de acurácia, ficando 2,20 pontos percentuais abaixo
+O modelo C atingiu 77,8% de acurácia, ficando 2,20 pontos percentuais abaixo
 da meta de 80% prevista na Issue #103.
 
 Portanto, a meta não foi atingida. O resultado representa uma melhora

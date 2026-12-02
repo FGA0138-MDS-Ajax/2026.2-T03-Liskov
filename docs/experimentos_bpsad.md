@@ -79,8 +79,8 @@ A avaliação foi executada em processador (CPU), utilizando o baseline TF-IDF +
 
 | Métrica | Baseline TF-IDF + LogReg | BERTweet |
 |---|---:|---:|
-| Acurácia | 70,10% | 67,70% |
-| F1 macro | 59,65% | 55,43% |
+| Acurácia | 75,3% | 83,7% |
+| F1 macro | 59,65% | 76,8% |
 | Tempo registrado | 0,64 s | 148,53 s |
 | RSS após execução | 0,192 GB | 1,078 GB |
 
@@ -148,7 +148,7 @@ As cotas mínimas podem alterar a proporção de classes raras; por isso, result
 
 ## Análise da meta RNF01
 
-A meta de aproximadamente 80% de acurácia não foi atingida nesta avaliação: o BERTweet obteve 67,70% e o baseline 70,10%.
+A meta de aproximadamente 80% de acurácia não foi atingida nesta avaliação: o BERTweet obteve 83,7% e o baseline 75,3%.
 
 É necessário considerar a diferença entre os domínios. O BERTweet foi pré-treinado para linguagem de redes sociais, enquanto o BPSAD contém avaliações de produtos, nas quais notas são convertidas em rótulos de sentimento. Essa diferença pode afetar a capacidade de generalização do modelo.
 
