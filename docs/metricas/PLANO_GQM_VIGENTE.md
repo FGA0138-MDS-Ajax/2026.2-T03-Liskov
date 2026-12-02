@@ -188,7 +188,7 @@ dependentes da PO (PO-02/PO-12)**, sem alterar unilateralmente critério de acei
 | Inferência BERTweet / RF03–RF07, T04–T08 | `ClassificadorBertweet` carrega `pysentimiento/bertweet-pt-sentiment` via create_analyzer e chama predict; preserva texto, sem stopwords/stemming/TF-IDF externos. Revisão dos pesos ainda não fixada no carregador | PO-01a (RF03–RF06/T04–T07/ADR-001) e PO-01b (RF07/T08) |
 | Avaliação do checkpoint / RNF01, US08, complemento de T08 | Comparar previsões com rótulos humanos calcula desempenho; isso não treina pesos. Testes com espião verificam contrato, não acurácia | PO-02 e reprodução independente #85/#89 |
 | Treino baseline / comparador offline | TF-IDF + Regressão Logística ajustados somente na partição de treino; avaliar no teste congelado, sem ajustar hiperparâmetros por ele | PO-01b, papel separado do fluxo BERTweet |
-| Fine-tuning BERTweet | **Atualizado em 29/11:** a equipe fez o ajuste fino na #103 (PR #109), com GPU (#102). O modelo ajustado chegou a 77,80% no PC1 do BPSAD, mas caiu de 83,90% para 64,87% no TweetSentBR; por isso o **modelo original continua na API** (D-03) | Decisão D-03 registrada na #86 |
+| Fine-tuning BERTweet | **Atualizado em 29/11:** a equipe fez o ajuste fino na #103 (PR #109), com GPU (#102). O modelo ajustado chegou a 77,8% no PC1 do BPSAD, mas caiu de 83,90% para 64,87% no TweetSentBR; por isso o **modelo original continua na API** (D-03) | Decisão D-03 registrada na #86 |
 
 Fonte: código em `src/processamento/classificacao/`, issues #85, #102 e #103 e decisões da PO (#86).
 

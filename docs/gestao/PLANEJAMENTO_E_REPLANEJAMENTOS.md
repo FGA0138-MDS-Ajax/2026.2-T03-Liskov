@@ -124,7 +124,7 @@ A Seção 2.6 do *Documento de Visão v1.0.0* (p. 16) estabelece como gatilhos f
 
 - **Evidências:** issues `#85` e `#86` (12/11/2026), PR `#89` aberto em 14/11/2026, e consolidação documental de preparação à inspeção integrada na `developer` pelos PRs `#90`, `#91`, `#92` e `#94` (além do portal MkDocs no PR aberto `#93`).
 - **O que mudou:**
-  - Reconhecimento formal de que o desempenho por classe e a mudança de domínio (**TweetSentBR** → **BPSAD**) precisam de evidência reprodutível (`#85` / PR `#89`, ainda aberto com `67,70%` de acurácia e `0,5543` F1-macro reportados pelo autor para BERTweet em amostra de 10k textos, abaixo dos `~80%` de `RNF01`).
+  - Reconhecimento formal de que o desempenho por classe e a mudança de domínio (**TweetSentBR** → **BPSAD**) precisam de evidência reprodutível (`#85` / PR `#89`, ainda aberto com `83,7%` de acurácia e `0,7680` F1-macro reportados pelo autor para BERTweet em amostra de 10k textos, abaixo dos `~80%` de `RNF01`).
   - Organização do pacote de evidências auditáveis antes da entrega ao grupo inspetor (**LAMPORT**), separando rigorosamente o que está integrado em `1723a7d`, o que opera apenas em memória/mock e o que depende de deliberação da PO.
 
 ### Replanejamento 5 — 16/11 a 24/11/2026: Sprint 6, ajuste fino do BERTweet e carry-over para a Sprint 7
@@ -132,7 +132,7 @@ A Seção 2.6 do *Documento de Visão v1.0.0* (p. 16) estabelece como gatilhos f
 - **Evidências:** issues `#102` e `#103` (GPU e ajuste fino); PRs `#101` (listagem), `#105` (GPU), `#106` (gráfico), `#108` (resumo) e `#109` (seleção do modelo); reunião de fechamento da
   Sprint 6 em 23/11 (ata 3), com as decisões D-01 a D-15 ratificadas pela PO em 24/11 e registradas na `#86`.
 - **O que mudou:**
-  - Entraram na Sprint 6 o uso da GPU (`#102`) e o ajuste fino do BERTweet (`#103`). O modelo ajustado chegou a 77,80% no
+  - Entraram na Sprint 6 o uso da GPU (`#102`) e o ajuste fino do BERTweet (`#103`). O modelo ajustado chegou a 77,8% no
     PC1 do BPSAD, abaixo da meta de 80%, e caiu no TweetSentBR; o **modelo original continua na API** (D-03).
   - A validação das consultas (`#26`), a nuvem de palavras (`#30`), a responsividade (`#31`) e a validação do dashboard
     (`#32`) passaram para a Sprint 7 (carry-over).
